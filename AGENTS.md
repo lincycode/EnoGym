@@ -9,8 +9,9 @@
 - 保持备份兼容；不卸载清库，不以重置数据解决升级问题。真实数据、密钥、密码、APK、日志和截图不进入 Git。
 - 新增代码遵循 CONTRIBUTING.md 的风格；界面文案使用 ARB。优先中文与英文，未翻译的新键通过现有 pending_translation_keys.txt 明确记录，不改动已有其他语言翻译。
 - 个人构建身份由 own.properties 管理。com.echolin.gymmane 使用固定外部 Release 签名；Debug 使用 .debug 后缀。保留 Kotlin namespace，不全库替换包名字符串。
-- 工具链与运行证据放 .toolchain/、artifacts/。维护文档放 docs/，可复用脚本放 scripts/，测试放 test/。
+- 工具链放 `.toolchain/`，需要留存的验收证据放 `artifacts/qa/`。维护文档放 `docs/`，可复用脚本放 `scripts/`，测试放 `test/`。
 - 完成修改后审查完整 diff，运行相关测试、分析和构建；UI 修改必须检查实际渲染。区分原版失败、本次回归与未执行检查，不用构建通过替代视觉或真机验收。
+- 验收收尾由执行者在同一任务内完成。长任务也按轮次集中存放临时材料。确认必要证据已保存后，直接清理本轮可重建或已无后续用途的截图、原始帧、日志、重复安装包和临时构建副本。保留共用工具链、仍在用的构建、签名、数据备份及独份交付物。具体做法见[验收与证据](docs/OWN.md#验收与证据)。
 - 只暂存本次明确文件，检查暂存 diff，运行 `git diff --cached --check` 与 `python3 scripts/check-staged-files.py`，按功能提交。
 - EnoGym 个人版改动通过验证后，默认提交并推送 `own` 至 `origin/own`。用户当次要求仅本地交付时优先遵循。
 - 收到用户当次明确的发布要求后，按 [维护说明](docs/OWN.md#应用内更新与发布) 创建带签名 APK、校验文件和更新清单的 GitHub Release，并验证应用内更新源。推送其他分支、发 PR、部署、强推或重写历史仍需明确授权。
