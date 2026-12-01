@@ -21,7 +21,7 @@ class TrainReminder {
   Future<void> _serial(Future<void> Function() job) =>
       _queue = _queue.then((_) => job()).catchError((Object e) => debugPrint('Aviso de entreno: $e'));
 
-  AndroidNotificationDetails get _android => AndroidNotificationDetails(
+  AndroidNotificationDetails _android(Duration lasts) => AndroidNotificationDetails(
         NotifSound.channelOf('train_reminder', SoundGroup.train),
         t.notifTrainChannel,
         channelDescription: t.notifTrainChannelWhy,
@@ -30,6 +30,7 @@ class TrainReminder {
         playSound: NotifSound.plays(SoundGroup.train),
         enableVibration: false,
         sound: NotifSound.soundOf(SoundGroup.train),
+        timeoutAfter: lasts.inMilliseconds,
       );
 
   DarwinNotificationDetails get _darwin => const DarwinNotificationDetails(
@@ -75,6 +76,7 @@ class TrainReminder {
       if (!day.isAfter(now) && !(again?.isAfter(now) ?? false)) continue;
       if (weekdays.isNotEmpty && !weekdays.contains(day.weekday)) continue;
       if (restOn?.call(day) ?? false) continue;
+      final midnight = DateTime(day.year, day.month, day.day + 1);
       try {
         if (again != null && again.isAfter(now)) {
           await _plugin.zonedSchedule(
@@ -82,7 +84,7 @@ class TrainReminder {
             title: t.notifTrainTitle,
             body: t.notifTrainAgainBody,
             scheduledDate: atLocal(again),
-            notificationDetails: NotificationDetails(android: _android, iOS: _darwin),
+            notificationDetails: NotificationDetails(android: _android(midnight.difference(again)), iOS: _darwin),
             androidScheduleMode: mode,
           );
         }
@@ -95,7 +97,8 @@ class TrainReminder {
           title: t.notifTrainTitle,
           body: t.notifTrainBody,
           scheduledDate: atLocal(day),
-          notificationDetails: NotificationDetails(android: _android, iOS: _darwin),
+          notificationDetails: NotificationDetails(
+              android: _android(again == null ? midnight.difference(day) : again.difference(day)), iOS: _darwin),
           androidScheduleMode: mode,
         );
         slot++;

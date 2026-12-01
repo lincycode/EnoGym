@@ -36,13 +36,16 @@ Future<void> main() async {
     systemStatusBarContrastEnforced: false,
   ));
 
-  await initializeDateFormatting();
-  await Store.instance.init();
-  await MediaStore.init();
-  await AlarmStore.init();
-  await RestAlarm.instance.init();
+  final watchCheck = DeviceKind.isWatch();
+  await Future.wait([
+    initializeDateFormatting(),
+    Store.instance.init(),
+    MediaStore.init(),
+    AlarmStore.init(),
+    RestAlarm.instance.init(),
+    GraphicsMode.load(),
+  ]);
   await RestAlarm.instance.retireVibratingChannels();
-  await GraphicsMode.load();
   AppIcon.load();
   fit.loadFromStore();
   NfcTags.load();
@@ -50,7 +53,7 @@ Future<void> main() async {
   fit.syncMeasureReminder();
   fit.syncTrainReminder();
 
-  final watch = await DeviceKind.isWatch();
+  final watch = await watchCheck;
   _onWatch = watch;
   fit.addListener(_sessionSideEffects);
   _sessionSideEffects();

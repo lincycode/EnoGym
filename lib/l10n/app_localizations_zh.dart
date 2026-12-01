@@ -2998,6 +2998,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weekStartSetting => '每周开始于';
 
   @override
+  String get streakByGoalSetting => '按每周目标计算连续训练';
+
+  @override
   String get stepOutOfWorkout => '暂停并离开';
 
   @override
@@ -8037,6 +8040,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get helpStreakQ => '为什么我的连续训练中断了？';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return '使用周计划时，计划训练日漏练会中断连续记录。可在首页长按当天标为休息日，或在「设置 › $section › $row」中改为按每周目标计算。';
+  }
+
+  @override
   String get helpPlatesQ => '杠铃两侧应该加多少杠铃片？';
 
   @override
@@ -8457,6 +8468,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recoveryJustLog => '不计时直接记录';
+
+  @override
+  String get recoveryWhen => '时间';
+
+  @override
+  String get recoveryWhenHelp => '这次恢复活动是什么时候？';
+
+  @override
+  String get recoveryErrFuture => '请选择当前或更早的时间';
 
   @override
   String recoveryRoundOf(int n, int total) {
@@ -8999,6 +9019,148 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scannerGet => '获取 GymMane Scanner';
+
+  @override
+  String get routeDistanceCaps => '距离';
+
+  @override
+  String get routeSplits => '分段成绩';
+
+  @override
+  String get routePaceCaps => '配速';
+
+  @override
+  String get routeLabel => '路线';
+
+  @override
+  String get routeMoving => '移动时间';
+
+  @override
+  String get routeClimb => '累计爬升';
+
+  @override
+  String get routeHeart => '平均心率';
+
+  @override
+  String get routeSpeed => '平均速度';
+
+  @override
+  String get routeEnergy => '热量';
+
+  @override
+  String get routeBpm => '次/分';
+
+  @override
+  String get routeLook => '路线样式';
+
+  @override
+  String get routeLookNormal => '标准';
+
+  @override
+  String get routeLook3d => '3D';
+
+  @override
+  String get routeLookLed => 'LED';
+
+  @override
+  String get routeLineColor => '路线颜色';
+
+  @override
+  String get importRoute => '导入路线';
+
+  @override
+  String get importRouteHint => '支持来自 Strava、Garmin 和 Komoot 的 GPX 或 FIT 文件';
+
+  @override
+  String get routeNoneFound => '文件中没有找到路线';
+
+  @override
+  String get routeAlreadyHere => '这些路线已导入';
+
+  @override
+  String routesAdded(int n) {
+    return '已添加 $n 条路线';
+  }
+
+  @override
+  String get routeAdd => '添加路线';
+
+  @override
+  String get routeAddHint => '选择来自手表、Strava 或 Komoot 的 GPX 或 FIT 文件';
+
+  @override
+  String get useRuler => '使用刻度尺';
+
+  @override
+  String get aiSetting => 'AI 辅助功能';
+
+  @override
+  String get aiSettingHint => '显示用自己的 AI 助手生成训练方案或餐食的选项。通过复制粘贴传递内容，EnoGym 不会连接 AI 服务。';
+
+  @override
+  String get importPasteHintNoAi => '在此粘贴从 EnoGym 分享的训练方案、JSON 或 CSV。';
+
+  @override
+  String get momentAddNote => '添加备注';
+
+  @override
+  String get momentNoteTitle => '照片备注';
+
+  @override
+  String get momentNoteHint => '例如肌肉充血感、光线或拍摄时段';
+
+  @override
+  String get saveChangesPickBody => '勾选要保存的调整，下次按此方案训练时生效。';
+
+  @override
+  String get stretchStartNow => '立即开始';
+
+  @override
+  String get stretchStartHint => '单独记录这项拉伸';
+
+  @override
+  String get stretchAddToSession => '加入当前训练';
+
+  @override
+  String get stretchAddHint => '将这项拉伸加入正在进行的训练';
+
+  @override
+  String get hevyPasteRow => '粘贴 Hevy 训练记录';
+
+  @override
+  String get hevyPasteHint => '在 Hevy 中将训练分享为文本，复制后粘贴到这里。动作将按名称与动作库匹配。';
+
+  @override
+  String get hevyPasteNothing => '文本中没有找到训练组。';
+
+  @override
+  String get hevyImport => '添加到训练历史';
+
+  @override
+  String get routesBeta => '运动路线';
+
+  @override
+  String get routesBetaHint => '从 GPX 或 FIT 文件导入跑步、骑行和徒步路线';
+
+  @override
+  String get routeBestsCaps => '最佳成绩';
+
+  @override
+  String get routeRecord => '纪录';
+
+  @override
+  String get routeLongest => '最长距离';
+
+  @override
+  String routeYourBest(String time) {
+    return '个人最佳 $time';
+  }
+
+  @override
+  String get widgetGlassSetting => '半透明背景';
+
+  @override
+  String get widgetGlassHint => '透过小组件显示壁纸。运行 One UI 7 或更高版本的三星设备会显示模糊效果。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

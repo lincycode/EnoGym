@@ -1,5 +1,21 @@
 [
   {
+    "version": "2.6.0",
+    "date": "2026-12-01",
+    "zh": [
+      "可从 GPX 或 FIT 导入跑步、骑行和徒步路线，查看轨迹、海拔、分段成绩与个人最佳。",
+      "训练结束时可逐项选择要存回方案的次数和重量，支持快捷数字输入、单独开始拉伸及按每周目标计算连续训练。",
+      "支持从 Hevy 粘贴训练、补记恢复活动、为进度照片添加备注；Wear OS 可查看动作备注。",
+      "新增 13 个动作，改进启动速度，修复训练结束页的睡眠和精力评分丢失等问题。"
+    ],
+    "en": [
+      "Import running, cycling and hiking routes from GPX or FIT, with maps, elevation, splits and personal bests.",
+      "Choose individual rep and weight changes to save to a routine, enter numbers faster, log stretches and track streaks by weekly goal.",
+      "Paste workouts from Hevy, log past recovery activities, annotate progress photos and read exercise notes on Wear OS.",
+      "Adds 13 exercises, speeds up startup and fixes lost sleep and energy ratings when returning to a workout."
+    ]
+  },
+  {
     "version": "2.5.0",
     "date": "2026-11-22",
     "zh": [

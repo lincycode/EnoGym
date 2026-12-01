@@ -276,27 +276,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         Pressable(
           scale: 0.98,
           onTap: () => _pickGroup(routine),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(
-              color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Row(
-              children: [
-                Icon(PhosphorIconsRegular.folderSimple, size: 17, color: gc.textSecondary),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(t.routineGroup,
-                      style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
-                ),
-                Text(routine.group.isEmpty ? t.noGroup : routine.group,
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
-                const SizedBox(width: 6),
-                Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
-              ],
-            ),
-          ),
+          child: _GroupCard(routine: routine),
         ),
         const SizedBox(height: 24),
         _label(gc, t.exercisesWithCount(count)),
@@ -1281,7 +1261,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         );
     Future<void> ask(String title, double value, double max, double step, int major, String unit,
         void Function(double) apply,
-        {String Function(double)? format}) async {
+        {String Function(double)? format, bool typedDecimals = false}) async {
       final v = await askRuler(sheet,
           title: title,
           value: value,
@@ -1291,7 +1271,9 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           unit: unit,
           majorEvery: major,
           format: format,
-          tickLabel: format);
+          tickLabel: format,
+          typedDecimals: typedDecimals,
+          typeFirst: typedDecimals);
       if (v != null) apply(v);
     }
 
@@ -1312,7 +1294,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           fit.rulerStep,
           10,
           fit.units,
-          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v)))),
+          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v))),
+          typedDecimals: true),
     );
     void shiftReps(int by) {
       final from = p.reps ?? 10;
@@ -1333,7 +1316,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             max: 100,
             step: 1,
             majorEvery: 5,
-            hint: t.repsRangeHint);
+            hint: t.repsRangeHint,
+            typeFirst: true);
         if (v == null) return;
         final next = v.round().clamp(1, 999);
         final max = p.repsMax;
@@ -1544,6 +1528,84 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         ),
       ),
     );
+  }
+}
+
+class _GroupCard extends StatelessWidget {
+  const _GroupCard({
+    required this.routine,
+  });
+
+  final Routine routine;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Icon(PhosphorIconsRegular.folderSimple, size: 17,
+              color: gc.textSecondary),
+          const SizedBox(width: 12),
+          _buildGroupLabels(gc),
+          const SizedBox(width: 6),
+          Icon(PhosphorIconsRegular.caretRight, size: 14,
+              color: gc.textTertiary),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGroupLabels(GymColors gc) {
+    final group = routine.group.isEmpty ? t.noGroup : routine.group;
+    if (group.length > 50) {
+      return Expanded(
+          child: Column(
+              crossAxisAlignment: .start,
+              spacing: 2,
+              children: [
+                Text(
+                    t.routineGroup,
+                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                          group,
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+          ),
+      );
+    }
+
+    return Expanded(child: Row(
+      children: [
+        Text(t.routineGroup,
+            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(group,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+              style: AppTheme.f(
+                  12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+        ),
+      ],
+    ));
   }
 }
 

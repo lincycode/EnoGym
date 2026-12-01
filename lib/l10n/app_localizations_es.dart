@@ -3127,6 +3127,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weekStartSetting => 'La semana empieza el';
 
   @override
+  String get streakByGoalSetting => 'Racha por objetivo semanal';
+
+  @override
   String get stepOutOfWorkout => 'Pausar y salir';
 
   @override
@@ -8430,6 +8433,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get helpStreakQ => '¿Por qué se ha roto mi racha?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'Con un plan semanal, un día planeado sin entreno la rompe. Marca el día como libre con una pulsación larga en Inicio, o activa Ajustes › $section › $row para que solo cuente tu objetivo semanal.';
+  }
+
+  @override
   String get helpPlatesQ => '¿Cuántos discos pongo en la barra?';
 
   @override
@@ -8856,6 +8867,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recoveryJustLog => 'Apuntar sin temporizador';
+
+  @override
+  String get recoveryWhen => 'Cuándo';
+
+  @override
+  String get recoveryWhenHelp => '¿Cuándo fue la sesión?';
+
+  @override
+  String get recoveryErrFuture => 'Esa hora aún no ha llegado';
 
   @override
   String recoveryRoundOf(int n, int total) {
@@ -9406,4 +9426,156 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scannerGet => 'Descargar GymMane Scanner';
+
+  @override
+  String get routeDistanceCaps => 'DISTANCIA';
+
+  @override
+  String get routeSplits => 'Parciales';
+
+  @override
+  String get routePaceCaps => 'RITMO';
+
+  @override
+  String get routeLabel => 'Ruta';
+
+  @override
+  String get routeMoving => 'Tiempo en movimiento';
+
+  @override
+  String get routeClimb => 'Desnivel';
+
+  @override
+  String get routeHeart => 'Pulso medio';
+
+  @override
+  String get routeSpeed => 'Velocidad media';
+
+  @override
+  String get routeEnergy => 'Calorías';
+
+  @override
+  String get routeBpm => 'ppm';
+
+  @override
+  String get routeLook => 'Estilo de la ruta';
+
+  @override
+  String get routeLookNormal => 'Normal';
+
+  @override
+  String get routeLook3d => '3D';
+
+  @override
+  String get routeLookLed => 'LED';
+
+  @override
+  String get routeLineColor => 'Color de la línea';
+
+  @override
+  String get importRoute => 'Importar ruta';
+
+  @override
+  String get importRouteHint => 'GPX o FIT · Strava, Garmin, Komoot';
+
+  @override
+  String get routeNoneFound => 'Ese archivo no trae ninguna ruta';
+
+  @override
+  String get routeAlreadyHere => 'Esas rutas ya estaban';
+
+  @override
+  String routesAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rutas añadidas',
+      one: 'Ruta añadida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeAdd => 'Añadir la ruta';
+
+  @override
+  String get routeAddHint => 'GPX o FIT de tu reloj, Strava o Komoot';
+
+  @override
+  String get useRuler => 'Usar la regla';
+
+  @override
+  String get aiSetting => 'Funciones con IA';
+
+  @override
+  String get aiSettingHint =>
+      'Muestra las opciones de pedirle una rutina o una comida a tu propio asistente. EnoGym nunca habla con una IA: tú copias y pegas.';
+
+  @override
+  String get importPasteHintNoAi => 'Pega aquí una rutina: una compartida desde EnoGym, JSON o CSV.';
+
+  @override
+  String get momentAddNote => 'Añadir nota';
+
+  @override
+  String get momentNoteTitle => 'Nota de la foto';
+
+  @override
+  String get momentNoteHint => 'Bombeo, luz, hora del día…';
+
+  @override
+  String get saveChangesPickBody =>
+      'Elige qué cambios guardar. La próxima vez que empieces la rutina, los tendrá.';
+
+  @override
+  String get stretchStartNow => 'Empezar ahora';
+
+  @override
+  String get stretchStartHint => 'Un entreno solo con este estiramiento, para registrarlo';
+
+  @override
+  String get stretchAddToSession => 'Añadir al entreno';
+
+  @override
+  String get stretchAddHint => 'Se suma al entreno que tienes abierto';
+
+  @override
+  String get hevyPasteRow => 'Pegar un entreno de Hevy';
+
+  @override
+  String get hevyPasteHint =>
+      'En Hevy, comparte el entreno como texto, cópialo y pégalo aquí. Los ejercicios se buscan en la biblioteca por su nombre.';
+
+  @override
+  String get hevyPasteNothing => 'Todavía no hay series en este texto.';
+
+  @override
+  String get hevyImport => 'Añadir al historial';
+
+  @override
+  String get routesBeta => 'Rutas';
+
+  @override
+  String get routesBetaHint => 'Carreras, bici y rutas desde archivos GPX o FIT';
+
+  @override
+  String get routeBestsCaps => 'MARCAS';
+
+  @override
+  String get routeRecord => 'Récord';
+
+  @override
+  String get routeLongest => 'Más larga';
+
+  @override
+  String routeYourBest(String time) {
+    return 'Tu mejor: $time';
+  }
+
+  @override
+  String get widgetGlassSetting => 'Fondo translúcido';
+
+  @override
+  String get widgetGlassHint =>
+      'Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado.';
 }

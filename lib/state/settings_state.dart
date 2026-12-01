@@ -45,6 +45,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
   bool heatmapLabels = true;
@@ -114,6 +115,36 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     showMiniBody = !showMiniBody;
     _persist();
     notifyListeners();
+  }
+
+  bool typeNumbers = false;
+  bool aiOn = true;
+  bool routesOn = true;
+  bool widgetGlass = false;
+
+  void toggleWidgetGlass() {
+    widgetGlass = !widgetGlass;
+    _persist();
+    notifyListeners();
+  }
+
+  void setRoutesOn(bool on) {
+    if (routesOn == on) return;
+    routesOn = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleAi() {
+    aiOn = !aiOn;
+    _persist();
+    notifyListeners();
+  }
+
+  void setTypeNumbers(bool on) {
+    if (typeNumbers == on) return;
+    typeNumbers = on;
+    _persist();
   }
 
   void toggleAskCheckIn() {
@@ -705,6 +736,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     weekStartDay = weekday;
     _persist();
     _refreshWidgets();
+    notifyListeners();
+  }
+
+  void toggleStreakByGoal() {
+    streakByGoal = !streakByGoal;
+    _persist();
+    _refreshWidgets();
+    refreshAwards();
     notifyListeners();
   }
 
