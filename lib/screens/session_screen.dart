@@ -775,7 +775,7 @@ class SessionScreen extends StatelessWidget {
         },
         child: _ticking(() {
           final over = s.restOvertime;
-          if (over != null) return _restOvertimeCloud(context, gc, over);
+          if (over != null) return _restOvertimeBar(gc, over);
           final left = s.restRemaining ?? 0;
           final total = fit.restTotal <= 0 ? 1 : fit.restTotal;
           return _dockFrame(
@@ -811,48 +811,63 @@ class SessionScreen extends StatelessWidget {
         }),
       );
 
-  Widget _restOvertimeCloud(BuildContext context, GymColors gc, int seconds) {
+  Widget _restOvertimeBar(GymColors gc, int seconds) {
     final time = '+${clockLabel(seconds)}';
-    final reducedMotion = MediaQuery.disableAnimationsOf(context);
     return Center(
-      child: SizedBox(
-        width: 248,
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: reducedMotion ? 1.0 : 0.0, end: 1.0),
-          duration: reducedMotion ? Duration.zero : const Duration(milliseconds: 240),
-          curve: Curves.easeOutCubic,
-          builder: (_, blend, child) => CustomPaint(
-            painter: _RestCloudPainter(
-              blend: blend,
-              top: Color.alphaBlend(gc.accentSoft, gc.bgRaised),
-              bottom: gc.bgRaised,
-              border: Color.alphaBlend(gc.accent.withValues(alpha: .15), gc.border),
-            ),
-            child: child,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Material(
+          color: gc.bgRaised,
+          elevation: 2,
+          shadowColor: Colors.black.withValues(alpha: 0.18),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(color: gc.border),
           ),
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(23, 12, 17, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 10, 6),
             child: Row(children: [
+              Icon(PhosphorIconsRegular.timer, size: 22, color: gc.accent),
+              const SizedBox(width: 12),
               Expanded(
                 child: Semantics(
                   label: t.restOvertime,
                   value: time,
                   excludeSemantics: true,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    FitText(t.restOvertime,
-                        style: AppTheme.f(11, weight: FontWeight.w800, color: gc.accent)),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: RollingText(time,
-                          countsDown: false,
-                          style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.06)),
-                    ),
-                  ]),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.restOvertime,
+                          style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Ltr(child: RollingText(time, countsDown: false,
+                            style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text))),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
-              _dockButton(gc, t.endRest, fit.skipRest),
+              Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: fit.skipRest,
+                    style: TextButton.styleFrom(
+                      foregroundColor: gc.accent,
+                      backgroundColor: gc.accentSoft,
+                      minimumSize: const Size(48, 36),
+                      tapTargetSize: MaterialTapTargetSize.padded,
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                      textStyle: AppTheme.f(13, weight: FontWeight.w800),
+                    ),
+                    child: Text(t.endRest, textAlign: TextAlign.center),
+                  ),
+                ),
+              ),
             ]),
           ),
         ),
@@ -2127,7 +2142,7 @@ class SessionScreen extends StatelessWidget {
         },
         child: _ticking(() {
           final over = s.restOvertime;
-          return over == null ? _restPanel(context, gc, s) : _restOvertimeCloud(context, gc, over);
+          return over == null ? _restPanel(context, gc, s) : _restOvertimeBar(gc, over);
         }),
       );
 
@@ -3158,42 +3173,6 @@ Widget _addRow(BuildContext sheetCtx, GymColors gc, Exercise ex) {
       ),
     ),
   );
-}
-
-class _RestCloudPainter extends CustomPainter {
-  const _RestCloudPainter({required this.blend, required this.top, required this.bottom, required this.border});
-
-  final double blend;
-  final Color top, bottom, border;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width - 2;
-    final h = size.height - 2;
-    final shape = Path()
-      ..moveTo(0, h * .54)
-      ..cubicTo(0, h * .25, w * .08, h * .14, w * .19, h * .14)
-      ..cubicTo(w * .25, h * .14, w * .28, h * (.14 - .15 * blend), w * .36, h * (.14 - .11 * blend))
-      ..cubicTo(w * .45, h * (.14 - .12 * blend), w * .49, h * .13, w * .56, h * .13)
-      ..cubicTo(w * .64, h * .13, w * .69, h * (.14 - .12 * blend), w * .78, h * (.14 - .05 * blend))
-      ..cubicTo(w * .92, h * .15, w, h * .24, w, h * .54)
-      ..cubicTo(w, h * .82, w * .92, h * .95, w * .80, h * .95)
-      ..cubicTo(w * .68, h * .95, w * .63, h * (.95 + .055 * blend), w * .52, h * .95)
-      ..cubicTo(w * .39, h * (.95 - .035 * blend), w * .33, h * (.95 + .03 * blend), w * .20, h * .94)
-      ..cubicTo(w * .08, h * .92, 0, h * .82, 0, h * .54)
-      ..close();
-    canvas.save();
-    canvas.translate(1, 1);
-    canvas.drawShadow(shape, Colors.black.withValues(alpha: .24), 4, false);
-    final gradient = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [top, bottom]);
-    canvas.drawPath(shape, Paint()..shader = gradient.createShader(Offset.zero & Size(w, h)));
-    canvas.drawPath(shape, Paint()..color = border..style = PaintingStyle.stroke);
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_RestCloudPainter oldDelegate) =>
-      oldDelegate.blend != blend || oldDelegate.top != top || oldDelegate.bottom != bottom || oldDelegate.border != border;
 }
 
 class _ExerciseStage extends StatefulWidget {
