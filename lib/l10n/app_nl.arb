@@ -104,6 +104,7 @@
   "logBodyweight": "GEWICHT LOGGEN",
   "trackWeight": "Volg je gewicht in de loop van de tijd",
   "muscleMap": "SPIERKAART",
+  "bodyMap": "Lichaamskaart",
   "days7": "7 D",
   "days30": "30 D",
   "days90": "90 D",
@@ -468,7 +469,6 @@
   "diffIntermediate": "Gemiddeld",
   "about": "OVER",
   "version": "Versie {v}",
-  "aboutBlurb": "Gemaakt door sporters, voor sporters.",
   "freeForever": "Voor altijd gratis",
   "freeForeverWhy": "Geen abonnement, geen advertenties, niets achter een betaalmuur.",
   "fullyOffline": "100% offline",
@@ -736,6 +736,8 @@
   "alarmStyleTitle": "Als de rust voorbij is",
   "alarmStyleLoud": "Altijd afgaan",
   "alarmStyleQuiet": "Stille modus volgen",
+  "alarmStyleVibrate": "Alleen trillen",
+  "alarmStyleHint": "Altijd afgaan gebruikt het alarmvolume, ook op stil. Stille modus volgen gebruikt het meldingsvolume en trilt alleen als je telefoon op stil staat.",
   "suggestedPicks": "Voorgesteld voor jou",
   "moreOptions": "Meer opties",
   "suggestInWorkouts": "Voorstellen in snelle trainingen",
@@ -1519,7 +1521,6 @@
   "momentsDays": "Dagen met een foto",
   "awardsPick": "Kiezen voor je profiel",
   "awardsPickHint": "Tik op de medailles die je op je profiel wilt",
-
   "gymPassPicture": "Een foto van de code bewaren",
   "gymPassPictureHint": "Voor codes die de app niet kan lezen: toont je foto op volle helderheid",
   "gymPassPictureFormat": "Foto",
@@ -1530,7 +1531,6 @@
   "rotatePhoto": "Draaien",
   "cardioNoSets": "Cardio telt niet mee voor je sets per spier per week",
   "estOneRm": "geschatte 1RM",
-
   "newInWorkout": "Nieuw in deze training",
   "newInWorkoutHint": "Voeg het toe aan {routine} met de sets die je net deed. De rest van de routine blijft hetzelfde.",
   "addedToRoutine": "Toegevoegd",
@@ -1603,7 +1603,6 @@
   "healthLinkDenied": "Health Connect gaf geen toestemming",
   "healthOpenSettings": "Openen",
   "hrMaxShort": "max {bpm}",
-
   "setNote": "Notitie bij deze set",
   "setNoteHint": "Grip, een pijntje, een tip die werkte…",
   "setNoteLast": "Vorige keer: {note}",
@@ -1662,17 +1661,13 @@
   "circuitNoSteps": "Voeg minstens één oefening toe",
   "circuitPrevious": "Vorige",
   "circuitUpNext": "Nu komt",
-
   "onbHello": "Hoi, {name}",
   "onbPlaceHero": "oefeningen die je kunt doen",
-
   "settingsRests": "Rust",
   "settingsDuring": "Tijdens het trainen",
   "settingsLook": "Weergave",
-
   "importCardTitle": "Haal je workouts hierheen",
   "importCardBody": "Uit Hevy, Strong, FitNotes en meer",
-
   "homeCardsTitle": "Kaarten op Start",
   "homeCardsHint": "Wat je aanzet, verschijnt op Start",
   "homeCardFocus": "Vandaag",
@@ -1744,12 +1739,9 @@
   "reportSharePdf": "PDF delen",
   "reportShareCsv": "CSV exporteren",
   "reportShareCsvBoth": "CSV exporteren (trainingen en voeding)",
-
   "newExerciseHint": "Alleen de naam is verplicht. De rest helpt, maar je kunt het later toevoegen.",
-
   "supportThanksTitle": "Fijn dat je er bent 🤍",
   "supportThanksBody": "GymMane is gratis en blijft dat, zonder advertenties en zonder addertjes.\n\nHelpt het je bij het trainen? Een kopje koffie maakt mijn dag goed ☕\nEn lukt dat niet, geen probleem: een ster op GitHub ook ⭐",
-
   "recapPull": "Blijf trekken om je {month} te zien",
   "recapRelease": "Loslaten",
   "recapHi": "Hoi, {name}",
@@ -1825,7 +1817,6 @@
   "recapFoodWaterLabel": "Water/dag",
   "recapFoodTimes": "{n, plural, =1{1 dag} other{{n} dagen}}",
   "recapFoodStarKicker": "Je eten van de maand",
-
   "quickAddAmount": "Hoeveel je had",
   "dishArchive": "Archiveren",
   "dishUnarchive": "Terugzetten",
@@ -2237,16 +2228,13 @@
   "waterExplain": "Ongeveer 35 ml per kilo lichaamsgewicht, plus wat extra voor elke minuut training. Drink meer op warme dagen.",
   "autoBackupSync": "Nu synchroniseren",
   "autoBackupMerged": "De wijzigingen van je andere apparaten zijn binnen",
-  "autoBackupSyncHint": "Deel deze map met Syncthing en elk apparaat haalt op wat de andere hier achterlaten. Samenvoegen verwijdert nooit iets.",
   "webPhoneFolder": "Gedeelde map",
   "webPhoneFolderHow": "Wordt gekozen bij het installeren van de server. Om hem te wijzigen, zet je GYMMANE_SYNC in het .env-bestand van de server en herstart je hem.",
   "webPhoneOffHow": "Om het aan te zetten, haal je GYMMANE_SYNC=off uit het .env-bestand van de server en herstart je hem.",
   "webPhoneDevices": "{n, plural, =0{Nog geen telefoon gesynchroniseerd} =1{1 telefoon gesynchroniseerd} other{{n} telefoons gesynchroniseerd}}",
   "webPhoneError": "Kon de map niet lezen: {error}",
-
   "duplicateExercise": "Dupliceren",
   "exerciseCopyName": "{name} (kopie)",
-
   "appIcon": "App-pictogram",
   "appIconColors": "Kleuren",
   "appIconDefault": "Origineel",
@@ -2309,7 +2297,6 @@
   "routineNotesAdded": "Routinenotities toegevoegd",
   "todayNotNow": "Niet nu",
   "todayRestBody": "Rust hoort bij het plan. Je spieren groeien terwijl je herstelt.",
-
   "webSignOut": "Afmelden",
   "wearSyncTitle": "Telefoon",
   "wearSyncNever": "Nog niet gesynchroniseerd",
@@ -2396,7 +2383,6 @@
   "watchLast": "Gesynchroniseerd op {when}.",
   "watchLastWith": "Gesynchroniseerd met {name} op {when}.",
   "watchTip": "Bèta: nog niet op elk horloge getest. Werkt het niet, laat het ons weten op GitHub.",
-
   "bfAbdomen": "Buik (ter hoogte van de navel)",
   "bfHipWide": "Heup (breedste punt)",
   "bfNeckBelow": "Nek (onder de adamsappel)",
@@ -2428,7 +2414,6 @@
   "qsTitle": "Tegels in Snelle instellingen",
   "qsToday": "Training van vandaag",
   "qsTodayHint": "Net als de NFC-sticker: opent wat er vandaag op het plan staat",
-
   "jumpSet": "Sprongset",
   "jumpSetHint": "Rust ook na elke gekoppelde oefening en ga dan door naar de volgende.",
   "jumpSetLink": "Maak er een sprongset van",

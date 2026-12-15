@@ -113,7 +113,7 @@ mixin RoutinesState on FitCore, LibraryState {
           if (exerciseById(slotExercise(slot)) case final ex?) (slot: slot, ex: ex),
       ];
 
-  Routine? get todayRoutine => routineOn(DateTime.now());
+  Routine? get todayRoutine => routineOn(todayDate());
 
   DateTime? lastDoneOf(String routineId) {
     DateTime? last;
@@ -126,8 +126,7 @@ mixin RoutinesState on FitCore, LibraryState {
   int? daysSinceDone(String routineId) {
     final last = lastDoneOf(routineId);
     if (last == null) return null;
-    final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day).difference(DateTime(last.year, last.month, last.day)).inDays;
+    return daysBetween(dayOf(last), todayDate());
   }
 
   List<Routine> get activeRoutines => [for (final r in routines) if (!r.archived) r];
@@ -238,22 +237,43 @@ mixin RoutinesState on FitCore, LibraryState {
   static String _moveKey(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-  List<String> planIdsFor(DateTime day) => planMoves[_moveKey(day)] ?? planIdsOn(day.weekday);
+  List<String> planIdsFor(DateTime day) {
+    final key = _dayKey(day);
+    return planMoves[_moveKey(key)] ?? planIdsOn(key.weekday);
+  }
 
-  bool movedOn(DateTime day) => planMoves.containsKey(_moveKey(day));
+  bool movedOn(DateTime day) => planMoves.containsKey(_moveKey(_dayKey(day)));
 
   Routine? routineById(String id) => _routine(id);
 
   @override
   bool get rotating => rotation && rotationRoutines.isNotEmpty;
 
-  List<Routine> get rotationRoutines => [for (final id in rotationIds) ?_routine(id)];
+  List<Routine> get rotationRoutines {
+    final out = <Routine>[];
+    for (final id in rotationIds) {
+      final r = _stepRoutine(id);
+      if (r != null && !out.contains(r)) out.add(r);
+    }
+    return out;
+  }
 
   static bool isRestStep(String id) => id.startsWith('rest-');
 
+  static String routineOfStep(String step) {
+    final i = step.lastIndexOf('#');
+    return i < 0 ? step : step.substring(0, i);
+  }
+
+  Routine? _stepRoutine(String step) => isRestStep(step) ? null : _routine(routineOfStep(step));
+
+  Routine? rotationStepRoutine(String step) => _stepRoutine(step);
+
+  bool inRotation(String routineId) => rotationIds.any((s) => routineOfStep(s) == routineId);
+
   List<String> get rotationSteps => [
         for (final id in rotationIds)
-          if (isRestStep(id) || _routine(id) != null) id,
+          if (isRestStep(id) || _stepRoutine(id) != null) id,
       ];
 
   ({int index, DateTime? rest}) get _rotationCursor {
@@ -262,7 +282,7 @@ mixin RoutinesState on FitCore, LibraryState {
     var i = steps.indexOf(rotationNextId);
     if (i < 0) i = 0;
     if (!isRestStep(steps[i])) return (index: i, rest: null);
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     var day = _dayKey(rotationRestDay ?? today);
     while (isRestStep(steps[i]) && day.isBefore(today)) {
       i = (i + 1) % steps.length;
@@ -274,7 +294,7 @@ mixin RoutinesState on FitCore, LibraryState {
   Routine? get rotationNext {
     if (rotationRoutines.isEmpty) return null;
     final c = _rotationCursor;
-    return c.rest == null ? _routine(rotationSteps[c.index]) : null;
+    return c.rest == null ? _stepRoutine(rotationSteps[c.index]) : null;
   }
 
   Routine? get rotationUpcoming {
@@ -284,17 +304,17 @@ mixin RoutinesState on FitCore, LibraryState {
     while (isRestStep(steps[i])) {
       i = (i + 1) % steps.length;
     }
-    return _routine(steps[i]);
+    return _stepRoutine(steps[i]);
   }
 
   int get rotationStep => rotationRoutines.isEmpty ? 0 : _rotationCursor.index;
 
-  bool get restingToday => restOn(DateTime.now());
+  bool get restingToday => restOn(todayDate());
 
   bool restOn(DateTime day) {
     if (rotating) return rotationRestOn(day);
     final key = _dayKey(day);
-    if (key.isBefore(_dayKey(DateTime.now())) || _sessionsOnDay(key).isNotEmpty) return false;
+    if (key.isBefore(todayDate()) || _sessionsOnDay(key).isNotEmpty) return false;
     return routinesOn(key).isEmpty && nextPlannedAfter(key) != null;
   }
 
@@ -310,29 +330,29 @@ mixin RoutinesState on FitCore, LibraryState {
   bool rotationRestOn(DateTime day) {
     if (!rotating) return false;
     final key = _dayKey(day);
-    if (key.isBefore(_dayKey(DateTime.now())) || _sessionsOnDay(key).isNotEmpty) return false;
+    if (key.isBefore(todayDate()) || _sessionsOnDay(key).isNotEmpty) return false;
     return _rotationOn(day).isEmpty;
   }
 
   List<Routine> _rotationOn(DateTime day) {
     final key = _dayKey(day);
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     final done = [
       for (final s in _sessionsOnDay(key))
-        if (s.routineId != null && rotationIds.contains(s.routineId)) ?_routine(s.routineId!),
+        if (s.routineId != null && inRotation(s.routineId!)) ?_routine(s.routineId!),
     ];
     if (key.isBefore(today) || done.isNotEmpty) return done;
     final steps = rotationSteps;
     final c = _rotationCursor;
     var rest = c.rest;
-    if (rest == null) return [?_routine(steps[c.index])];
+    if (rest == null) return [?_stepRoutine(steps[c.index])];
     var i = c.index;
     while (isRestStep(steps[i])) {
       if (!key.isAfter(rest!)) return const [];
       i = (i + 1) % steps.length;
       rest = shiftDays(rest, 1);
     }
-    return [?_routine(steps[i])];
+    return [?_stepRoutine(steps[i])];
   }
 
   @override
@@ -384,17 +404,42 @@ mixin RoutinesState on FitCore, LibraryState {
 
   void _pointRotation(String id, [DateTime? rest]) {
     rotationNextId = id;
-    rotationRestDay = isRestStep(id) ? _dayKey(rest ?? DateTime.now()) : null;
+    rotationRestDay = isRestStep(id) ? _dayKey(rest ?? todayDate()) : null;
   }
 
   void toggleRotationRoutine(String id) {
     if (_routine(id) == null) return;
     _settleRotation();
-    if (rotationIds.remove(id)) {
-      if (rotationNextId == id) rotationNextId = '';
+    if (inRotation(id)) {
+      if (routineOfStep(rotationNextId) == id && !isRestStep(rotationNextId)) rotationNextId = '';
+      rotationIds.removeWhere((s) => !isRestStep(s) && routineOfStep(s) == id);
     } else {
       rotationIds.add(id);
     }
+    _fixRotationNext();
+    _planChanged();
+  }
+
+  void repeatRotationStep(String step) {
+    final r = _stepRoutine(step);
+    if (r == null) return;
+    _settleRotation();
+    var n = 2;
+    while (rotationIds.contains('${r.id}#$n')) {
+      n++;
+    }
+    rotationIds.add('${r.id}#$n');
+    _planChanged();
+  }
+
+  void removeRotationStep(String step) {
+    final steps = rotationSteps;
+    final i = steps.indexOf(step);
+    if (i < 0) return;
+    _settleRotation();
+    if (rotationNextId == step) _pointRotation(steps[(i + 1) % steps.length]);
+    rotationIds.remove(step);
+    if (rotationNextId == step) rotationNextId = '';
     _fixRotationNext();
     _planChanged();
   }
@@ -430,13 +475,16 @@ mixin RoutinesState on FitCore, LibraryState {
   void _advanceRotation(String? routineId, DateTime on) {
     if (!rotation || routineId == null) return;
     final steps = rotationSteps;
-    final i = steps.indexOf(routineId);
+    final at = steps.indexOf(rotationNextId);
+    final i = at >= 0 && !isRestStep(steps[at]) && routineOfStep(steps[at]) == routineId
+        ? at
+        : steps.indexWhere((s) => !isRestStep(s) && routineOfStep(s) == routineId);
     if (i < 0) return;
     _pointRotation(steps[(i + 1) % steps.length], shiftDays(on, 1));
   }
 
   void _fixRotationNext() {
-    rotationIds.removeWhere((id) => !isRestStep(id) && _routine(id) == null);
+    rotationIds.removeWhere((id) => !isRestStep(id) && _stepRoutine(id) == null);
     if (rotationIds.contains(rotationNextId)) return;
     _pointRotation(rotationIds.isEmpty ? '' : rotationIds.first);
   }
@@ -473,7 +521,7 @@ mixin RoutinesState on FitCore, LibraryState {
   }
 
   void _pruneMoves() {
-    final cutoff = _moveKey(_dayKey(DateTime.now()).subtract(const Duration(days: 14)));
+    final cutoff = _moveKey(todayDate().subtract(const Duration(days: 14)));
     planMoves.removeWhere((k, _) => k.compareTo(cutoff) < 0);
   }
 
@@ -680,11 +728,13 @@ mixin RoutinesState on FitCore, LibraryState {
   }
 
   void _unplanRoutine(String id) {
-    final i = rotationIds.indexOf(id);
-    if (i >= 0) {
-      if (rotationNextId == id) _pointRotation(rotationIds[(i + 1) % rotationIds.length]);
-      rotationIds.removeAt(i);
+    bool mine(String s) => !isRestStep(s) && routineOfStep(s) == id;
+    if (mine(rotationNextId)) {
+      final i = rotationIds.indexOf(rotationNextId);
+      final after = [for (var k = 1; k <= rotationIds.length; k++) rotationIds[(i + k) % rotationIds.length]];
+      _pointRotation(after.firstWhere((s) => !mine(s), orElse: () => ''));
     }
+    rotationIds.removeWhere(mine);
     _fixRotationNext();
     weeklyPlan.removeWhere((_, v) => v == id);
     for (final extras in planExtras.values) {
@@ -945,6 +995,121 @@ mixin RoutinesState on FitCore, LibraryState {
     if (!r.jumped.remove(exId)) r.jumped.add(exId);
     _persist();
     notifyListeners();
+  }
+
+  List<List<String>> _routineBlocks(Routine r) {
+    final out = <List<String>>[];
+    var open = false;
+    for (final slot in r.exerciseIds) {
+      if (open) {
+        out.last.add(slot);
+      } else {
+        out.add([slot]);
+      }
+      open = r.chained.contains(slot);
+    }
+    return out;
+  }
+
+  bool _arrangeable(List<String> block) => block.every((slot) {
+        final ex = exerciseById(slotExercise(slot));
+        return ex != null && countsForMuscles(ex.id);
+      });
+
+  ({Set<String> main, Set<String> side}) _blockMuscles(List<String> block) {
+    final main = <String>{};
+    final side = <String>{};
+    for (final slot in block) {
+      final ex = exerciseById(slotExercise(slot));
+      if (ex == null) continue;
+      main.add(ex.primary);
+      side.addAll(ex.secondary);
+    }
+    return (main: main, side: side.difference(main));
+  }
+
+  int _muscleClash(List<String> a, List<String> b) {
+    final x = _blockMuscles(a);
+    final y = _blockMuscles(b);
+    return 2 * x.main.intersection(y.main).length +
+        x.main.intersection(y.side).length +
+        y.main.intersection(x.side).length;
+  }
+
+  VoidCallback _arrangeUndo(Routine r) {
+    final ids = [...r.exerciseIds];
+    final chained = {...r.chained};
+    final jumped = {...r.jumped};
+    return () {
+      r.exerciseIds
+        ..clear()
+        ..addAll(ids);
+      r.chained
+        ..clear()
+        ..addAll(chained);
+      r.jumped
+        ..clear()
+        ..addAll(jumped);
+      persistNow();
+      notifyListeners();
+    };
+  }
+
+  bool canArrangeRoutine(Routine r) => _routineBlocks(r).where(_arrangeable).length >= 3;
+
+  VoidCallback? spreadRoutineMuscles(String routineId) {
+    final r = _routine(routineId);
+    if (r == null) return null;
+    final blocks = _routineBlocks(r);
+    final spots = [for (var i = 0; i < blocks.length; i++) if (_arrangeable(blocks[i])) i];
+    if (spots.length < 3) return null;
+    final pool = [for (final i in spots) blocks[i]];
+    final order = [pool.removeAt(0)];
+    while (pool.isNotEmpty) {
+      var best = 0;
+      var low = _muscleClash(order.last, pool[0]);
+      for (var i = 1; i < pool.length && low > 0; i++) {
+        final c = _muscleClash(order.last, pool[i]);
+        if (c < low) {
+          low = c;
+          best = i;
+        }
+      }
+      order.add(pool.removeAt(best));
+    }
+    for (var k = 0; k < spots.length; k++) {
+      blocks[spots[k]] = order[k];
+    }
+    final next = [for (final b in blocks) ...b];
+    if (listEquals(next, r.exerciseIds)) return null;
+    final undo = _arrangeUndo(r);
+    r.exerciseIds
+      ..clear()
+      ..addAll(next);
+    persistNow();
+    notifyListeners();
+    return undo;
+  }
+
+  ({int pairs, VoidCallback undo})? pairRoutineSupersets(String routineId) {
+    final r = _routine(routineId);
+    if (r == null) return null;
+    final blocks = _routineBlocks(r);
+    final pick = <String>[];
+    for (var i = 0; i < blocks.length - 1; i++) {
+      final a = blocks[i];
+      final b = blocks[i + 1];
+      if (a.length != 1 || b.length != 1 || !_arrangeable(a) || !_arrangeable(b)) continue;
+      if (_muscleClash(a, b) > 0) continue;
+      pick.add(a.single);
+      i++;
+    }
+    if (pick.isEmpty) return null;
+    final undo = _arrangeUndo(r);
+    r.chained.addAll(pick);
+    persistNow();
+    notifyListeners();
+    return (pairs: pick.length, undo: undo);
   }
 
   void bumpRoutineSets(String routineId, String exId, int delta) {

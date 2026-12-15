@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -32,6 +33,7 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/when_row.dart';
 import '../services/file_share.dart';
+import '../services/health_steps.dart';
 import '../services/community_apps.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
@@ -124,8 +126,7 @@ Future<void> _copyDay(BuildContext context) async {
 }
 
 String _dayName(DateTime day) {
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
+  final today = todayDate();
   if (day == today) return t.nutritionToday;
   if (day == shiftDays(today, -1)) return t.nutritionYesterday;
   return t.longDate(day);
@@ -164,8 +165,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
   }
 
   String get _dayLabel {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayDate();
     final day = fit.nutritionDay;
     if (day == today) return t.nutritionToday;
     if (day == shiftDays(today, -1)) return t.nutritionYesterday;
@@ -206,7 +206,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
       title: t.nutrition,
       subtitle: _dayLabel,
       onBack: fit.backFromNutrition,
-      badge: BetaTag(t.sectionBeta),
       actions: [
         RoundAction(
           label: t.nutritionCopyDay,
@@ -423,10 +422,7 @@ class _WeekStripState extends State<_WeekStrip> {
   late final PageController _pages = PageController(initialPage: _pageOf(fit.nutritionDay));
   bool _moving = false;
 
-  DateTime get _today {
-    final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day);
-  }
+  DateTime get _today => todayDate();
 
   DateTime _startOf(DateTime day) => shiftDays(day, -((day.weekday - fit.weekStartDay + 7) % 7));
 
@@ -591,7 +587,7 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
       padding: EdgeInsets.only(top: pad.top, bottom: pad.bottom),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         padding: EdgeInsets.only(left: pad.left, right: pad.right),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -696,9 +692,8 @@ Widget _macroSummary(BuildContext context, Macros m) {
 
 void _loggedToast(BuildContext context, FoodEntry e) {
   HapticFeedback.lightImpact();
-  final day = DateTime(e.at.year, e.at.month, e.at.day);
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
+  final day = dayOf(e.at);
+  final today = todayDate();
   final when = day == fit.nutritionDay
       ? null
       : day == shiftDays(today, 1)

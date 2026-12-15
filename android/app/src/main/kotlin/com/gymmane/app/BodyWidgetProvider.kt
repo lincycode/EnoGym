@@ -15,6 +15,7 @@ class BodyWidgetProvider : RefreshingWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_body).apply {
                 bindThemedImage(context, widgetData, "body_img", R.drawable.preview_body)
+                bindCard(widgetData)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
         }

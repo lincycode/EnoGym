@@ -18,6 +18,7 @@ import '../app/own_build.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
 import '../services/route_import.dart';
+import '../widgets/activity_guide.dart';
 import '../widgets/hevy_paste_sheet.dart';
 import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
@@ -26,9 +27,13 @@ import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
 import '../services/gpx_file.dart';
 import '../services/fitnotes_backup.dart';
+import '../services/flex_backup.dart';
+import '../services/gymkeeper_backup.dart';
+import '../services/heart_rate.dart';
 import '../services/home_widget_bridge.dart';
 import '../services/notif_sound.dart';
 import '../services/rest_alarm.dart';
+import '../services/realm_reader.dart';
 import '../services/sqlite_reader.dart';
 import '../services/workout_import.dart';
 import '../state/fit_state.dart';
@@ -67,6 +72,7 @@ import 'profile_screen.dart';
 import 'strava_sheet.dart';
 
 import '../services/host.dart';
+import '../services/librepods_hrm.dart';
 import '../services/file_share.dart';
 import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
@@ -206,6 +212,23 @@ class SettingsScreen extends StatelessWidget {
                     () => '${fit.weekStartDay}',
                     (v) => fit.setWeekStart(int.parse(v)),
                   ),
+                  _choiceRow(
+                    context,
+                    gc,
+                    PhosphorIconsRegular.moonStars,
+                    t.dayStartSetting,
+                    [
+                      for (var h = 0; h <= kMaxDayCutoff; h++)
+                        (
+                          '$h',
+                          h == 0 ? t.dayStartMidnight : t.clockTime(DateTime(2000, 1, 1, h)),
+                          h == 0 ? PhosphorIconsRegular.moon : PhosphorIconsRegular.moonStars,
+                        ),
+                    ],
+                    () => '$dayCutoffHour',
+                    (v) => fit.setDayCutoff(int.parse(v)),
+                    hint: t.dayStartHint,
+                  ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleStreakByGoal,
@@ -265,6 +288,13 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     ),
 
+            if (fit.festiveSeason)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: fit.toggleFestive,
+                child: _prefRow(gc, PhosphorIconsRegular.snowflake, t.festiveSetting,
+                    TinySwitch(on: fit.festiveOn), hint: t.festiveSettingHint),
+              ),
             _choiceRow(
               context,
               gc,
@@ -282,7 +312,7 @@ class SettingsScreen extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: fit.toggleAi,
-              child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn), hint: t.aiSettingHint),
+              child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn)),
             ),
           ]),
           _Flash(label: t.ownDisplayEffects, child: _subhead(gc, t.ownDisplayEffects)),
@@ -502,6 +532,42 @@ class SettingsScreen extends StatelessWidget {
                     child: _prefRow(gc, PhosphorIconsRegular.sun, t.keepScreenOn,
                         TinySwitch(on: fit.keepScreenOn), hint: t.keepScreenOnHint),
                   ),
+                  if (HeartStrap.available)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _strapTap(context),
+                      child: _prefRow(
+                        gc,
+                        PhosphorIconsRegular.heartbeat,
+                        t.hrStrapSetting,
+                        Row(mainAxisSize: MainAxisSize.min, children: [
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 120),
+                            child: Text(
+                                fit.strapId.isEmpty
+                                    ? t.hrStrapConnect
+                                    : (fit.strapName.isEmpty ? t.hrStrapSetting : fit.strapName),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                        ]),
+                        hint: t.hrStrapHint,
+                      ),
+                    ),
+                  if (onAndroid)
+                    FutureBuilder<bool>(
+                      future: LibrePodsHrm.installed(),
+                      builder: (context, installed) => GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => fit.setLibrePodsHrm(!fit.librePodsHrm),
+                        child: _prefRow(gc, PhosphorIconsRegular.headphones, t.librePodsHrmSetting,
+                            TinySwitch(on: fit.librePodsHrm),
+                            hint: installed.data == false ? t.librePodsHrmMissing : t.librePodsHrmHint),
+                      ),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleAskCheckIn,
@@ -771,24 +837,63 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setNutritionBeta(!fit.nutritionBeta),
+                    child: _prefRow(gc, PhosphorIconsRegular.forkKnife, t.nutritionBeta,
+                        TinySwitch(on: fit.nutritionBeta),
+                        hint: t.nutritionBetaHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: fit.togglePass,
                     child: _prefRow(gc, PhosphorIconsRegular.qrCode, t.gymPass,
                         TinySwitch(on: fit.passOn), hint: t.gymPassSettingHint),
                   ),
 
           ]),
+          if (fit.nutritionBeta) ...[
+          const SizedBox(height: 22),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 0, 12),
+              child: Text(t.nutritionAboutTitle.toUpperCase(),
+                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                for (final (icon, title, body) in [
+                  (PhosphorIconsRegular.barbell, t.nutritionAboutWhatTitle, t.nutritionAboutWhat),
+                  (PhosphorIconsRegular.shieldCheck, t.nutritionAboutScanTitle, t.nutritionAboutScan),
+                  (PhosphorIconsRegular.deviceMobile, t.nutritionAboutLocalTitle, t.nutritionAboutLocal),
+                  (PhosphorIconsRegular.lightbulb, t.nutritionAboutIdeasTitle, t.nutritionAboutBeta),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      _rowIcon(gc, icon),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          const SizedBox(height: 2),
+                          Text(title, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+                          const SizedBox(height: 3),
+                          Text(body,
+                              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+                        ]),
+                      ),
+                    ]),
+                  ),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            _linkGroup(gc, [
+              (PhosphorIconsRegular.githubLogo, t.nutritionAboutSuggest, () => _open(context, '$_kRepoUrl/issues')),
+            ]),
+          ],
+
         ];
       case 'beta':
         return [
           _card(gc, [
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => fit.setNutritionBeta(!fit.nutritionBeta),
-                    child: _prefRow(gc, PhosphorIconsRegular.forkKnife, t.nutritionBeta,
-                        TinySwitch(on: fit.nutritionBeta),
-                        hint: t.nutritionBetaHint,
-                        badge: BetaTag(t.sectionBeta, small: true)),
-                  ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => fit.setRoutesOn(!fit.routesOn),
@@ -807,22 +912,21 @@ class SettingsScreen extends StatelessWidget {
                   ),
 
           ]),
-          const SizedBox(height: 28),
+          const SizedBox(height: 22),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 0, 12),
-            child: Text(t.nutritionAboutTitle.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textSecondary, letterSpacing: 1.4)),
+            child: Text(t.betaAboutTitle.toUpperCase(),
+                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
             decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               for (final (icon, title, body) in [
-                (PhosphorIconsRegular.barbell, t.nutritionAboutWhatTitle, t.nutritionAboutWhat),
-                if (!kIsWeb && Platform.isAndroid)
-                  (PhosphorIconsRegular.barcode, t.scannerTitle, '${t.scannerBody} ${t.scannerBody2}'),
-                (PhosphorIconsRegular.deviceMobile, t.nutritionAboutLocalTitle, t.nutritionAboutLocal),
-                (PhosphorIconsRegular.flask, t.nutritionAboutBetaTitle, t.ownNutritionKeepRecords),
+                (PhosphorIconsRegular.flask, t.betaAboutWhyTitle, t.betaAboutWhy),
+                (PhosphorIconsRegular.shieldCheck, t.betaAboutDataTitle, t.betaAboutData),
+                (PhosphorIconsRegular.trendUp, t.betaAboutNextTitle, t.betaAboutNext),
+                (PhosphorIconsRegular.lightbulb, t.nutritionAboutIdeasTitle, t.betaAboutIdeas),
               ])
                 Padding(
                   padding: const EdgeInsets.only(top: 14),
@@ -876,6 +980,7 @@ class SettingsScreen extends StatelessWidget {
                 child: _prefRow(gc, PhosphorIconsRegular.drop, t.widgetGlassSetting, TinySwitch(on: fit.widgetGlass),
                     hint: t.widgetGlassHint),
               ),
+              if (fit.widgetGlass) _opacityRow(gc),
             ]),
           ],
         ];
@@ -946,8 +1051,10 @@ class SettingsScreen extends StatelessWidget {
         (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
+        (t.dayStartSetting, PhosphorIconsRegular.moonStars),
         (t.streakByGoalSetting, PhosphorIconsRegular.flame),
         (t.heatRangeSetting, PhosphorIconsRegular.calendarDots),
+        if (fit.festiveSeason) (t.festiveSetting, PhosphorIconsRegular.snowflake),
         (t.heatmapLabelsSetting, PhosphorIconsRegular.gridNine),
         (t.background, PhosphorIconsRegular.image),
         if (AppIcon.available) (t.appIcon, PhosphorIconsRegular.appWindow),
@@ -974,6 +1081,8 @@ class SettingsScreen extends StatelessWidget {
         (t.autoHold, PhosphorIconsRegular.hourglassMedium),
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),
+        if (HeartStrap.available) (t.hrStrapSetting, PhosphorIconsRegular.heartbeat),
+        if (onAndroid) (t.librePodsHrmSetting, PhosphorIconsRegular.headphones),
         (t.checkInSetting, PhosphorIconsRegular.moon),
         (t.tuneSetting, PhosphorIconsRegular.equalizer),
         (t.miniBodySetting, PhosphorIconsRegular.person),
@@ -1000,6 +1109,7 @@ class SettingsScreen extends StatelessWidget {
         (health(t.stepsSetting), PhosphorIconsRegular.footprints),
         (t.healthSetting, PhosphorIconsRegular.heartbeat),
         (t.gamificationSetting, PhosphorIconsRegular.medal),
+        (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.gymPass, PhosphorIconsRegular.qrCode),
       ]),
       if (onMobile)
@@ -1013,7 +1123,6 @@ class SettingsScreen extends StatelessWidget {
           if (!kIsWeb && Platform.isAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [
-        (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.recoveryTitle, PhosphorIconsRegular.thermometerSimple),
         (t.routesBeta, PhosphorIconsRegular.path),
       ]),
@@ -1066,6 +1175,18 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
       );
+  Future<void> _strapTap(BuildContext context) async {
+    if (fit.strapId.isEmpty) {
+      final picked = await HeartStrap.pair();
+      if (picked != null) fit.setStrap(picked.id, picked.name);
+      return;
+    }
+    final ok = await askConfirm(context,
+        title: t.hrStrapForgetTitle, body: t.hrStrapForgetBody, confirmLabel: t.hrStrapForget, danger: true);
+    if (!ok) return;
+    await HeartStrap.forget(fit.strapId);
+    fit.setStrap('', '');
+  }
 
   Widget _prefRow(GymColors gc, IconData icon, String label, Widget control, {String? hint, Widget? badge}) {
     if (hint == null) {
@@ -1173,7 +1294,7 @@ class SettingsScreen extends StatelessWidget {
           return Container(
             padding: sheetPad(sheet),
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1216,6 +1337,47 @@ class SettingsScreen extends StatelessWidget {
     fit.persistNow();
     await GraphicsMode.restartWith(!GraphicsMode.compat);
   }
+
+  Widget _opacityRow(GymColors gc) => _Flash(
+        label: t.widgetOpacity,
+        child: SizedBox(
+          height: 52,
+          child: Row(children: [
+            _rowIcon(gc, PhosphorIconsRegular.circleHalf),
+            Text(t.widgetOpacity, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
+            Expanded(
+              child: SliderTheme(
+                data: SliderThemeData(
+                  trackHeight: 4,
+                  activeTrackColor: gc.text,
+                  inactiveTrackColor: gc.bgRaised2,
+                  thumbColor: gc.text,
+                  overlayColor: gc.text.withValues(alpha: 0.08),
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                  trackShape: const RoundedRectSliderTrackShape(),
+                ),
+                child: Slider(
+                  value: fit.widgetOpacity.toDouble(),
+                  max: 100,
+                  divisions: 20,
+                  onChanged: (v) => fit.setWidgetOpacity(v.round(), save: false),
+                  onChangeEnd: (v) {
+                    fit.setWidgetOpacity(v.round());
+                    fit.refreshWidgets();
+                  },
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 44,
+              child: Text('${fit.widgetOpacity} %',
+                  textAlign: TextAlign.end,
+                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)
+                      .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+            ),
+          ]),
+        ),
+      );
 
   Widget _rowIcon(GymColors gc, IconData icon, {Color? color}) => Padding(
         padding: const EdgeInsetsDirectional.only(end: 14),
@@ -1314,6 +1476,9 @@ class SettingsScreen extends StatelessWidget {
     );
     if (!ok) return;
     fit.resetAllData();
+    final sync = AutoBackup.instance;
+    if (sync.mode == AutoBackupMode.sync) sync.setMode(AutoBackupMode.off);
+    sync.forgetHistory();
     if (context.mounted) _snack(context, t.resetDone);
   }
 
@@ -1355,6 +1520,7 @@ class SettingsScreen extends StatelessWidget {
     final success = looksLikeZip(bytes)
         ? await restoreBackupZip(bytes)
         : fit.importJson(utf8.decode(bytes, allowMalformed: true));
+    if (success) AutoBackup.instance.forgetHistory();
     if (context.mounted) {
       _snack(context, success ? t.backupImported : t.backupFailed);
     }
@@ -1402,7 +1568,7 @@ class SettingsScreen extends StatelessWidget {
       builder: (sheet) => Container(
         padding: sheetPad(sheet),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1423,12 +1589,16 @@ class SettingsScreen extends StatelessWidget {
                       ('Hevy', 'workout_data.csv'),
                       ('Strong', 'strong.csv'),
                       ('Lyfta', 'LyftaExport.csv'),
+                      ('Fitbod', '.csv'),
                       ('Liftosaur', '.csv'),
                       ('JEFIT', '.csv'),
                       ('StrongLifts', '.csv'),
                       ('FitNotes', '.fitnotes'),
+                      ('Flex · Flexify', '.csv · .db · .zip'),
+                      ('GymKeeper', '.dbi · .zip'),
                       ('openGym', '.json · .zip'),
                       ('Garmin', '.fit · .zip'),
+                      ('openScale', '.csv'),
                       if (fit.routesOn) ('GPX', 'OpenTracks · Strava · Komoot'),
                       ('CSV', ''),
                     ].indexed) ...[
@@ -1439,7 +1609,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Text(t.importHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+              Text(t.importAppsHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
               const SizedBox(height: 18),
               PrimaryButton(
                 label: t.chooseFile,
@@ -1488,20 +1658,22 @@ class SettingsScreen extends StatelessWidget {
   Widget _appRow(GymColors gc, String name, String what) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 80,
-            child: Text(name, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(what,
-                textAlign: TextAlign.right,
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
+              child: Text(name, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(what,
+                  textAlign: TextAlign.right,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1545,8 +1717,18 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
 
+    if (RealmDb.looksLikeRealm(bytes)) {
+      final parsed = parseGymKeeper(bytes);
+      if (parsed == null) {
+        _snack(context, t.importUnknownFormat);
+        return;
+      }
+      _applyImport(context, parsed);
+      return;
+    }
+
     if (SqliteDb.looksLikeSqlite(bytes)) {
-      final parsed = parseFitNotes(bytes);
+      final parsed = parseFitNotes(bytes) ?? parseFlex(bytes);
       if (parsed == null) {
         _snack(context, t.importUnknownFormat);
         return;
@@ -1558,6 +1740,11 @@ class SettingsScreen extends StatelessWidget {
     String? raw;
     try {
       if (bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
+        final flex = parseFlexZip(bytes) ?? parseGymKeeperZip(bytes);
+        if (flex != null) {
+          _applyImport(context, flex);
+          return;
+        }
         raw = openGymBackupFromZip(bytes) ?? weightCsvFromZip(bytes);
         if (raw == null) {
           _snack(context, t.importZipNoWeights);
@@ -1831,7 +2018,7 @@ class SettingsScreen extends StatelessWidget {
           return Container(
             padding: sheetPad(sheet),
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2097,7 +2284,7 @@ class _NotifSoundSheet extends StatelessWidget {
       builder: (context, _) => Container(
         padding: sheetPad(context),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const SheetHandle(),
             const SizedBox(height: 16),
@@ -2283,7 +2470,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
     return Container(
       padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.of(context).viewInsets.bottom + MediaQuery.paddingOf(context).bottom),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2353,6 +2540,11 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               _act(gc, t.activityName('Moderate'), 1.55),
               _act(gc, t.activityName('Active'), 1.725),
             ]),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 4),
+              child: ActivityGuide(
+                  value: fit.profile.activity, onPick: (v) => _up(() => fit.updateProfile(activity: v))),
+            ),
             const SizedBox(height: 24),
             PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
           ],
@@ -2776,6 +2968,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                           key: const ValueKey('cats'),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (fit.festiveSeason) ...[
+                              _festiveCard(gc),
+                              const SizedBox(height: 18),
+                            ],
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),
@@ -2788,7 +2984,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                                         weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
                               ),
                               for (final c in cats.where((c) => g.contains(c.id))) ...[
-                                Rise(index: cats.indexOf(c) + 2, child: _bubble(gc, c)),
+                                Rise(
+                                  index: cats.indexOf(c) + 2,
+                                  child: _bubble(gc, c),
+                                ),
                                 const SizedBox(height: 10),
                               ],
                               const SizedBox(height: 12),
@@ -2951,6 +3150,44 @@ class _SettingsHomeState extends State<_SettingsHome> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _festiveCard(GymColors gc) {
+    return Pressable(
+      onTap: fit.toggleFestive,
+      scale: 0.975,
+      child: Container(
+        height: 64,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        child: Row(
+          children: [
+            _circle(gc, PhosphorIconsRegular.snowflake),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t.festiveSetting,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(t.festiveSettingHint,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            TinySwitch(on: fit.festiveOn),
+            const SizedBox(width: 4),
+          ],
+        ),
       ),
     );
   }

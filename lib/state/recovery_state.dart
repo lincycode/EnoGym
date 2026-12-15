@@ -4,15 +4,26 @@ mixin RecoveryState on FitCore, StatsState {
   static const defaultHeatGoal = 60;
   static const defaultColdGoal = 11;
 
-  bool recoveryOn = false;
+  bool recoveryOn = true;
   bool recoveryTipSeen = false;
   int heatGoalMin = defaultHeatGoal;
   int coldGoalMin = defaultColdGoal;
   final List<RecoveryEntry> recovery = [];
   int _recoverySeq = 0;
+  RecoverySession? recoveryLive;
+
+  void restoreRecoveryLive(Object? live) {
+    recoveryLive = live is Map ? RecoverySession.fromJson(live.cast<String, dynamic>()) : null;
+  }
+
+  void finishStaleRecovery() {
+    final clock = recoveryLive?.clock;
+    if (clock == null || DateTime.now().difference(clock.startedAt) <= FitCore.liveStaleAfter) return;
+    finishRecoveryLive(at: clock.end ?? clock.pausedAt);
+  }
 
   void loadRecovery(Map<String, dynamic>? j) {
-    recoveryOn = j?['on'] as bool? ?? false;
+    recoveryOn = !(j?['off'] as bool? ?? false);
     recoveryTipSeen = j?['tip'] as bool? ?? false;
     heatGoalMin = ((j?['hg'] as num?)?.toInt() ?? defaultHeatGoal).clamp(0, 1000);
     coldGoalMin = ((j?['cg'] as num?)?.toInt() ?? defaultColdGoal).clamp(0, 1000);
@@ -26,7 +37,7 @@ mixin RecoveryState on FitCore, StatsState {
   }
 
   Map<String, dynamic> recoveryJson() => {
-        if (recoveryOn) 'on': true,
+        if (!recoveryOn) 'off': true,
         if (recoveryTipSeen) 'tip': true,
         if (heatGoalMin != defaultHeatGoal) 'hg': heatGoalMin,
         if (coldGoalMin != defaultColdGoal) 'cg': coldGoalMin,
@@ -80,6 +91,65 @@ mixin RecoveryState on FitCore, StatsState {
     _persist();
     notifyListeners();
     return entry;
+  }
+
+  void startRecoveryLive(String kind, List<(String, int)> plan, {double? tempC, String note = ''}) {
+    recoveryLive = RecoverySession.start(kind, plan, DateTime.now(), tempC: tempC, note: note.trim());
+    _recoveryLiveChanged();
+  }
+
+  void pauseRecoveryLive({DateTime? at}) => _moveRecoveryClock((c, when) => c.pause(when), at);
+
+  void resumeRecoveryLive({DateTime? at}) => _moveRecoveryClock((c, when) => c.resume(when), at);
+
+  void skipRecoveryPhase({DateTime? at}) => _moveRecoveryClock((c, when) => c.skip(when), at);
+
+  void _moveRecoveryClock(PhaseClock Function(PhaseClock c, DateTime when) move, DateTime? at) {
+    final live = recoveryLive;
+    if (live == null) return;
+    recoveryLive = live.withClock(move(live.clock, at ?? DateTime.now()));
+    _recoveryLiveChanged();
+  }
+
+  ({({int heat, int cold, int rest, int rounds}) done, RecoveryEntry? entry})? finishRecoveryLive(
+      {DateTime? at}) {
+    final live = recoveryLive;
+    if (live == null) return null;
+    var when = at ?? DateTime.now();
+    final end = live.clock.end;
+    if (!live.clock.openEnd && end != null && end.isBefore(when)) when = end;
+    final done = recoveryDone(live.clock.plan, live.clock.elapsedAt(when));
+    recoveryLive = null;
+    final sec = live.kind == 'cold' ? done.cold : done.heat;
+    final entry = sec < 10
+        ? null
+        : addRecovery(
+            kind: live.kind,
+            sec: sec,
+            coldSec: live.kind == 'contrast' ? done.cold : 0,
+            restSec: done.rest,
+            tempC: live.tempC,
+            rounds: done.rounds,
+            note: live.note,
+            date: when,
+          );
+    _recoveryLiveChanged();
+    return (done: done, entry: entry);
+  }
+
+  void _recoveryLiveChanged() {
+    persistNow();
+    notifyListeners();
+    syncRecoveryNotice();
+  }
+
+  void syncRecoveryNotice() {
+    final live = recoveryLive;
+    if (live == null) {
+      RestAlarm.instance.cancelRecovery();
+    } else {
+      RestAlarm.instance.scheduleRecovery(live);
+    }
   }
 
   bool recoveryInFuture(DateTime at) => at.isAfter(DateTime.now().add(const Duration(minutes: 1)));

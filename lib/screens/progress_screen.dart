@@ -13,8 +13,10 @@ import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
 import '../state/fit_state.dart';
+import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/snow.dart';
 import '../widgets/body_map.dart';
 import '../widgets/check_in.dart';
 import '../widgets/charts.dart';
@@ -67,8 +69,8 @@ class ProgressScreen extends StatelessWidget {
       _heroRow(context, gc, change, bw),
       _consistency(context, gc),
       _totals(gc),
-      const _MuscleMapCard(),
-      if (fit.sessions.isNotEmpty) const MuscleRadarCard(),
+      _MuscleMapCard(),
+      if (fit.sessions.isNotEmpty) MuscleRadarCard(),
       ..._blocks(context, gc, bw, split, prs),
       if (fit.sessions.isNotEmpty && _missing.isNotEmpty) _setupCard(context, gc),
     ];
@@ -118,10 +120,10 @@ class ProgressScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _totals(gc),
             const SizedBox(height: 12),
-            const _MuscleMapCard(),
+            _MuscleMapCard(),
             if (fit.sessions.isNotEmpty) ...[
               const SizedBox(height: 12),
-              const MuscleRadarCard(),
+              MuscleRadarCard(),
             ],
             for (final block in _blocks(context, gc, bw, split, prs)) ...[
               const SizedBox(height: 12),
@@ -300,7 +302,7 @@ class ProgressScreen extends StatelessWidget {
   }
 
   Widget _consistency(BuildContext context, GymColors gc) {
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
       child: Column(
@@ -374,6 +376,7 @@ class ProgressScreen extends StatelessWidget {
         ],
       ),
     );
+    return fit.festive ? SnowCap(seed: 7, child: card) : card;
   }
 
   Widget _totals(GymColors gc) {
@@ -407,7 +410,7 @@ class ProgressScreen extends StatelessWidget {
     final start = fit.weekStartDate;
     final sets = List<int>.filled(7, 0);
     for (final session in fit.sessions) {
-      final day = DateTime(session.day.year, session.day.month, session.day.day);
+      final day = session.dayKey;
       final i = day.difference(start).inDays;
       if (i < 0 || i >= 7) continue;
       for (final e in session.exercises) {
@@ -610,6 +613,11 @@ class ProgressScreen extends StatelessWidget {
   }
 
   Widget _timelineCard(GymColors gc) {
+    final card = _timelineBody(gc);
+    return fit.festive ? SnowCap(seed: 13, from: 0.55, depth: 0.85, child: card) : card;
+  }
+
+  Widget _timelineBody(GymColors gc) {
     final pair = fit.comparePair;
     final last = fit.lastEntry;
     final left = fit.daysUntilPhoto;
@@ -1108,17 +1116,39 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
     );
   }
 
-  List<(DateTime, double)> _weeks(List<BodyweightEntry> all) {
+  String _groupBy(List<BodyweightEntry> shown) {
+    if (_days == 30 || _days == 90) return 'week';
+    if (_days == 365 || shown.isEmpty) return 'month';
+    return shown.last.date.difference(shown.first.date).inDays > 730 ? 'year' : 'month';
+  }
+
+  List<(DateTime, double)> _groups(List<BodyweightEntry> entries, String by) {
     final sums = <DateTime, (double, int)>{};
-    for (final e in all) {
-      final d = DateTime(e.date.year, e.date.month, e.date.day);
-      final start = shiftDays(d, -((d.weekday - fit.weekStartDay + 7) % 7));
+    for (final e in entries) {
+      final d = dayOf(e.date);
+      final start = switch (by) {
+        'year' => DateTime(d.year),
+        'month' => DateTime(d.year, d.month),
+        _ => shiftDays(d, -((d.weekday - fit.weekStartDay + 7) % 7)),
+      };
       final (sum, n) = sums[start] ?? (0.0, 0);
       sums[start] = (sum + e.kg, n + 1);
     }
     final keys = sums.keys.toList()..sort();
     return [for (final k in keys) (k, sums[k]!.$1 / sums[k]!.$2)];
   }
+
+  String _groupLabel(DateTime d, String by, {bool short = false}) => switch (by) {
+        'year' => '${d.year}',
+        'month' => short ? t.shortMonthYear(d) : t.monthYear(d),
+        _ => short ? t.shortDate(d) : t.weekOfDate(t.shortDate(d)),
+      };
+
+  String _groupTitle(String by) => switch (by) {
+        'year' => t.yearlyAvgTitle,
+        'month' => t.monthlyAvgTitle,
+        _ => t.weeklyAvgTitle,
+      };
 
   Widget _kicker(GymColors gc, String text) => Padding(
         padding: const EdgeInsets.only(left: 4, top: 22, bottom: 10),
@@ -1134,7 +1164,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
       builder: (context, _) {
         final all = [...fit.bodyweight]..sort((a, b) => a.date.compareTo(b.date));
         final trend = fit.bodyweightTrend;
-        final from = _days == 0 ? null : shiftDays(DateTime.now(), -_days);
+        final from = _days == 0 ? null : shiftDays(todayDate(), -_days);
         bool inRange(BodyweightEntry e) => from == null || !e.date.isBefore(from);
         final shown = all.where(inRange).toList();
         final trendShown = trend.where(inRange).toList();
@@ -1142,12 +1172,17 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
         final kg = latest?.kg ?? 0.0;
         final goal = fit.weightGoalKg;
         final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
-        final weeks = _weeks(all);
-        final recentWeeks = weeks.length > 8 ? weeks.sublist(weeks.length - 8) : weeks;
+        final by = _groupBy(shown);
+        final groups = _groups(shown, by);
+        final recentGroups = groups.length > 13 ? groups.sublist(groups.length - 13) : groups;
+        final every = (recentGroups.length / 5).ceil();
+        bool labeled(int i) => (recentGroups.length - 1 - i) % every == 0;
+        final rows = recentGroups.length > 6 ? recentGroups.sublist(recentGroups.length - 6) : recentGroups;
+        final fat = bodyfatByDay();
         return Container(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
           decoration: sheetDecoration(gc),
-          child: SingleChildScrollView(
+          child: SheetScroll(
             padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.paddingOf(context).bottom),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1205,6 +1240,13 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                         textAlign: TextAlign.center, style: AppTheme.s(13, color: gc.textSecondary)),
                   ),
                 const SizedBox(height: 16),
+                GhostButton(
+                  label: sentenceCase(t.logBodyweight),
+                  icon: PhosphorIconsBold.plus,
+                  highlight: true,
+                  onTap: () => showLogBodyweightSheet(context),
+                ),
+                const SizedBox(height: 12),
                 ToolGroup([
                   ToolRow(
                     label: t.weightGoalLabel,
@@ -1236,14 +1278,18 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   _kicker(gc, t.paceTitle),
                   _paceCard(gc),
                 ],
-                if (recentWeeks.length >= 2) ...[
-                  _kicker(gc, t.weeklyAvgTitle),
+                if (recentGroups.length >= 2) ...[
+                  _kicker(gc, _groupTitle(by)),
                   SoftCard(
                     radius: 22,
                     padding: const EdgeInsets.fromLTRB(12, 16, 12, 10),
                     child: ValueLineChart(
-                      values: [for (final w in recentWeeks) fit.toDisplayWeight(w.$2)],
-                      labels: [for (final w in recentWeeks) t.shortDate(w.$1)],
+                      values: [for (final w in recentGroups) fit.toDisplayWeight(w.$2)],
+                      labels: [
+                        for (var i = 0; i < recentGroups.length; i++)
+                          labeled(i) ? _groupLabel(recentGroups[i].$1, by, short: true) : '',
+                      ],
+                      tags: [for (var i = 0; i < recentGroups.length; i++) labeled(i) ? null : ''],
                       format: (v) => fmt((v * 10).round() / 10),
                       color: gc.info,
                       goal: goal > 0 ? fit.toDisplayWeight(goal) : null,
@@ -1256,22 +1302,25 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     radius: 22,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                     child: Column(children: [
-                      for (var i = recentWeeks.length - 1; i >= 0; i--)
+                      for (var i = rows.length - 1; i >= 0; i--)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           child: Row(children: [
                             Expanded(
-                              child: Text(t.weekOfDate(t.shortDate(recentWeeks[i].$1)),
+                              child: Text(_groupLabel(rows[i].$1, by),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: AppTheme.s(12.5, color: gc.textSecondary)),
                             ),
-                            Text(fit.weightLabel(recentWeeks[i].$2),
+                            Text(fit.weightLabel(rows[i].$2),
                                 style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
                             SizedBox(
                               width: 74,
-                              child: i == 0
+                              child: i == 0 && rows.length == recentGroups.length
                                   ? const SizedBox.shrink()
                                   : Text(
-                                      _signed(recentWeeks[i].$2 - recentWeeks[i - 1].$2),
+                                      _signed(rows[i].$2 -
+                                          recentGroups[recentGroups.length - rows.length + i - 1].$2),
                                       textAlign: TextAlign.right,
                                       style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary),
                                     ),
@@ -1287,44 +1336,18 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     radius: 22,
                     padding: const EdgeInsets.only(left: 16),
                     child: Column(children: [
-                      for (final e in all.reversed.take(30))
-                        Row(children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(t.shortDateYear(e.date), style: AppTheme.s(12.5, color: gc.textSecondary)),
-                                if (e.note.isNotEmpty)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 2, bottom: 6, right: 8),
-                                    child: Text(e.note,
-                                        maxLines: 3,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          Text(fit.weightLabel(e.kg), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-                          Semantics(
-                            button: true,
-                            label: '${t.delete} ${fit.weightLabel(e.kg)}',
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => fit.deleteBodyweight(e),
-                              child: SizedBox(
-                                width: 46,
-                                height: 42,
-                                child: Icon(PhosphorIconsRegular.trash, size: 14, color: gc.textTertiary),
-                              ),
-                            ),
-                          ),
-                        ]),
+                      for (final e in all.reversed.take(_recentWeights)) BodyweightRow(entry: e, fat: fat),
                     ]),
                   ),
+                  if (all.length > _recentWeights) ...[
+                    const SizedBox(height: 10),
+                    GhostButton(
+                      label: '${t.healthSeeAll} · ${all.length}',
+                      icon: PhosphorIconsRegular.listBullets,
+                      onTap: () => showAllBodyweights(context),
+                    ),
+                  ],
                 ],
-                const SizedBox(height: 18),
-                PrimaryButton(label: sentenceCase(t.logBodyweight), onTap: () => showLogBodyweightSheet(context)),
               ],
             ),
           ),
@@ -1333,6 +1356,133 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
     );
   }
 }
+
+const _recentWeights = 10;
+
+Map<DateTime, double> bodyfatByDay() => {
+      for (final m in fit.measureHistory('bodyfat').reversed) dayOf(m.date): m.value,
+    };
+
+Future<void> _deleteBodyweight(BuildContext context, BodyweightEntry e) async {
+  final ok = await askConfirm(context,
+      title: t.weightDeleteTitle,
+      body: '${fit.weightLabel(e.kg)} · ${t.shortDateYear(e.date)}',
+      confirmLabel: t.delete,
+      danger: true);
+  if (ok) fit.deleteBodyweight(e);
+}
+
+class BodyweightRow extends StatelessWidget {
+  const BodyweightRow({super.key, required this.entry, required this.fat});
+
+  final BodyweightEntry entry;
+  final Map<DateTime, double> fat;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final e = entry;
+    final bf = fat[dayOf(e.date)];
+    return Row(children: [
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(t.shortDateYear(e.date), style: AppTheme.s(12.5, color: gc.textSecondary)),
+              if (bf != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text('${t.measureName('bodyfat')} · ${fit.measureLabel('bodyfat', bf)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                ),
+              if (e.note.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 2, end: 8),
+                  child: Text(e.note,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
+                ),
+            ],
+          ),
+        ),
+      ),
+      Text(fit.weightLabel(e.kg), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+      Semantics(
+        button: true,
+        label: '${t.delete} ${fit.weightLabel(e.kg)}',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _deleteBodyweight(context, e),
+          child: SizedBox(
+            width: 46,
+            height: 42,
+            child: Icon(PhosphorIconsRegular.trash, size: 14, color: gc.textTertiary),
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+Future<void> showAllBodyweights(BuildContext context) => showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => AnimatedBuilder(
+        animation: fit,
+        builder: (sheet, _) {
+          final gc = sheet.gc;
+          final all = [...fit.bodyweight]..sort((a, b) => b.date.compareTo(a.date));
+          final fat = bodyfatByDay();
+          final months = <DateTime, List<BodyweightEntry>>{};
+          for (final e in all) {
+            months.putIfAbsent(DateTime(e.date.year, e.date.month), () => []).add(e);
+          }
+          return Container(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
+            decoration: sheetDecoration(gc),
+            child: SheetScroll(
+              padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.paddingOf(sheet).bottom),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SheetHandle(),
+                  const SizedBox(height: 16),
+                  SheetTitle(sentenceCase(t.bodyweightHistory), subtitle: t.bodyweightLabel),
+                  for (final m in months.entries) ...[
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 4, top: 18, bottom: 10),
+                      child: Row(children: [
+                        Expanded(
+                          child: Text(t.monthYear(m.key).toUpperCase(),
+                              style: AppTheme.f(10.5,
+                                  weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                        ),
+                        Text(
+                            fit.weightLabel(m.value.fold<double>(0, (a, e) => a + e.kg) / m.value.length),
+                            style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textTertiary)),
+                      ]),
+                    ),
+                    SoftCard(
+                      radius: 22,
+                      padding: const EdgeInsets.only(left: 16),
+                      child: Column(children: [
+                        for (final e in m.value) BodyweightRow(entry: e, fat: fat),
+                      ]),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
 
 class _MuscleMapCard extends StatefulWidget {
   const _MuscleMapCard();
@@ -1410,6 +1560,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                   ),
           ),
           if (sets.isNotEmpty) ..._muscleList(gc, heat),
+          DetailedMuscleBreakdown(week: week),
         ],
       ),
     );
@@ -1618,6 +1769,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                       child: Text(days[focus] == null ? t.neverTrained : t.trainedAgo(days[focus]!),
                           style: AppTheme.s(13, color: gc.textSecondary)),
                     ),
+                    _browse(gc, focus),
                   ])
                 : Text(
                     empty
@@ -1784,14 +1936,19 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         );
       }),
       const SizedBox(height: 10),
-      Text(
-        [
-          if (toMid != null) t.recoveringIn(when(toMid)),
-          if (toReady != null) t.readyIn(when(toReady)),
-          if (toReady == null) t.recoveryReadyNow,
-        ].join(' · '),
-        style: AppTheme.s(12.5, color: gc.textSecondary),
-      ),
+      Row(children: [
+        Expanded(
+          child: Text(
+            [
+              if (toMid != null) t.recoveringIn(when(toMid)),
+              if (toReady != null) t.readyIn(when(toReady)),
+              if (toReady == null) t.recoveryReadyNow,
+            ].join(' · '),
+            style: AppTheme.s(12.5, color: gc.textSecondary),
+          ),
+        ),
+        _browse(gc, id),
+      ]),
     ]);
   }
 
@@ -1809,7 +1966,27 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         child: Text('${t.setCount(sets.round())} · ${t.ofTarget((heat * 100).round())}',
             style: AppTheme.s(13, color: gc.textSecondary)),
       ),
+      _browse(gc, id),
     ]);
+  }
+
+  Widget _browse(GymColors gc, String id) {
+    if (!fit.canBrowseMuscle(id)) return const SizedBox.shrink();
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => fit.browseMuscle(id),
+      child: Semantics(
+        button: true,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 10, top: 8, bottom: 8),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(t.muscleSeeExercises, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
+            const SizedBox(width: 3),
+            Icon(PhosphorIconsBold.caretRight, size: 11, color: gc.accent),
+          ]),
+        ),
+      ),
+    );
   }
 }
 
@@ -1845,9 +2022,10 @@ class _StrengthCard extends StatelessWidget {
     String id,
     List<({String id, String name, int sessions})> tracked,
   ) {
-    final history = fit.exerciseHistory(id).reversed.toList();
-    final recent = history.length > 24 ? history.sublist(history.length - 24) : history;
-    final series = [for (final h in recent) (h.ex.bestOneRm * 10).round() / 10];
+    final days = fit.exerciseSeries(id, TrendKind.oneRm);
+    if (days.isEmpty) return [Text(t.strengthEmpty, style: AppTheme.s(13, color: gc.textSecondary))];
+    final recent = days.length > 24 ? days.sublist(days.length - 24) : days;
+    final series = [for (final h in recent) h.value];
     final first = series.first, last = series.last;
     final delta = last - first;
     final up = delta >= 0;
@@ -2304,8 +2482,7 @@ class _DaySheet extends StatelessWidget {
   }
 
   bool get _isFuture {
-    final now = DateTime.now();
-    return date.isAfter(DateTime(now.year, now.month, now.day, 23, 59));
+    return dayOf(date).isAfter(todayDate());
   }
 
   Widget _sessionHeader(BuildContext context, GymColors gc, LoggedSession s) {
@@ -2347,7 +2524,7 @@ class _DaySheet extends StatelessWidget {
               ),
             ),
           ),
-          if (fit.askCheckIn || s.sleep != null || s.energy != null) ...[
+          if (fit.askCheckIn || s.sleep != null || s.energy != null || fit.isCardioSession(s)) ...[
             const SizedBox(width: 8),
             _checkInPill(context, gc, s),
             const SizedBox(width: 4),
@@ -2368,6 +2545,13 @@ class _DaySheet extends StatelessWidget {
     );
   }
 
+  Future<void> _routineFrom(BuildContext context, LoggedSession s) async {
+    final accent = context.gc.sage;
+    final name = await askText(context, title: t.routineName, initial: fit.sessionTitle(s) ?? t.newRoutineName);
+    if (name == null || !context.mounted || fit.routineFromLogged(s, name).isEmpty) return;
+    showNotchToast(context, t.savedAsRoutine, icon: PhosphorIconsFill.listChecks, accent: accent);
+  }
+
   void _sessionMenu(BuildContext context, LoggedSession s) {
     final gc = context.gc;
     void go(BuildContext sheet, VoidCallback f) {
@@ -2384,7 +2568,7 @@ class _DaySheet extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          SheetTitle(fit.sessionTitle(s) ?? t.longDate(s.day)),
+          SheetTitle(fit.sessionTitle(s) ?? t.longDate(s.dayKey)),
           const SizedBox(height: 14),
           OptionGroup([
             if (!fit.isSessionActive)
@@ -2401,6 +2585,11 @@ class _DaySheet extends StatelessWidget {
             }),
             OptionItem(t.editDuration,
                 icon: PhosphorIconsRegular.timer, onTap: () => go(sheet, () => _editDuration(context, s))),
+            OptionItem(t.historyAsRoutine,
+                icon: PhosphorIconsRegular.listPlus, onTap: () => go(sheet, () => _routineFrom(context, s))),
+            OptionItem(fit.allWarmup(s) ? t.historyUnmarkWarmup : t.historyAllWarmup,
+                icon: PhosphorIconsRegular.thermometerSimple,
+                onTap: () => go(sheet, () => fit.setAllWarmup(s, !fit.allWarmup(s)))),
             OptionItem(t.deleteWorkout,
                 icon: PhosphorIconsRegular.trash,
                 danger: true,
@@ -2424,7 +2613,12 @@ class _DaySheet extends StatelessWidget {
               builder: (_, _) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 const SheetHandle(),
                 const SizedBox(height: 18),
-                CheckInCard(s, flat: true),
+                if (fit.isCardioSession(s)) ...[
+                  SessionFeelCard(s, flat: true),
+                  const SizedBox(height: 22),
+                ],
+                if (!fit.isCardioSession(s) || fit.askCheckIn || s.sleep != null || s.energy != null)
+                  CheckInCard(s, flat: true),
                 const SizedBox(height: 8),
               ]),
             ),
@@ -2433,10 +2627,10 @@ class _DaySheet extends StatelessWidget {
       );
 
   Widget _checkInPill(BuildContext context, GymColors gc, LoggedSession s) {
-    Widget part(IconData icon, int? v, Color color) => Row(mainAxisSize: MainAxisSize.min, children: [
+    Widget part(IconData icon, num? v, Color color) => Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 12, color: v == null ? gc.textTertiary : color),
           const SizedBox(width: 4),
-          Text(v == null ? '–' : '$v', style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary)),
+          Text(v == null ? '–' : starsText(v.toDouble()), style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary)),
         ]);
     return Semantics(
       button: true,
@@ -2448,9 +2642,15 @@ class _DaySheet extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            part(PhosphorIconsRegular.moon, s.sleep, gc.sage),
-            const SizedBox(width: 8),
-            part(PhosphorIconsRegular.lightning, s.energy, gc.brass),
+            if (fit.isCardioSession(s)) ...[
+              part(PhosphorIconsRegular.star, s.stars, gc.accent),
+              const SizedBox(width: 8),
+              part(PhosphorIconsRegular.heartbeat, s.strain, gc.brass),
+            ] else ...[
+              part(PhosphorIconsRegular.moon, s.sleep, gc.sage),
+              const SizedBox(width: 8),
+              part(PhosphorIconsRegular.lightning, s.energy, gc.brass),
+            ],
           ]),
         ),
       ),
@@ -2465,7 +2665,7 @@ class _DaySheet extends StatelessWidget {
 
   Widget _sessionMeta(GymColors gc, LoggedSession s) {
     final parts = [
-      t.setCount(s.setCount),
+      t.setCount(s.shownSetCount),
       if (s.volume > 0) fit.volumeLabel(s.volume),
       if (s.durationSec > 0) '${(s.durationSec / 60).round()} min',
     ];
@@ -2938,11 +3138,21 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 15),
-          child: SizedBox(
-            width: 22,
-            child: Text('${i + 1}', style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
+        Builder(
+          builder: (ctx) => GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () async {
+              final k = await askSetKind(ctx, set.kind);
+              if (k != null) fit.setLoggedKind(e, i, k);
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(top: 15),
+              child: SizedBox(
+                width: 22,
+                child: Text(set.kind == SetKind.normal ? '${i + 1}' : setKindTag(set.kind),
+                    style: AppTheme.d(15, weight: FontWeight.w700, color: setKindColor(gc, set.kind))),
+              ),
+            ),
           ),
         ),
         if (distance) ...[

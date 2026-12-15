@@ -12,6 +12,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/route_view.dart' show routeBestOver;
+import 'package:gymmane/widgets/share_looks.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _epoch = 631065600;
@@ -242,9 +243,20 @@ void main() {
       expect(fit.sessions.last.exercises.single.id, 'outdoor-cycling');
     });
 
-    test('a GPX without times or with garbage is skipped', () {
-      expect(parseGpxFiles(['<gpx><trk><trkseg><trkpt lat="1" lon="1"/><trkpt lat="1.01" lon="1"/></trkseg></trk></gpx>']).sessions,
-          isEmpty);
+    test('a planned GPX without times imports as a route, garbage is skipped', () {
+      final planned = parseGpxFiles(['<gpx><trk><trkseg><trkpt lat="1" lon="1"/><trkpt lat="1.01" lon="1"/></trkseg></trk></gpx>']).sessions;
+      expect(planned, hasLength(1));
+      expect(planned.single.route, isNotNull);
+      expect(planned.single.exercises.single.sets.single.sec, isNull);
+      expect(planned.single.exercises.single.sets.single.km, closeTo(1.11, 0.01));
+      final rte = parseGpxFiles([
+        '<gpx><metadata><time>2026-12-01T10:00:00Z</time></metadata><rte><name>Loop</name>'
+            '<rtept lat="40.40" lon="-3.70"><ele>600</ele></rtept><rtept lat="40.41" lon="-3.70"><ele>610</ele></rtept>'
+            '<rtept lat="40.41" lon="-3.69"><ele>605</ele></rtept></rte></gpx>'
+      ]).sessions;
+      expect(rte, hasLength(1));
+      expect(rte.single.date, DateTime.utc(2026, 12, 1, 10).toLocal());
+      expect(rte.single.route!.hasEle, isTrue);
       expect(parseGpxFiles(['not a gpx']).sessions, isEmpty);
       expect(looksLikeGpx('date,exercise'.codeUnits), isFalse);
     });
@@ -311,6 +323,65 @@ void main() {
       expect(fit.sessions.last.exercises.single.sets.single.km, 5);
     });
 
+    test('a strength workout without sets, like Zepp writes it, keeps its time and heart rate', () {
+      final f = _Fit()
+        ..define(0, 0, [(0, 1, 0x00)])
+        ..data(0, [4])
+        ..define(1, 18, [(2, 4, 0x86), (7, 4, 0x86), (8, 4, 0x86), (5, 1, 0x00), (6, 1, 0x00), (16, 1, 0x02), (17, 1, 0x02)])
+        ..data(1, [_at(day), 3600000, 3500000, 10, 20, 118, 162]);
+      final s = parseFitFiles([f.bytes()], unknownName: 'Ejercicio').sessions.single;
+      expect(s.durationSec, 3600);
+      expect(s.hrAvg, 118);
+      expect(s.exercises.single.name, 'Strength Training');
+      expect(s.exercises.single.sets.single.sec, 3500);
+      final yoga = _Fit()
+        ..define(0, 18, [(2, 4, 0x86), (8, 4, 0x86), (5, 1, 0x00), (6, 1, 0x00)])
+        ..data(0, [_at(day), 1200000, 4, 43]);
+      expect(parseFitFiles([yoga.bytes()]).sessions.single.exercises.single.name, 'Yoga');
+      final odd = _Fit()
+        ..define(0, 18, [(2, 4, 0x86), (8, 4, 0x86), (5, 1, 0x00)])
+        ..data(0, [_at(day), 600000, 99]);
+      expect(parseFitFiles([odd.bytes()], unknownName: 'Ejercicio').sessions.single.exercises.single.name, 'Ejercicio');
+    });
+
+    test('sets without a set type, laps without a session and a zero data size are still read', () {
+      final t = _at(day);
+      final f = _Fit()
+        ..define(0, 0, [(0, 1, 0x00), (4, 4, 0x86)])
+        ..data(0, [4, t])
+        ..define(1, 225, [(254, 4, 0x86), (0, 4, 0x86), (3, 2, 0x84), (4, 2, 0x84), (6, 4, 0x86), (7, 2, 0x84), (8, 2, 0x84)])
+        ..data(1, [t + 60, 40000, 8, 960, t + 20, 0, 1])
+        ..data(1, [t + 200, 40000, 6, 1040, t + 160, 0, 1])
+        ..define(2, 12, [(0, 1, 0x00), (1, 1, 0x00)])
+        ..data(2, [10, 20])
+        ..define(3, 19, [(2, 4, 0x86), (7, 4, 0x86), (8, 4, 0x86)])
+        ..data(3, [t, 1500000, 1400000])
+        ..data(3, [t + 1500, 1500000, 1400000]);
+      final bytes = f.bytes();
+      final s = parseFitFiles([bytes]).sessions.single;
+      expect(s.durationSec, 3000);
+      expect(s.exercises.single.name, 'Barbell Bench Press');
+      expect(s.exercises.single.sets.map((e) => e.reps), [8, 6]);
+      final zero = Uint8List.fromList(bytes)..buffer.asByteData().setUint32(4, 0, Endian.little);
+      expect(parseFitFiles([zero]).sessions.single.exercises.single.sets, hasLength(2));
+      final laps = _Fit()
+        ..define(0, 19, [(2, 4, 0x86), (8, 4, 0x86), (9, 4, 0x86), (25, 1, 0x00), (16, 1, 0x02)])
+        ..data(0, [t, 900000, 250000, 1, 170])
+        ..data(0, [t + 900, 900000, 250000, 1, 175]);
+      final run = parseFitFiles([laps.bytes()]).sessions.single;
+      expect(run.exercises.single.name, 'Outdoor Run');
+      expect(run.exercises.single.sets.single.sec, 1800);
+      expect(run.exercises.single.sets.single.km, 5);
+      expect(run.hrMax, 175);
+    });
+
+    test('a file cut in the middle keeps what was read before the cut', () {
+      final whole = _strength(day);
+      final cut = Uint8List.fromList(whole.sublist(0, whole.length - 8));
+      final s = parseFitFiles([cut]).sessions.single;
+      expect(s.exercises.first.name, 'Barbell Bench Press');
+    });
+
     test('broken or non-activity files are skipped', () {
       final cut = _strength(day).sublist(0, 40);
       expect(parseFitFiles([cut]).sessions, isEmpty);
@@ -341,6 +412,26 @@ void main() {
       expect(fit.toJson()['routes'], false);
       fit.setRoutesOn(true);
       expect(fit.toJson().containsKey('routes'), isFalse);
+    });
+
+    test('a route can be rated in half stars and old whole ratings still load', () {
+      fit.setRoutesOn(true);
+      fit.importParsedSessions(parseGpxFiles([_gpx(DateTime(2026, 11, 21, 8, 0))]).sessions);
+      final s = fit.sessions.firstWhere((s) => s.route != null);
+      fit.feelSession(s, stars: true, value: 4.5);
+      expect(s.stars, 4.5);
+      expect(LoggedSession.fromJson(jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>).stars, 4.5);
+      fit.feelSession(s, stars: true, value: 4);
+      expect(s.toJson()['stars'], 4);
+      expect(s.toJson()['stars'], isA<int>());
+    });
+
+    test('only the share looks with a big route offer a motion', () {
+      fit.setRoutesOn(true);
+      fit.importParsedSessions(parseGpxFiles([_gpx(DateTime(2026, 11, 21, 8, 0))]).sessions);
+      final s = fit.sessions.firstWhere((s) => s.route != null);
+      final moving = [for (var i = 0; i < shareLookCount(s); i++) if (shareLookTakesMotion(s, i)) i];
+      expect(moving, [kShareClassic + 5, kShareClassic + 6]);
     });
   });
 }

@@ -1,3 +1,4 @@
+import 'day_clock.dart';
 import 'route_track.dart';
 
 enum SetKind { normal, warmup, drop, failure, restPause, cluster }
@@ -97,6 +98,10 @@ class LoggedExercise {
   DateTime? on;
 
   List<LoggedSet> get workingSets => sets.where((s) => s.counts).toList();
+  int get shownSetCount {
+    final n = sets.where((s) => s.counts).length;
+    return n > 0 ? n : sets.length;
+  }
 
   double get volume {
     final load = setLoad;
@@ -138,7 +143,7 @@ class LoggedExercise {
 }
 
 class LoggedSession {
-  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.deload = false, this.route}) {
+  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route}) {
     for (final e in exercises) {
       e.on ??= date;
     }
@@ -152,12 +157,19 @@ class LoggedSession {
   int? hrMax;
   int? sleep;
   int? energy;
+  double? stars;
+  int? strain;
   final bool deload;
   RouteTrack? route;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
+  DateTime get dayKey => dayOf(day);
   double get volume => exercises.fold(0.0, (s, e) => s + (e..on ??= date).volume);
   int get setCount => exercises.fold(0, (s, e) => s + e.workingSets.length);
+  int get shownSetCount {
+    final n = setCount;
+    return n > 0 ? n : exercises.fold(0, (s, e) => s + e.sets.length);
+  }
 
   Map<String, dynamic> toJson() => {
         'd': date.toIso8601String(),
@@ -169,6 +181,8 @@ class LoggedSession {
         if (hrMax != null) 'hrm': hrMax,
         if (sleep != null) 'sl': sleep,
         if (energy != null) 'en': energy,
+        if (stars != null) 'stars': stars! % 1 == 0 ? stars!.toInt() : stars,
+        if (strain != null) 'strain': strain,
         if (deload) 'dl': true,
         if (route != null) 'rt': route!.toJson(),
       };
@@ -182,6 +196,8 @@ class LoggedSession {
         hrMax: (j['hrm'] as num?)?.toInt(),
         sleep: (j['sl'] as num?)?.toInt().clamp(1, 5),
         energy: (j['en'] as num?)?.toInt().clamp(1, 5),
+        stars: j['stars'] is num ? (((j['stars'] as num) * 2).round() / 2).clamp(0.5, 5.0) : null,
+        strain: (j['strain'] as num?)?.toInt().clamp(1, 5),
         deload: j['dl'] == true,
         route: RouteTrack.fromJson(j['rt']),
       );
@@ -446,9 +462,13 @@ class MonthRecap {
     required this.sessionMinutes,
     required this.topLifts,
     required this.exerciseIds,
+    this.year = false,
+    this.months = const [],
   });
 
   final DateTime month;
+  final bool year;
+  final List<int> months;
   final int workouts;
   final Set<int> days;
   final int seconds;
@@ -470,6 +490,8 @@ class MonthRecap {
   final List<String> exerciseIds;
 
   int get avgMinutes => workouts == 0 ? 0 : seconds ~/ 60 ~/ workouts;
+
+  DateTime get end => year ? DateTime(month.year + 1) : DateTime(month.year, month.month + 1);
 
   bool get empty => workouts == 0;
 }

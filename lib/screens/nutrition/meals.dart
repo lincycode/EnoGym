@@ -69,7 +69,7 @@ class _FoodShelf extends StatelessWidget {
             SizedBox(
               width: 112,
               height: 56,
-              child: Stack(children: [
+              child: Stack(clipBehavior: Clip.none, children: [
                 for (final (i, c) in [FoodCat.fruit, FoodCat.meat, FoodCat.grain].indexed)
                   Positioned(left: i * 30.0, child: FoodSticker(photo: catPhoto(c), name: catName(c), size: 54)),
               ]),
@@ -504,8 +504,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
       final gc = context.gc;
       final days = fit.daysWithMeal(meal);
       final dayList = fit.entriesOn(fit.nutritionDay).isEmpty ? fit.daysWithMeal(null, max: 3) : const <DateTime>[];
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
+      final today = todayDate();
       final yesterday = shiftDays(today, -1);
       String dayName(DateTime d) => d == today
           ? t.nutritionToday

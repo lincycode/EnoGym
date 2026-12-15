@@ -1,5 +1,37 @@
 [
   {
+    "version": "2.8.0",
+    "date": "2026-12-13",
+    "zh": [
+      "历史训练可转为方案、补标热身组。上次实际重量高于方案时，训练中会建议沿用上次重量。",
+      "支持蓝牙心率带和通过 LibrePods 读取 AirPods 心率，改进后台训练通知与锁屏恢复计时。",
+      "饮食功能结束测试，餐食可写入 Health Connect。新增血压记录、徒手训练方案和更多导入格式。",
+      "新增冬季主题、限定奖章及 20 枚新奖章，设置中可关闭节日效果。"
+    ],
+    "en": [
+      "Create routines from past sessions, mark warm-ups in history and reuse a heavier weight from the last session when suggested.",
+      "Connect a Bluetooth heart rate monitor or AirPods via LibrePods. Workout notifications and recovery timers keep running in the background.",
+      "Nutrition leaves beta with Health Connect meal export. Adds blood pressure tracking, calisthenics programs and more import formats.",
+      "Adds optional holiday effects, a winter medal and 20 more medals."
+    ]
+  },
+  {
+    "version": "2.7.0",
+    "date": "2026-12-05",
+    "zh": [
+      "轮换中可重复安排同一方案，编辑方案时可查看肌肉分布，新增 31 个徒手动作。",
+      "训练中可使用秒表、按动作切换公斤和磅。自动进阶可设 RPE 或 RIR 限制，训练过于吃力时下次维持原重量。",
+      "训练和路线可导出静态分享卡或 MP4 动画，新增路线页，支持导入无时间信息的 GPX。",
+      "支持从 Flex/Flexify 导入数据，电脑端可通过只读 MCP 服务查询同步备份或自托管训练记录。"
+    ],
+    "en": [
+      "Repeat a routine in a rotation, preview muscle coverage in the editor and explore 31 new calisthenics exercises.",
+      "Use a stopwatch and switch units per exercise during workouts. RPE or RIR limits can hold the weight steady after a demanding set.",
+      "Share workouts and routes as images or MP4 videos. Browse routes on a dedicated page and import GPX files without timestamps.",
+      "Import Flex/Flexify data and query synced backups or self-hosted logs through a read-only desktop MCP server."
+    ]
+  },
+  {
     "version": "2.6.0",
     "date": "2026-12-01",
     "zh": [

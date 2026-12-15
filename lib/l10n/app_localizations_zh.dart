@@ -432,12 +432,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restOverTitle => '休息结束';
 
   @override
-  String get restOvertime => '休息超时';
-
-  @override
-  String get endRest => '结束休息';
-
-  @override
   String get restOverBody => '可以开始下一组了。';
 
   @override
@@ -476,6 +470,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get muscleMap => '肌肉受训热力图';
 
   @override
+  String get bodyMap => '身体图';
+
+  @override
   String get days7 => '7天';
 
   @override
@@ -511,6 +508,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get muscleMapEmpty => '记录训练后，受训肌群便会在此高亮亮起。';
+
+  @override
+  String get muscleSeeExercises => '动作';
 
   @override
   String get muscleMapHint => '点击肌肉部位查看受训详情。';
@@ -1442,6 +1442,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ageLabel => '年龄';
 
   @override
+  String get birthDate => '出生日期';
+
+  @override
   String get heightLabel => '身高';
 
   @override
@@ -1614,6 +1617,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actModerate => '中度活动';
 
   @override
+  String get actSedentaryHint => '久坐办公，很少或从不训练';
+
+  @override
+  String get actLightHint => '每周训练 1 至 2 天';
+
+  @override
+  String get actModerateHint => '每周训练 3 至 5 天';
+
+  @override
+  String get actActiveHint => '每周训练 6 至 7 天或从事体力劳动';
+
+  @override
+  String activityFromWorkouts(String level) {
+    return '根据训练记录估算为$level';
+  }
+
+  @override
+  String get activityUse => '采用';
+
+  @override
   String get muscleChest => '胸肌';
 
   @override
@@ -1721,9 +1744,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get aboutBlurb => '由健身者打造，为健身者而生。';
-
-  @override
   String get freeForever => '永久免费';
 
   @override
@@ -1763,6 +1783,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mathInsideWhy => '容量、纪录和打卡连胜均由你的真实训练组数如实计算，绝无虚饰。';
+
+  @override
+  String get aboutToolsTitle => '计算器';
+
+  @override
+  String get aboutToolsWhy => '估算 1RM、杠铃配重、热量等，可查看各项公式。';
+
+  @override
+  String get aboutContact => '联系与支持';
+
+  @override
+  String get writeToMe => '给我写信';
 
   @override
   String get streakCaps => '连续打卡';
@@ -1908,6 +1940,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get keepScreenOn => '训练时保持屏幕常亮';
+
+  @override
+  String get hrStrapSetting => '心率监测设备';
+
+  @override
+  String get hrStrapHint => '通过蓝牙广播心率的心率带或手表';
+
+  @override
+  String get hrStrapConnect => '连接';
+
+  @override
+  String get hrStrapForgetTitle => '忘记此设备？';
+
+  @override
+  String get hrStrapForgetBody => 'EnoGym 将停止在训练时读取此设备的心率。';
+
+  @override
+  String get hrStrapForget => '忘记设备';
 
   @override
   String get lockWorkout => '锁定屏幕';
@@ -2166,6 +2216,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importOtherCsv => '任何含日期、动作、次数和重量的 CSV';
 
   @override
+  String get importAppsHint => '导入的训练会追加到现有记录中。已导入的训练会自动跳过，现有记录不会被覆盖。';
+
+  @override
   String get importAskApp => '需要其他 app？告诉我';
 
   @override
@@ -2403,6 +2456,158 @@ class AppLocalizationsZh extends AppLocalizations {
   String get awardWorkouts365Line => '一年中每一天都有一次训练，一次次记录下来。';
 
   @override
+  String get awardFood1Name => '第一口';
+
+  @override
+  String get awardFood1Line => '首次记录餐食。';
+
+  @override
+  String get awardFood7Name => '一周食记';
+
+  @override
+  String get awardFood7Line => '已有 7 天记录了饮食。';
+
+  @override
+  String get awardWater30Name => '水分充足';
+
+  @override
+  String get awardWater30Line => '已有 30 天记录了饮水。';
+
+  @override
+  String get awardFood30Name => '厨房习惯';
+
+  @override
+  String get awardFood30Line => '已有 30 天记录了饮食。';
+
+  @override
+  String get awardFood100Name => '百日补给';
+
+  @override
+  String get awardFood100Line => '已有 100 天记录了餐食。';
+
+  @override
+  String get awardKm5Name => '首个五公里';
+
+  @override
+  String get awardKm5Line => '有氧运动累计达到 5 公里。';
+
+  @override
+  String get awardKm21Name => '半程马拉松';
+
+  @override
+  String get awardKm21Line => '累计完成 21 公里。';
+
+  @override
+  String get awardKm42Name => '马拉松';
+
+  @override
+  String get awardKm42Line => '一点一滴，累计完成了一个全马的距离。';
+
+  @override
+  String get awardKm100Name => '百公里';
+
+  @override
+  String get awardKm100Line => '累计完成 100 公里。';
+
+  @override
+  String get awardKm250Name => '漫漫长路';
+
+  @override
+  String get awardKm250Line => '累计完成 250 公里。';
+
+  @override
+  String get awardStreak365Name => '一整年';
+
+  @override
+  String get awardStreak365Line => '连续坚持 365 天，难能可贵。';
+
+  @override
+  String get awardWorkouts500Name => '五百次';
+
+  @override
+  String get awardWorkouts500Line => '累计记录 500 次训练。';
+
+  @override
+  String get awardWorkouts1000Name => '千次训练';
+
+  @override
+  String get awardWorkouts1000Line => '训练已成为日常，累计完成 1000 次。';
+
+  @override
+  String get awardTonnes1000Name => '千吨之力';
+
+  @override
+  String get awardTonnes1000Line => '各组累计举起 100 万公斤。';
+
+  @override
+  String get awardHours500Name => '五百小时';
+
+  @override
+  String get awardHours500Line => '累计训练 500 小时。';
+
+  @override
+  String get awardRecords100Name => '纪录猎人';
+
+  @override
+  String get awardRecords100Line => '累计打破 100 次个人纪录。';
+
+  @override
+  String get awardHeavyDayName => '大重量日';
+
+  @override
+  String get awardHeavyDayLine => '单次训练容量达到 10 吨。';
+
+  @override
+  String get awardEarlyBirdName => '早起鸟';
+
+  @override
+  String get awardEarlyBirdLine => '已有 25 次训练在早上 7 点前开始。';
+
+  @override
+  String get awardExercises75Name => '探索者';
+
+  @override
+  String get awardExercises75Line => '练过 75 种不同动作。';
+
+  @override
+  String get awardSets10000Name => '万组里程碑';
+
+  @override
+  String get awardSets10000Line => '一组接一组，累计完成 10000 组。';
+
+  @override
+  String get awardWinterName => '冬季限定';
+
+  @override
+  String get awardWinterLine => '在 12 月 20 日至次年 1 月 6 日期间完成 5 次训练，仅限冬季获取。';
+
+  @override
+  String get festiveSetting => '圣诞节';
+
+  @override
+  String get festiveSettingHint => '飘雪、圣诞帽和彩灯将持续到 1 月 6 日';
+
+  @override
+  String get festiveEve => '平安夜';
+
+  @override
+  String get festiveChristmas => '圣诞节';
+
+  @override
+  String get festiveNewYearsEve => '跨年夜';
+
+  @override
+  String get festiveNewYear => '元旦';
+
+  @override
+  String get festiveKings => '主显节';
+
+  @override
+  String yearCardTitle(String year) {
+    return '你的 $year 年';
+  }
+
+  @override
   String get awardTonnes10Name => '十吨';
 
   @override
@@ -2597,6 +2802,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get alarmStyleQuiet => '跟随静音模式';
+
+  @override
+  String get alarmStyleVibrate => '仅振动';
+
+  @override
+  String get alarmStyleHint => '“始终响铃”使用闹钟音量，静音时也会响。“跟随静音模式”使用通知音量，手机静音时只振动。';
 
   @override
   String get suggestedPicks => '为你推荐';
@@ -2904,6 +3115,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stickerSaved => '已保存到相册';
 
   @override
+  String get stickerAnimated => '动画';
+
+  @override
+  String get stickerMakingVideo => '正在生成视频…';
+
+  @override
+  String get stickerVideoSaved => '视频已保存到相册';
+
+  @override
+  String get stickerMotionDraw => '轨迹';
+
+  @override
+  String get stickerMotionComet => '彗星';
+
+  @override
   String get stickerWeek => '本周';
 
   @override
@@ -2966,18 +3192,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rirHint => '0 表示一次都做不动了，2 表示还能再做两次。';
-
-  @override
-  String get remainingRepsTitle => '保持标准动作，还能做几次？';
-
-  @override
-  String get remainingRepsUnit => '次';
-
-  @override
-  String get remainingRepsHint => '下一次做不到位，就选 0。';
-
-  @override
-  String get effortDisplayHint => '按次数的动作直接填还能做几次。这里选择强度的显示方式。';
 
   @override
   String get addWeekWidget => '添加本周小组件';
@@ -3743,6 +3957,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get keepScreenOnHint => '训练时屏幕保持常亮';
+
+  @override
+  String get librePodsHrmSetting => '通过 LibrePods 控制 AirPods 心率监测';
+
+  @override
+  String get librePodsHrmHint => '训练开始后自动开启 AirPods Pro 3 心率监测，实时显示心率，训练结束后关闭';
+
+  @override
+  String get librePodsHrmMissing => '尚未安装 LibrePods，此功能暂不可用';
 
   @override
   String get demoSizeRowHint => '训练时显示的动作图';
@@ -4630,11 +4853,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nutritionAboutBetaTitle => '仍是测试版';
 
   @override
+  String get nutritionAboutIdeasTitle => '想法与建议';
+
+  @override
   String get nutritionAboutBeta =>
       '如果缺少什么，请在 GitHub 上提出。只是别要扫码或更大的食物数据库：除了隐私问题，这还会让应用变得重得多。不需要饮食功能？在设置中关闭即可，你的数据会保留。';
 
   @override
   String get nutritionAboutSuggest => '提个建议';
+
+  @override
+  String get betaAboutTitle => '关于测试功能';
+
+  @override
+  String get betaAboutWhyTitle => '为什么还在测试';
+
+  @override
+  String get betaAboutWhy => '路线和恢复功能已可使用，部分界面和细节仍在完善。';
+
+  @override
+  String get betaAboutDataTitle => '记录会保留';
+
+  @override
+  String get betaAboutData => '这里的记录与其他数据一样会保存并纳入备份。关闭测试功能只会隐藏入口，数据仍会保留。';
+
+  @override
+  String get betaAboutNextTitle => '后续计划';
+
+  @override
+  String get betaAboutNext => '我们会根据反馈持续改进。功能成熟后，会像饮食功能一样结束测试。';
+
+  @override
+  String get betaAboutIdeas => '遇到异常或希望增加功能？欢迎在 GitHub 上反馈。';
 
   @override
   String get nutritionAboutOk => '知道了';
@@ -5027,6 +5277,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get widgetNutritionOff => '请先在「设置 → 实验功能」开启饮食记录。';
+
+  @override
+  String get widgetNutritionOffHome => '请在「设置 → 首页」中开启饮食功能以使用此小组件。';
 
   @override
   String get widgetPickShake => '选择饮品';
@@ -6470,6 +6723,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifFastLiveChannelWhy => '禁食期间在通知栏显示倒计时。';
 
   @override
+  String get notifRecoveryChannel => '恢复计时器';
+
+  @override
+  String get notifRecoveryChannelWhy => '桑拿或冷水浴阶段结束时提醒你';
+
+  @override
+  String get notifRecoveryLiveChannel => '正在恢复';
+
+  @override
+  String get notifRecoveryLiveChannelWhy => '显示正在运行的桑拿或冷水浴计时器。';
+
+  @override
+  String notifRecoveryGoalAt(String time) {
+    return '目标时间 $time';
+  }
+
+  @override
+  String get notifRecoveryGoal => '已达目标';
+
+  @override
+  String notifRecoveryPhaseNow(String done, String next) {
+    return '$done已结束 · 现在开始$next';
+  }
+
+  @override
   String get notifFastChannel => '禁食结束提醒';
 
   @override
@@ -6897,6 +7175,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recapTickFresh => '新';
+
+  @override
+  String get recapYearWorkoutsKicker => '今年你训练了';
+
+  @override
+  String get recapYearMuscleKicker => '年度肌肉';
+
+  @override
+  String get recapYearShareKicker => '分享你的年度回顾';
+
+  @override
+  String get recapYearLiftKicker => '年度动作';
+
+  @override
+  String get recapYearFreshKicker => '今年首次';
+
+  @override
+  String get recapYearFoodStarKicker => '年度食物';
+
+  @override
+  String recapBestMonth(String month, int n) {
+    return '最佳月份为$month，共训练 $n 次';
+  }
 
   @override
   String recapStreak(int n) {
@@ -7627,7 +7928,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoBackupMerged => '其他设备上的更改已同步';
 
   @override
-  String get autoBackupSyncHint => '用 Syncthing 共享这个文件夹，每台设备都会取回其他设备留在这里的内容。合并时绝不会删除任何东西。';
+  String get autoBackupShareHint => '使用 Syncthing 共享此文件夹，各设备会读取其他设备写入的记录。';
+
+  @override
+  String get autoBackupKeepSync => '保持设备同步';
+
+  @override
+  String get autoBackupKeepSyncHint => '每次修改后保存，每隔几分钟检查一次文件夹，并同步删除的记录';
 
   @override
   String get webPhoneFolder => '共享文件夹';
@@ -7650,223 +7957,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get frequentExercises => '常练';
-
-  @override
-  String frequentExerciseCounts(int recent, int total) {
-    return '近 90 天 $recent 次 · 累计 $total 次';
-  }
-
-  @override
-  String get noFrequentExercises => '没有符合条件的常练动作';
-
-  @override
-  String get frequentExercisesHint => '近 90 天练过至少 2 次的动作会显示在这里。';
-
-  @override
-  String get exitFrequentExercises => '退出常练';
-
-  @override
-  String get muscleAdductors => '大腿内收肌';
-
-  @override
-  String liveAddSeconds(int n) {
-    return '+$n 秒';
-  }
-
-  @override
-  String get alarmStyleNotificationOnly => '仅通知';
-
-  @override
-  String get alarmStyleSoundHint => '用闹钟音量响铃、跟随手机静音模式，或在后台仅显示通知。';
-
-  @override
-  String get ownManagePlan => '管理训练计划';
-
-  @override
-  String get ownFromTemplate => '从模板创建';
-
-  @override
-  String get ownNewRoutine => '新建训练方案';
-
-  @override
-  String get ownWeeklySchedule => '每周安排';
-
-  @override
-  String get ownRotationOrder => '轮换顺序';
-
-  @override
-  String get ownSavedWeeks => '已保存周计划';
-
-  @override
-  String get ownMyRoutines => '我的训练方案';
-
-  @override
-  String get ownPlanTemplates => '计划模板';
-
-  @override
-  String get ownPreviewTemplate => '预览模板';
-
-  @override
-  String ownTemplateCreates(int n) {
-    return '将创建 $n 个训练方案，不会生成训练记录。';
-  }
-
-  @override
-  String get ownTemplateSchedule => '同时安排到空白周计划';
-
-  @override
-  String get ownTemplateKeepWeek => '仅添加训练方案，保留现有安排。';
-
-  @override
-  String get ownTemplateKeepRotation => '仅添加训练方案；需要时再加入轮换顺序。';
-
-  @override
-  String get ownTemplateMissing => '部分动作无法匹配，补齐前不会添加此模板。';
-
-  @override
-  String get ownTemplateAdd => '添加训练方案';
-
-  @override
-  String get ownAttribution => '基于 InlitX 开发的 GymMane';
-
-  @override
-  String get ownSourceCode => '个人版源码';
-
-  @override
-  String get ownMaintainer => '定制与维护';
-
-  @override
-  String get ownOriginalAuthor => '原作者';
-
-  @override
-  String get ownOriginalSource => '原项目源码';
-
-  @override
-  String get ownSupportOriginal => '支持原作者';
-
-  @override
-  String get ownBackupFolderSync => '共享文件夹同步';
-
-  @override
-  String get ownBackupFolderSyncHint => '开启后会合并此文件夹中的其他设备备份。需另外配置 Syncthing。';
-
-  @override
-  String get ownDisplayEffects => '显示效果';
-
-  @override
-  String get ownBackgroundBlur => '背景模糊';
-
-  @override
-  String get ownNutritionKeepRecords => '关闭后保留已有记录。';
-
-  @override
-  String get ownCheckUpdates => '检查更新';
-
-  @override
-  String get ownChangelog => '更新日志';
-
-  @override
-  String get ownChangelogInstalled => '当前安装版本';
-
-  @override
-  String get ownChangelogBundled => '内置日志最新版本';
-
-  @override
-  String get ownChangelogMerged => '本包已合入上游';
-
-  @override
-  String get ownChangelogGitHub => '在 GitHub 查看最新发布';
-
-  @override
-  String get ownChangelogUnavailable => '暂无离线日志，可前往 GitHub 查看发布记录。';
-
-  @override
-  String get ownUpdateChecking => '正在检查新版本…';
-
-  @override
-  String get ownUpdateCurrent => '当前已是最新版本。';
-
-  @override
-  String get ownUpdateNoRelease => '暂时没有已发布的 EnoGym 更新。';
-
-  @override
-  String get ownUpdateRateLimit => '检查过于频繁，请稍后重试，或打开发布页面。';
-
-  @override
-  String get ownUpdateMetadataError => '更新信息不完整或不匹配，暂时无法下载。请稍后重试。';
-
-  @override
-  String get ownUpdateInvalidApk => '安装包校验失败，已阻止安装。请重新下载。现有数据未受影响。';
-
-  @override
-  String get ownUpdateUnsupported => '此更新仅适用于支持 arm64 的 EnoGym Android 正式版。';
-
-  @override
-  String get ownUpdateForeground => '请返回 EnoGym 后重新点击安装更新。';
-
-  @override
-  String get ownUpdateInstallerError => '无法打开系统安装器。请检查系统设置，或从发布页面手动下载。';
-
-  @override
-  String get ownUpdatePermission => '请允许 EnoGym 安装应用，返回后再次点击「安装更新」。';
-
-  @override
-  String get ownUpdateTraining => '请先结束当前训练，再安装更新。已下载的安装包会保留。';
-
-  @override
-  String get ownUpdateNetworkError => '无法连接或完成下载。请检查网络和可用空间后重试，训练功能可继续离线使用。';
-
-  @override
-  String ownUpdateSize(String size) {
-    return '安装包 · $size MB';
-  }
-
-  @override
-  String ownUpdateProgress(int percent) {
-    return '正在下载 · $percent%';
-  }
-
-  @override
-  String get ownUpdateVerifying => '正在校验安装包…';
-
-  @override
-  String get ownUpdateReady => '下载完成，校验已通过。安装时应用会关闭，系统会保留现有数据。';
-
-  @override
-  String get ownUpdatePrivacy => '仅检查和下载更新时连接 GitHub，不上传训练记录。';
-
-  @override
-  String get ownUpdateReleases => '发布页面';
-
-  @override
-  String get ownUpdateDownload => '下载更新';
-
-  @override
-  String get ownUpdateInstall => '安装更新';
-
-  @override
-  String get ownOfflineTraining => '离线训练';
-
-  @override
-  String get ownOfflineTrainingWhy => '训练记录保存在本机，无需账号。仅手动检查和下载更新时联网。';
-
-  @override
   String get duplicateExercise => '复制';
 
   @override
   String exerciseCopyName(String name) {
     return '$name（副本）';
   }
-
-  @override
-  String get ownLightPalette => '浅色配色';
-
-  @override
-  String get ownPaletteSage => '鼠尾草白';
-
-  @override
-  String get ownPaletteOriginal => '原版暖米灰';
 
   @override
   String get foodAiRow => '用 AI 填写';
@@ -9095,9 +9191,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiSetting => 'AI 辅助功能';
 
   @override
-  String get aiSettingHint => '显示用自己的 AI 助手生成训练方案或餐食的选项。通过复制粘贴传递内容，EnoGym 不会连接 AI 服务。';
-
-  @override
   String get importPasteHintNoAi => '在此粘贴从 EnoGym 分享的训练方案、JSON 或 CSV。';
 
   @override
@@ -9143,6 +9236,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routesBetaHint => '从 GPX 或 FIT 文件导入跑步、骑行和徒步路线';
 
   @override
+  String get routesEmpty => '从 Strava、Garmin、Komoot 或手表导入跑步、骑行或徒步记录（GPX 或 FIT），即可查看地图、分段成绩和个人最佳。';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    return '本月 $n 条路线 · $distance';
+  }
+
+  @override
   String get routeBestsCaps => '最佳成绩';
 
   @override
@@ -9161,6 +9262,1042 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get widgetGlassHint => '透过小组件显示壁纸。运行 One UI 7 或更高版本的三星设备会显示模糊效果。';
+
+  @override
+  String get widgetOpacity => '不透明度';
+
+  @override
+  String get saveToMyFoods => '保存到我的食物';
+
+  @override
+  String get savedToMyFoods => '已保存到我的食物';
+
+  @override
+  String get feelTitle => '感觉如何？';
+
+  @override
+  String get feelStars => '评分';
+
+  @override
+  String get feelStrain => '用力程度';
+
+  @override
+  String get strainLevel1 => '轻松';
+
+  @override
+  String get strainLevel2 => '舒适';
+
+  @override
+  String get strainLevel3 => '吃力';
+
+  @override
+  String get strainLevel4 => '非常吃力';
+
+  @override
+  String get strainLevel5 => '竭尽全力';
+
+  @override
+  String get stickerAdd => '继续添加';
+
+  @override
+  String get inYourRoutines => '已加入的训练方案';
+
+  @override
+  String get progEffortCap => '用力程度上限';
+
+  @override
+  String nextTough(String cap) {
+    return '维持重量，上次已超过 $cap';
+  }
+
+  @override
+  String get colorPickTitle => '自定义颜色';
+
+  @override
+  String get colorPickUse => '使用此颜色';
+
+  @override
+  String get tplCalisPush => '徒手推举进阶，共 5 级，从离心俯卧撑到单臂俯卧撑';
+
+  @override
+  String get tplCalisPull => '热身和 5 级进阶，从划船和悬垂到标准引体向上';
+
+  @override
+  String get tplCalisSquat => '热身和 5 级进阶，从深蹲到无辅助单腿深蹲';
+
+  @override
+  String get holdToFinish => '长按结束';
+
+  @override
+  String get arrangeAction => '编排';
+
+  @override
+  String get arrangeTitle => '编排此方案';
+
+  @override
+  String get arrangeSpread => '交替训练肌群';
+
+  @override
+  String get arrangeSpreadHint => '调整动作顺序，避免连续训练同一肌群';
+
+  @override
+  String get arrangePair => '组合超级组';
+
+  @override
+  String get arrangePairHint => '将没有共同训练肌群的相邻动作组成超级组';
+
+  @override
+  String get arrangeSpreadDone => '方案已重新排序';
+
+  @override
+  String arrangePairDone(int n) {
+    return '已组成 $n 个超级组';
+  }
+
+  @override
+  String get arrangeNothing => '当前顺序已合适';
+
+  @override
+  String get wearHeartLive => '训练时的心率';
+
+  @override
+  String bpReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 条读数', zero: '暂无读数');
+    return '$_temp0';
+  }
+
+  @override
+  String get bpNormal => '正常';
+
+  @override
+  String get bpElevated => '偏高';
+
+  @override
+  String get bpStage1 => '高血压 · 1 级';
+
+  @override
+  String get bpStage2 => '高血压 · 2 级';
+
+  @override
+  String get bpCrisis => '非常高';
+
+  @override
+  String get bpInNormal => '正常读数';
+
+  @override
+  String bpShare(int a, int b) {
+    return '$a / $b';
+  }
+
+  @override
+  String get bpAvgPulse => '平均脉搏';
+
+  @override
+  String get bpGuide => '按美国心脏协会（AHA）指南分类，正常血压低于 120/80。';
+
+  @override
+  String get bpEmpty => '记录血压后，可在这里查看最新读数、变化趋势和全部记录。';
+
+  @override
+  String get bpDeleteTitle => '删除这条读数？';
+
+  @override
+  String get historyAsRoutine => '保存为训练方案';
+
+  @override
+  String get historyAllWarmup => '全部标为热身组';
+
+  @override
+  String get historyUnmarkWarmup => '取消热身标记';
+
+  @override
+  String get openExerciseSettings => '动作设置';
+
+  @override
+  String get suppOrderTitle => '补剂排序';
+
+  @override
+  String get suppOrderHint => '按服用顺序拖动排列。';
+
+  @override
+  String get suppOrderByTime => '按时间排序';
+
+  @override
+  String suppHistoryTitle(String date) {
+    return '从 $date 起每天都服用了吗？';
+  }
+
+  @override
+  String suppHistoryBody(int count) {
+    return '将勾选应服用的 $count 天，计入历史统计。之后可单独取消任意一天。';
+  }
+
+  @override
+  String get suppHistoryYes => '全部勾选';
+
+  @override
+  String get suppHistoryNo => '不勾选';
+
+  @override
+  String suppHistoryDone(int count) {
+    return '已勾选 $count 天';
+  }
+
+  @override
+  String get hcSection => 'Health Connect';
+
+  @override
+  String get hcFoodWrite => '保存餐食';
+
+  @override
+  String get hcFoodWriteHint => '将每种食物的热量和营养信息写入 Health Connect，方便其他应用统计。也会同步最近 30 天的记录。';
+
+  @override
+  String get monthlyAvgTitle => '月平均';
+
+  @override
+  String get yearlyAvgTitle => '年平均';
+
+  @override
+  String get weightDeleteTitle => '删除这条体重记录？';
+
+  @override
+  String get filterPinHint => '长按筛选条件可将其固定到栏中';
+
+  @override
+  String get filterUnpinned => '已取消固定';
+
+  @override
+  String get voicePointStart => '开始时播报第一组。不休息时会立即播报下一组。';
+
+  @override
+  String get dayStartSetting => '一天的起始时间';
+
+  @override
+  String get dayStartMidnight => '午夜';
+
+  @override
+  String get dayStartHint => '此时间之前记录的训练、餐食和饮水等均计入前一天，适合晚睡时使用。';
+
+  @override
+  String get detailTargetPectoralisMajor => '胸大肌';
+
+  @override
+  String get detailTargetPectoralisMajorClavicular => '胸大肌（锁骨部）';
+
+  @override
+  String get detailTargetPectoralisMajorSternocostal => '胸大肌（胸肋部）';
+
+  @override
+  String get detailTargetPectoralisMajorAbdominal => '胸大肌（腹部）';
+
+  @override
+  String get detailTargetPectoralisMinor => '胸小肌';
+
+  @override
+  String get detailTargetDeltoidAnterior => '三角肌前束';
+
+  @override
+  String get detailTargetDeltoidLateral => '三角肌中束';
+
+  @override
+  String get detailTargetDeltoidPosterior => '三角肌后束';
+
+  @override
+  String get detailTargetTrapeziusUpper => '斜方肌上束';
+
+  @override
+  String get detailTargetTrapeziusMiddle => '斜方肌中束';
+
+  @override
+  String get detailTargetTrapeziusLower => '斜方肌下束';
+
+  @override
+  String get detailTargetSerratusAnterior => '前锯肌';
+
+  @override
+  String get detailTargetRhomboids => '菱形肌群';
+
+  @override
+  String get detailTargetRhomboidMajor => '大菱形肌';
+
+  @override
+  String get detailTargetRhomboidMinor => '小菱形肌';
+
+  @override
+  String get detailTargetLevatorScapulae => '肩胛提肌';
+
+  @override
+  String get detailTargetLatissimusDorsi => '背阔肌';
+
+  @override
+  String get detailTargetTeresMajor => '大圆肌';
+
+  @override
+  String get detailTargetSupraspinatus => '冈上肌';
+
+  @override
+  String get detailTargetInfraspinatus => '冈下肌';
+
+  @override
+  String get detailTargetTeresMinor => '小圆肌';
+
+  @override
+  String get detailTargetSubscapularis => '肩胛下肌';
+
+  @override
+  String get detailTargetBicepsBrachii => '肱二头肌';
+
+  @override
+  String get detailTargetBicepsBrachiiLong => '肱二头肌（长头）';
+
+  @override
+  String get detailTargetBicepsBrachiiShort => '肱二头肌（短头）';
+
+  @override
+  String get detailTargetBrachialis => '肱肌';
+
+  @override
+  String get detailTargetBrachioradialis => '肱桡肌';
+
+  @override
+  String get detailTargetTricepsBrachii => '肱三头肌';
+
+  @override
+  String get detailTargetTricepsBrachiiLong => '肱三头肌（长头）';
+
+  @override
+  String get detailTargetTricepsBrachiiLateral => '肱三头肌（外侧头）';
+
+  @override
+  String get detailTargetTricepsBrachiiMedial => '肱三头肌（内侧头）';
+
+  @override
+  String get detailTargetAnconeus => '肘肌';
+
+  @override
+  String get detailTargetForearmPronators => '前臂旋前肌群';
+
+  @override
+  String get detailTargetPronatorTeres => '旋前圆肌';
+
+  @override
+  String get detailTargetPronatorQuadratus => '旋前方肌';
+
+  @override
+  String get detailTargetForearmSupinators => '前臂旋后肌群';
+
+  @override
+  String get detailTargetSupinator => '旋后肌';
+
+  @override
+  String get detailTargetWristFlexors => '腕屈肌群';
+
+  @override
+  String get detailTargetFlexorCarpiRadialis => '桡侧腕屈肌';
+
+  @override
+  String get detailTargetFlexorCarpiUlnaris => '尺侧腕屈肌';
+
+  @override
+  String get detailTargetPalmarisLongus => '掌长肌';
+
+  @override
+  String get detailTargetWristExtensors => '腕伸肌群';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisLongus => '桡侧腕长伸肌';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisBrevis => '桡侧腕短伸肌';
+
+  @override
+  String get detailTargetExtensorCarpiUlnaris => '尺侧腕伸肌';
+
+  @override
+  String get detailTargetExtrinsicFingerFlexors => '手外在屈指肌群';
+
+  @override
+  String get detailTargetFlexorDigitorumSuperficialis => '指浅屈肌';
+
+  @override
+  String get detailTargetFlexorDigitorumProfundus => '指深屈肌';
+
+  @override
+  String get detailTargetFlexorPollicisLongus => '拇长屈肌';
+
+  @override
+  String get detailTargetExtrinsicFingerExtensors => '手外在伸指肌群';
+
+  @override
+  String get detailTargetExtensorDigitorum => '指伸肌';
+
+  @override
+  String get detailTargetExtensorIndicis => '示指伸肌';
+
+  @override
+  String get detailTargetExtensorDigitiMinimi => '小指伸肌';
+
+  @override
+  String get detailTargetExtensorPollicisLongus => '拇长伸肌';
+
+  @override
+  String get detailTargetExtensorPollicisBrevis => '拇短伸肌';
+
+  @override
+  String get detailTargetThenarMuscles => '鱼际肌群';
+
+  @override
+  String get detailTargetHypothenarMuscles => '小鱼际肌群';
+
+  @override
+  String get detailTargetHandInterossei => '手骨间肌';
+
+  @override
+  String get detailTargetHandLumbricals => '手蚓状肌';
+
+  @override
+  String get detailTargetAdductorPollicis => '拇收肌';
+
+  @override
+  String get detailTargetRectusAbdominis => '腹直肌';
+
+  @override
+  String get detailTargetAbdominalObliques => '腹斜肌群';
+
+  @override
+  String get detailTargetExternalOblique => '腹外斜肌';
+
+  @override
+  String get detailTargetInternalOblique => '腹内斜肌';
+
+  @override
+  String get detailTargetTransversusAbdominis => '腹横肌';
+
+  @override
+  String get detailTargetErectorSpinae => '竖脊肌';
+
+  @override
+  String get detailTargetIliocostalis => '髂肋肌（竖脊肌外侧列）';
+
+  @override
+  String get detailTargetLongissimus => '最长肌（竖脊肌中间列）';
+
+  @override
+  String get detailTargetSpinalis => '棘肌（竖脊肌内侧列）';
+
+  @override
+  String get detailTargetLumbarMultifidus => '腰多裂肌';
+
+  @override
+  String get detailTargetSemispinalisThoracis => '胸半棘肌';
+
+  @override
+  String get detailTargetQuadratusLumborum => '腰方肌';
+
+  @override
+  String get detailTargetQuadriceps => '股四头肌';
+
+  @override
+  String get detailTargetVasti => '股广肌群';
+
+  @override
+  String get detailTargetRectusFemoris => '股直肌';
+
+  @override
+  String get detailTargetVastusLateralis => '股外侧肌';
+
+  @override
+  String get detailTargetVastusMedialis => '股内侧肌';
+
+  @override
+  String get detailTargetVastusIntermedius => '股中间肌';
+
+  @override
+  String get detailTargetHipExtendingHamstrings => '伸髋腘绳肌群';
+
+  @override
+  String get detailTargetKneeFlexingHamstrings => '屈膝腘绳肌群';
+
+  @override
+  String get detailTargetBicepsFemorisLong => '股二头肌（长头）';
+
+  @override
+  String get detailTargetBicepsFemorisShort => '股二头肌（短头）';
+
+  @override
+  String get detailTargetSemitendinosus => '半腱肌';
+
+  @override
+  String get detailTargetSemimembranosus => '半膜肌';
+
+  @override
+  String get detailTargetGluteusMaximus => '臀大肌';
+
+  @override
+  String get detailTargetGluteusMedius => '臀中肌';
+
+  @override
+  String get detailTargetGluteusMinimus => '臀小肌';
+
+  @override
+  String get detailTargetGlutealAbductors => '臀部外展肌群';
+
+  @override
+  String get detailTargetTricepsSurae => '小腿三头肌';
+
+  @override
+  String get detailTargetGastrocnemiusMedial => '腓肠肌（内侧头）';
+
+  @override
+  String get detailTargetGastrocnemiusLateral => '腓肠肌（外侧头）';
+
+  @override
+  String get detailTargetSoleus => '比目鱼肌';
+
+  @override
+  String get detailRegionChest => '胸部';
+
+  @override
+  String get detailRegionShoulders => '肩部与上背部';
+
+  @override
+  String get detailRegionArms => '手臂与手部';
+
+  @override
+  String get detailRegionTrunk => '躯干与脊柱';
+
+  @override
+  String get detailRegionLegs => '臀腿';
+
+  @override
+  String get detailTargets => '细分目标肌肉';
+
+  @override
+  String get detailSets => '细分肌肉训练组数';
+
+  @override
+  String get detailEmptySelection => '尚未选择目标';
+
+  @override
+  String get detailSearchTargets => '搜索目标';
+
+  @override
+  String get detailClear => '清空选择';
+
+  @override
+  String get detailReset => '使用动作库默认值';
+
+  @override
+  String get detailCreate => '添加自定义标签';
+
+  @override
+  String get detailLabelName => '标签名称';
+
+  @override
+  String get detailDuplicateLabel => '此标签已存在';
+
+  @override
+  String get detailLabelRequired => '输入标签名称';
+
+  @override
+  String get detailUnavailable => '目标不可用';
+
+  @override
+  String get detailHistory => '细分统计使用动作当前的标签。修改标签可能影响过去的细分统计。';
+
+  @override
+  String get detailExplain => '汇总时每组只计算一次。同一组可能出现在多个目标下，各行组数不能直接相加。肌群标签不计入单块肌肉的组数。';
+
+  @override
+  String get detailExplicit => '已标注具体肌肉';
+
+  @override
+  String get detailGroupOnly => '仅标注肌群';
+
+  @override
+  String get detailUnclassified => '未分类';
+
+  @override
+  String get detailAnatomy => '肌肉与部位';
+
+  @override
+  String get detailGroups => '肌群标签';
+
+  @override
+  String get detailCustom => '自定义标签';
+
+  @override
+  String get detailNoSets => '该时段没有符合条件的正式组';
+
+  @override
+  String get detailNoAssigned => '编辑动作标签即可为这些组分类。';
+
+  @override
+  String get detailShowZero => '显示没有标注组数的目标';
+
+  @override
+  String get detailZero => '该时段没有已标注的训练组';
+
+  @override
+  String get detailTargetNeckFlexors => '颈屈肌群';
+
+  @override
+  String get detailTargetNeckExtensors => '颈伸肌群';
+
+  @override
+  String get detailTargetNeckLateralFlexors => '颈侧屈肌群';
+
+  @override
+  String get detailTargetSternocleidomastoid => '胸锁乳突肌';
+
+  @override
+  String get detailTargetScaleneAnterior => '前斜角肌';
+
+  @override
+  String get detailTargetScaleneMiddle => '中斜角肌';
+
+  @override
+  String get detailTargetScalenePosterior => '后斜角肌';
+
+  @override
+  String get detailTargetLongusColli => '颈长肌';
+
+  @override
+  String get detailTargetLongusCapitis => '头长肌';
+
+  @override
+  String get detailTargetSpleniusCapitis => '头夹肌';
+
+  @override
+  String get detailTargetSpleniusCervicis => '颈夹肌';
+
+  @override
+  String get detailTargetSemispinalisCapitis => '头半棘肌';
+
+  @override
+  String get detailTargetSemispinalisCervicis => '颈半棘肌';
+
+  @override
+  String get detailTargetCervicalMultifidus => '颈多裂肌';
+
+  @override
+  String get detailTargetHipAdductors => '髋内收肌群';
+
+  @override
+  String get detailTargetAdductorMagnus => '大收肌';
+
+  @override
+  String get detailTargetAdductorMagnusAdductor => '大收肌（内收部）';
+
+  @override
+  String get detailTargetAdductorMagnusIschiocondylar => '大收肌（坐骨髁部）';
+
+  @override
+  String get detailTargetAdductorLongus => '长收肌';
+
+  @override
+  String get detailTargetAdductorBrevis => '短收肌';
+
+  @override
+  String get detailTargetGracilis => '股薄肌';
+
+  @override
+  String get detailTargetPectineus => '耻骨肌';
+
+  @override
+  String get detailTargetHipFlexors => '髋屈肌群';
+
+  @override
+  String get detailTargetIliopsoas => '髂腰肌';
+
+  @override
+  String get detailTargetIliacus => '髂肌';
+
+  @override
+  String get detailTargetPsoasMajor => '腰大肌';
+
+  @override
+  String get detailTargetSartorius => '缝匠肌';
+
+  @override
+  String get detailTargetTensorFasciaeLatae => '阔筋膜张肌';
+
+  @override
+  String get detailTargetDeepHipRotators => '髋深层旋转肌群';
+
+  @override
+  String get detailTargetPiriformis => '梨状肌';
+
+  @override
+  String get detailTargetObturatorInternus => '闭孔内肌';
+
+  @override
+  String get detailTargetObturatorExternus => '闭孔外肌';
+
+  @override
+  String get detailTargetGemellusSuperior => '上孖肌';
+
+  @override
+  String get detailTargetGemellusInferior => '下孖肌';
+
+  @override
+  String get detailTargetQuadratusFemoris => '股方肌';
+
+  @override
+  String get detailTargetAnkleDorsiflexors => '踝背屈肌群';
+
+  @override
+  String get detailTargetLateralFibularis => '小腿外侧腓骨肌群';
+
+  @override
+  String get detailTargetTibialisAnterior => '胫骨前肌';
+
+  @override
+  String get detailTargetTibialisPosterior => '胫骨后肌';
+
+  @override
+  String get detailTargetFibularisLongus => '腓骨长肌';
+
+  @override
+  String get detailTargetFibularisBrevis => '腓骨短肌';
+
+  @override
+  String get detailTargetFibularisTertius => '第三腓骨肌';
+
+  @override
+  String get detailTargetExtrinsicToeFlexors => '足外在屈趾肌群';
+
+  @override
+  String get detailTargetExtrinsicToeExtensors => '足外在伸趾肌群';
+
+  @override
+  String get detailTargetFlexorHallucisLongus => '拇趾长屈肌';
+
+  @override
+  String get detailTargetFlexorDigitorumLongus => '趾长屈肌';
+
+  @override
+  String get detailTargetExtensorHallucisLongus => '拇趾长伸肌';
+
+  @override
+  String get detailTargetExtensorDigitorumLongus => '趾长伸肌';
+
+  @override
+  String get detailTargetIntrinsicFootMuscles => '足内在肌群';
+
+  @override
+  String get detailTargetAbductorHallucis => '拇趾外展肌';
+
+  @override
+  String get detailTargetFlexorHallucisBrevis => '拇趾短屈肌';
+
+  @override
+  String get detailTargetAdductorHallucis => '拇趾收肌';
+
+  @override
+  String get detailTargetAbductorDigitiMinimiFoot => '小趾外展肌';
+
+  @override
+  String get detailTargetFlexorDigitiMinimiBrevisFoot => '小趾短屈肌';
+
+  @override
+  String get detailTargetFlexorDigitorumBrevis => '趾短屈肌';
+
+  @override
+  String get detailTargetQuadratusPlantae => '足底方肌';
+
+  @override
+  String get detailTargetFootLumbricals => '足蚓状肌';
+
+  @override
+  String get detailTargetPlantarInterossei => '足底骨间肌';
+
+  @override
+  String get detailTargetDorsalFootInterossei => '足背骨间肌';
+
+  @override
+  String get detailTargetExtensorDigitorumBrevis => '趾短伸肌';
+
+  @override
+  String get detailTargetExtensorHallucisBrevis => '拇趾短伸肌';
+
+  @override
+  String get detailRegionNeck => '颈部';
+
+  @override
+  String get detailRegionHip => '髋部';
+
+  @override
+  String get detailRegionFoot => '小腿与足部';
+
+  @override
+  String get detailNoMatches => '没有匹配的目标';
+
+  @override
+  String get detailApplyLabel => '添加标签';
+
+  @override
+  String get detailCoverage => '分类覆盖率';
+
+  @override
+  String get detailSelected => '已选目标';
+
+  @override
+  String get detailClearSearch => '清除搜索';
+
+  @override
+  String get detailTargetGastrocnemius => '腓肠肌';
+
+  @override
+  String get detailManageLabel => '管理自定义标签';
+
+  @override
+  String get detailDeleteLabel => '删除自定义标签？';
+
+  @override
+  String detailDeleteLabelBody(String name) {
+    return '将从所有使用此标签的动作中移除「$name」，并更新过去的细分统计。训练记录会保留。';
+  }
+
+  @override
+  String detailCustomName(String name) {
+    return '$name（自定义标签）';
+  }
+
+  @override
+  String detailDuplicateName(String name, String index) {
+    return '$name（$index）';
+  }
+
+  @override
+  String get restOvertime => '休息超时';
+
+  @override
+  String get endRest => '结束休息';
+
+  @override
+  String get remainingRepsTitle => '保持标准动作，还能做几次？';
+
+  @override
+  String get remainingRepsUnit => '次';
+
+  @override
+  String get remainingRepsHint => '下一次做不到位，就选 0。';
+
+  @override
+  String get effortDisplayHint => '按次数的动作直接填还能做几次。这里选择强度的显示方式。';
+
+  @override
+  String get frequentExercises => '常练';
+
+  @override
+  String frequentExerciseCounts(int recent, int total) {
+    return '近 90 天 $recent 次 · 累计 $total 次';
+  }
+
+  @override
+  String get noFrequentExercises => '没有符合条件的常练动作';
+
+  @override
+  String get frequentExercisesHint => '近 90 天练过至少 2 次的动作会显示在这里。';
+
+  @override
+  String get exitFrequentExercises => '退出常练';
+
+  @override
+  String get muscleAdductors => '大腿内收肌';
+
+  @override
+  String liveAddSeconds(int n) {
+    return '+$n 秒';
+  }
+
+  @override
+  String get alarmStyleNotificationOnly => '仅通知';
+
+  @override
+  String get alarmStyleSoundHint => '用闹钟音量响铃、跟随手机静音模式，或在后台仅显示通知。';
+
+  @override
+  String get ownManagePlan => '管理训练计划';
+
+  @override
+  String get ownFromTemplate => '从模板创建';
+
+  @override
+  String get ownNewRoutine => '新建训练方案';
+
+  @override
+  String get ownWeeklySchedule => '每周安排';
+
+  @override
+  String get ownRotationOrder => '轮换顺序';
+
+  @override
+  String get ownSavedWeeks => '已保存周计划';
+
+  @override
+  String get ownMyRoutines => '我的训练方案';
+
+  @override
+  String get ownPlanTemplates => '计划模板';
+
+  @override
+  String get ownPreviewTemplate => '预览模板';
+
+  @override
+  String ownTemplateCreates(int n) {
+    return '将创建 $n 个训练方案，不会生成训练记录。';
+  }
+
+  @override
+  String get ownTemplateSchedule => '同时安排到空白周计划';
+
+  @override
+  String get ownTemplateKeepWeek => '仅添加训练方案，保留现有安排。';
+
+  @override
+  String get ownTemplateKeepRotation => '仅添加训练方案；需要时再加入轮换顺序。';
+
+  @override
+  String get ownTemplateMissing => '部分动作无法匹配，补齐前不会添加此模板。';
+
+  @override
+  String get ownTemplateAdd => '添加训练方案';
+
+  @override
+  String get ownAttribution => '基于 InlitX 开发的 GymMane';
+
+  @override
+  String get ownSourceCode => '个人版源码';
+
+  @override
+  String get ownMaintainer => '定制与维护';
+
+  @override
+  String get ownOriginalAuthor => '原作者';
+
+  @override
+  String get ownOriginalSource => '原项目源码';
+
+  @override
+  String get ownSupportOriginal => '支持原作者';
+
+  @override
+  String get ownBackupFolderSync => '共享文件夹同步';
+
+  @override
+  String get ownBackupFolderSyncHint => '开启后会合并此文件夹中的其他设备备份。需另外配置 Syncthing。';
+
+  @override
+  String get ownDisplayEffects => '显示效果';
+
+  @override
+  String get ownBackgroundBlur => '背景模糊';
+
+  @override
+  String get ownNutritionKeepRecords => '关闭后保留已有记录。';
+
+  @override
+  String get ownCheckUpdates => '检查更新';
+
+  @override
+  String get ownChangelog => '更新日志';
+
+  @override
+  String get ownChangelogInstalled => '当前安装版本';
+
+  @override
+  String get ownChangelogBundled => '内置日志最新版本';
+
+  @override
+  String get ownChangelogMerged => '本包已合入上游';
+
+  @override
+  String get ownChangelogGitHub => '在 GitHub 查看最新发布';
+
+  @override
+  String get ownChangelogUnavailable => '暂无离线日志，可前往 GitHub 查看发布记录。';
+
+  @override
+  String get ownUpdateChecking => '正在检查新版本…';
+
+  @override
+  String get ownUpdateCurrent => '当前已是最新版本。';
+
+  @override
+  String get ownUpdateNoRelease => '暂时没有已发布的 EnoGym 更新。';
+
+  @override
+  String get ownUpdateRateLimit => '检查过于频繁，请稍后重试，或打开发布页面。';
+
+  @override
+  String get ownUpdateMetadataError => '更新信息不完整或不匹配，暂时无法下载。请稍后重试。';
+
+  @override
+  String get ownUpdateInvalidApk => '安装包校验失败，已阻止安装。请重新下载。现有数据未受影响。';
+
+  @override
+  String get ownUpdateUnsupported => '此更新仅适用于支持 arm64 的 EnoGym Android 正式版。';
+
+  @override
+  String get ownUpdateForeground => '请返回 EnoGym 后重新点击安装更新。';
+
+  @override
+  String get ownUpdateInstallerError => '无法打开系统安装器。请检查系统设置，或从发布页面手动下载。';
+
+  @override
+  String get ownUpdatePermission => '请允许 EnoGym 安装应用，返回后再次点击「安装更新」。';
+
+  @override
+  String get ownUpdateTraining => '请先结束当前训练，再安装更新。已下载的安装包会保留。';
+
+  @override
+  String get ownUpdateNetworkError => '无法连接或完成下载。请检查网络和可用空间后重试，训练功能可继续离线使用。';
+
+  @override
+  String ownUpdateSize(String size) {
+    return '安装包 · $size MB';
+  }
+
+  @override
+  String ownUpdateProgress(int percent) {
+    return '正在下载 · $percent%';
+  }
+
+  @override
+  String get ownUpdateVerifying => '正在校验安装包…';
+
+  @override
+  String get ownUpdateReady => '下载完成，校验已通过。安装时应用会关闭，系统会保留现有数据。';
+
+  @override
+  String get ownUpdatePrivacy => '仅检查和下载更新时连接 GitHub，不上传训练记录。';
+
+  @override
+  String get ownUpdateReleases => '发布页面';
+
+  @override
+  String get ownUpdateDownload => '下载更新';
+
+  @override
+  String get ownUpdateInstall => '安装更新';
+
+  @override
+  String get ownOfflineTraining => '离线训练';
+
+  @override
+  String get ownOfflineTrainingWhy => '训练记录保存在本机，无需账号。仅手动检查和下载更新时联网。';
+
+  @override
+  String get ownLightPalette => '浅色配色';
+
+  @override
+  String get ownPaletteSage => '鼠尾草白';
+
+  @override
+  String get ownPaletteOriginal => '原版暖米灰';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9627,6 +10764,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get muscleMap => '肌肉地圖';
+
+  @override
+  String get bodyMap => '身體圖';
 
   @override
   String get days7 => '7 天';
@@ -10874,9 +12014,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get aboutBlurb => '由訓練者為訓練者打造。';
-
-  @override
   String get freeForever => '永久免費';
 
   @override
@@ -11765,6 +12902,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get alarmStyleQuiet => '遵循靜音模式';
+
+  @override
+  String get alarmStyleVibrate => '僅震動';
+
+  @override
+  String get alarmStyleHint => '「一律響鈴」使用鬧鐘音量，靜音時也會響。「遵循靜音模式」使用通知音量，手機靜音時只會震動。';
 
   @override
   String get suggestedPicks => '為你推薦';
@@ -16798,9 +17941,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get autoBackupMerged => '其他裝置上的變更已同步';
 
   @override
-  String get autoBackupSyncHint => '用 Syncthing 共用這個資料夾，每台裝置都會取回其他裝置留在這裡的內容。合併時絕不會刪除任何東西。';
-
-  @override
   String get webPhoneFolder => '共用資料夾';
 
   @override
@@ -16819,20 +17959,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String webPhoneError(String error) {
     return '無法讀取資料夾：$error';
   }
-
-  @override
-  String get muscleAdductors => '大腿內收肌';
-
-  @override
-  String liveAddSeconds(int n) {
-    return '+$n 秒';
-  }
-
-  @override
-  String get alarmStyleNotificationOnly => '僅通知';
-
-  @override
-  String get alarmStyleSoundHint => '使用鬧鐘音量、遵循手機靜音模式，或只顯示通知。';
 
   @override
   String get duplicateExercise => '複製';
@@ -17751,4 +18877,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String forgotEndAction(String time) {
     return '在 $time 結束';
   }
+
+  @override
+  String get muscleAdductors => '大腿內收肌';
+
+  @override
+  String liveAddSeconds(int n) {
+    return '+$n 秒';
+  }
+
+  @override
+  String get alarmStyleNotificationOnly => '僅通知';
+
+  @override
+  String get alarmStyleSoundHint => '使用鬧鐘音量、遵循手機靜音模式，或只顯示通知。';
 }

@@ -104,6 +104,7 @@
   "logBodyweight": "KÖRPERGEWICHT PROTOKOLLIEREN",
   "trackWeight": "Verfolge dein Gewicht über die Zeit",
   "muscleMap": "MUSKELKARTE",
+  "bodyMap": "Körperkarte",
   "days7": "7T",
   "days30": "30T",
   "days90": "90T",
@@ -468,7 +469,6 @@
   "diffIntermediate": "Mittelstufe",
   "about": "ÜBER",
   "version": "Version {v}",
-  "aboutBlurb": "Von Trainierenden für Trainierende.",
   "freeForever": "Für immer kostenlos",
   "freeForeverWhy": "Kein Abo, keine Werbung, nichts hinter einer Bezahlschranke.",
   "fullyOffline": "Vollständig offline",
@@ -736,6 +736,8 @@
   "alarmStyleTitle": "Wenn die Pause endet",
   "alarmStyleLoud": "Immer klingeln",
   "alarmStyleQuiet": "Lautlos beachten",
+  "alarmStyleVibrate": "Nur vibrieren",
+  "alarmStyleHint": "„Immer klingeln“ nutzt die Weckerlautstärke, auch im Lautlos-Modus. „Lautlos beachten“ nutzt die Benachrichtigungslautstärke und vibriert nur, wenn dein Handy stumm ist.",
   "suggestedPicks": "Vorschläge für dich",
   "moreOptions": "Weitere Optionen",
   "suggestInWorkouts": "In schnellen Trainings vorschlagen",
@@ -1520,7 +1522,6 @@
   "momentsDays": "Tage mit Foto",
   "awardsPick": "Fürs Profil auswählen",
   "awardsPickHint": "Tipp die an, die du im Profil willst",
-
   "gymPassPicture": "Ein Foto des Codes speichern",
   "gymPassPictureHint": "Für Codes, die die App nicht lesen kann: zeigt dein Foto mit voller Helligkeit",
   "gymPassPictureFormat": "Foto",
@@ -1531,7 +1532,6 @@
   "rotatePhoto": "Drehen",
   "cardioNoSets": "Cardio zählt nicht zu deinen Wochensätzen pro Muskel",
   "estOneRm": "geschätztes 1RM",
-
   "newInWorkout": "Neu in diesem Training",
   "newInWorkoutHint": "Füg es mit den Sätzen von eben zu {routine} hinzu. Der Rest des Plans bleibt gleich.",
   "addedToRoutine": "Hinzugefügt",
@@ -1604,7 +1604,6 @@
   "healthLinkDenied": "Health Connect hat keine Erlaubnis gegeben",
   "healthOpenSettings": "Öffnen",
   "hrMaxShort": "max. {bpm}",
-
   "setNote": "Notiz zu diesem Satz",
   "setNoteHint": "Griff, ein Ziehen, ein Tipp, der geholfen hat…",
   "setNoteLast": "Letztes Mal: {note}",
@@ -1663,17 +1662,13 @@
   "circuitNoSteps": "Füg mindestens eine Übung hinzu",
   "circuitPrevious": "Zurück",
   "circuitUpNext": "Gleich kommt",
-
   "onbHello": "Hallo, {name}",
   "onbPlaceHero": "Übungen, die du machen kannst",
-
   "settingsRests": "Pausen",
   "settingsDuring": "Beim Training",
   "settingsLook": "Darstellung",
-
   "importCardTitle": "Bring deine Workouts hierher",
   "importCardBody": "Aus Hevy, Strong, FitNotes und mehr",
-
   "homeCardsTitle": "Karten auf Start",
   "homeCardsHint": "Was du einschaltest, erscheint auf Start",
   "homeCardFocus": "Heute",
@@ -1745,12 +1740,9 @@
   "reportSharePdf": "PDF teilen",
   "reportShareCsv": "CSV exportieren",
   "reportShareCsvBoth": "CSV exportieren (Trainings und Ernährung)",
-
   "newExerciseHint": "Nur der Name ist Pflicht. Der Rest hilft, du kannst ihn aber später ergänzen.",
-
   "supportThanksTitle": "Danke, dass du da bist 🤍",
   "supportThanksBody": "GymMane ist und bleibt kostenlos, ohne Werbung und ohne Haken.\n\nWenn es dir beim Training hilft, macht mir ein Kaffee den Tag ☕\nUnd wenn nicht, kein Problem: ein Stern auf GitHub auch ⭐",
-
   "recapPull": "Weiter ziehen, um deinen {month} zu sehen",
   "recapRelease": "Loslassen",
   "recapHi": "Hallo, {name}",
@@ -1826,7 +1818,6 @@
   "recapFoodWaterLabel": "Wasser/Tag",
   "recapFoodTimes": "{n, plural, =1{1 Tag} other{{n} Tage}}",
   "recapFoodStarKicker": "Dein Essen des Monats",
-
   "quickAddAmount": "Wie viel du hattest",
   "dishArchive": "Archivieren",
   "dishUnarchive": "Wiederherstellen",
@@ -1989,6 +1980,13 @@
   "fastHistory": "Letzte Fastenzeiten",
   "notifFastLiveChannel": "Fasten läuft",
   "notifFastLiveChannelWhy": "Ein ruhiger Countdown, während du fastest.",
+  "notifRecoveryChannel": "Erholungs-Timer",
+  "notifRecoveryChannelWhy": "Informiert dich, wenn eine Sauna- oder Eisbad-Phase vorbei ist",
+  "notifRecoveryLiveChannel": "Erholung läuft",
+  "notifRecoveryLiveChannelWhy": "Zeigt den laufenden Sauna- oder Eisbad-Timer.",
+  "notifRecoveryGoalAt": "Ziel um {time}",
+  "notifRecoveryGoal": "Ziel erreicht",
+  "notifRecoveryPhaseNow": "{done} vorbei · jetzt {next}",
   "notifFastChannel": "Fasten",
   "notifFastChannelWhy": "Sagt dir, wann dein Fasten geschafft ist.",
   "notifFastLiveTitle": "Fasten",
@@ -2238,16 +2236,13 @@
   "waterExplain": "Etwa 35 ml pro Kilo Körpergewicht, plus etwas extra für jede Trainingsminute. An heißen Tagen mehr trinken.",
   "autoBackupSync": "Jetzt synchronisieren",
   "autoBackupMerged": "Die Änderungen deiner anderen Geräte sind da",
-  "autoBackupSyncHint": "Teile diesen Ordner mit Syncthing, und jedes Gerät holt sich, was die anderen hier ablegen. Beim Zusammenführen wird nie etwas gelöscht.",
   "webPhoneFolder": "Geteilter Ordner",
   "webPhoneFolderHow": "Wird bei der Installation des Servers festgelegt. Um ihn zu ändern, setze GYMMANE_SYNC in der .env-Datei des Servers und starte ihn neu.",
   "webPhoneOffHow": "Zum Einschalten entferne GYMMANE_SYNC=off aus der .env-Datei des Servers und starte ihn neu.",
   "webPhoneDevices": "{n, plural, =0{Noch kein Handy synchronisiert} =1{1 Handy synchronisiert} other{{n} Handys synchronisiert}}",
   "webPhoneError": "Ordner konnte nicht gelesen werden: {error}",
-
   "duplicateExercise": "Duplizieren",
   "exerciseCopyName": "{name} (Kopie)",
-
   "appIcon": "App-Symbol",
   "appIconColors": "Farben",
   "appIconDefault": "Original",
@@ -2310,7 +2305,6 @@
   "routineNotesAdded": "Routinennotizen hinzugefügt",
   "todayNotNow": "Nicht jetzt",
   "todayRestBody": "Ausruhen gehört zum Plan. Deine Muskeln wachsen, während du dich erholst.",
-
   "webSignOut": "Abmelden",
   "wearSyncTitle": "Handy",
   "wearSyncNever": "Noch nicht synchronisiert",
@@ -2399,7 +2393,6 @@
   "watchLast": "Synchronisiert am {when}.",
   "watchLastWith": "Mit {name} synchronisiert am {when}.",
   "watchTip": "Beta: noch nicht auf jeder Uhr getestet. Wenn es nicht klappt, sag es uns auf GitHub.",
-
   "bfAbdomen": "Bauch (auf Nabelhöhe)",
   "bfHipWide": "Hüfte (breiteste Stelle)",
   "bfNeckBelow": "Hals (unter dem Kehlkopf)",
@@ -2431,7 +2424,6 @@
   "qsTitle": "Kacheln in den Schnelleinstellungen",
   "qsToday": "Heutiges Training",
   "qsTodayHint": "Wie der NFC-Sticker: öffnet, was heute ansteht",
-
   "jumpSet": "Sprungsatz",
   "jumpSetHint": "Pause auch nach jeder verketteten Übung, dann weiter zur nächsten.",
   "jumpSetLink": "Als Sprungsatz verbinden",
@@ -2603,7 +2595,6 @@
   "forgotEndTitle": "Vergessen zu beenden?",
   "forgotEndBody": "Dein letzter Satz war um {time}. Wenn du dort aufgehört hast, beende das Workout zu dieser Zeit, damit die Dauer stimmt.",
   "forgotEndAction": "Um {time} beenden",
-
   "foodAiRow": "Mit KI ausfüllen",
   "foodAiRowHint": "Anhand eines Etiketts, Screenshots oder Links",
   "foodAiTitle": "Lebensmittel mit KI",
@@ -2612,7 +2603,6 @@
   "foodAiFill": "Lebensmittel eintragen",
   "foodAiFilled": "Lebensmittel eingetragen",
   "foodAiFilledHint": "Überprüfe die Werte vor dem Speichern",
-
   "fastAdd": "Vergangenes Fasten hinzufügen",
   "fastAddTitle": "Fasten hinzufügen",
   "fastEditTitle": "Fasten bearbeiten",
@@ -2626,20 +2616,15 @@
   "fastErrOverlap": "Die Fastenzeit überschneidet sich mit einer anderen",
   "fastSaved": "Fastenzeit gespeichert",
   "fastAdjust": "Anpassen",
-
   "mineralsTracker": "Eisen und Kalium",
-
   "ironLabel": "Eisen",
   "potassiumLabel": "Kalium",
-
   "mineralsCoverage": "Für {known} von {total} Lebensmitteln sind heute Eisen- und Kaliumwerte vorhanden",
   "mineralsHint": "Nur für wenige Lebensmittel in der Liste sind Eisen- und Kaliumwerte hinterlegt. Deshalb werden bei der Gesamtsumme nur diese berücksichtigt. Ergänze die Werte bei deinen eigenen Lebensmitteln oder mithilfe der KI.",
-
   "mealAiNoData": "Die KI hat nur Text statt Daten ausgegeben",
   "mealAiNoDataHint": "Füge die gesamte Anfrage erneut ein. Manche Assistenten lehnen die Antwort ab, wenn sie das Foto nicht sehen können oder die Mahlzeit unklar ist. Beschreibe sie in einem Satz.",
   "mealAiCutOff": "Die Antwort wurde abgeschnitten",
   "mealAiCutOffHint": "Bitte die KI, den Rest zu senden oder mit weniger Lebensmitteln zu antworten.",
-
   "ramadanSuhoor": "Suhoor",
   "ramadanIftar": "Iftar",
   "ramadanMode": "Ramadan-Modus",
@@ -2658,7 +2643,6 @@
   "ramadanSkipUndo": "Heute fasten",
   "ramadanRestart": "Neuen Ramadan beginnen",
   "ramadanRestartBody": "Deine Fastentage und nachzuholenden Tage werden auf null zurückgesetzt.",
-
   "suppProgressTitle": "Supplement-Serie",
   "suppProgressAll": "Alle Supplements",
   "suppStreakNow": "Aktuelle Serie",
@@ -2673,7 +2657,6 @@
   "suppTotalTakes": "Anzahl der Einnahmen",
   "suppLast30": "Letzte 30 Tage",
   "suppNotDueYet": "Noch keine Einnahme fällig",
-
   "scanRow": "Barcode scannen",
   "scanRowHint": "Mit GymMane Scanner",
   "scannerTitle": "GymMane Scanner",

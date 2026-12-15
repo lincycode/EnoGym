@@ -142,6 +142,7 @@
   "logBodyweight": "GHI CÂN NẶNG",
   "trackWeight": "Theo dõi cân nặng theo thời gian",
   "muscleMap": "BẢN ĐỒ CƠ",
+  "bodyMap": "Bản đồ cơ thể",
   "days7": "7 ngày",
   "days30": "30 ngày",
   "days90": "90 ngày",
@@ -526,7 +527,6 @@
   "diffIntermediate": "Trung cấp",
   "about": "GIỚI THIỆU",
   "version": "Phiên bản {v}",
-  "aboutBlurb": "Do người tập tạ làm ra, cho người tập tạ.",
   "freeForever": "Miễn phí mãi mãi",
   "freeForeverWhy": "Không thuê bao, không quảng cáo, không có gì bị khóa sau tường phí.",
   "fullyOffline": "Hoàn toàn ngoại tuyến",
@@ -798,6 +798,8 @@
   "alarmStyleTitle": "Khi hết giờ nghỉ",
   "alarmStyleLoud": "Luôn đổ chuông",
   "alarmStyleQuiet": "Theo chế độ im lặng",
+  "alarmStyleVibrate": "Chỉ rung",
+  "alarmStyleHint": "Luôn đổ chuông dùng âm lượng báo thức, kể cả khi đang im lặng. Theo chế độ im lặng dùng âm lượng thông báo và chỉ rung khi điện thoại tắt tiếng.",
   "suggestedPicks": "Gợi ý cho bạn",
   "moreOptions": "Thêm tùy chọn",
   "suggestInWorkouts": "Gợi ý trong buổi tập nhanh",
@@ -2300,7 +2302,6 @@
   "waterExplain": "Khoảng 35 ml cho mỗi kg cân nặng, cộng thêm một chút cho mỗi phút tập. Uống nhiều hơn vào ngày nóng.",
   "autoBackupSync": "Đồng bộ ngay",
   "autoBackupMerged": "Đã có thay đổi từ các thiết bị khác của bạn",
-  "autoBackupSyncHint": "Chia sẻ thư mục này bằng Syncthing và mỗi thiết bị sẽ lấy những gì các thiết bị khác để lại. Việc gộp không bao giờ xóa gì cả.",
   "webPhoneFolder": "Thư mục chung",
   "webPhoneFolderHow": "Được chọn khi cài máy chủ. Để đổi, đặt GYMMANE_SYNC trong tệp .env của máy chủ rồi khởi động lại.",
   "webPhoneOffHow": "Để bật, xóa GYMMANE_SYNC=off khỏi tệp .env của máy chủ rồi khởi động lại.",
@@ -2559,7 +2560,6 @@
   "nutritionCopyFoodHint": "Các bữa ăn, thực phẩm, calo và dinh dưỡng đa lượng",
   "nutritionCopyAll": "Toàn bộ trong ngày",
   "nutritionCopyAllHint": "Bao gồm cả buổi tập, cân nặng và dữ liệu sức khỏe",
-
   "routineGroupHint": "Nhóm là một thư mục để sắp xếp các giáo án. Bài tập vẫn nằm trong giáo án.",
   "trendFullView": "Xem đầy đủ",
   "trendTop": "Hiệp nặng nhất",
@@ -2611,5 +2611,8 @@
   "dayTapHint": "Chạm vào bài tập hoặc thời gian để sửa.",
   "forgotEndTitle": "Quên kết thúc?",
   "forgotEndBody": "Hiệp cuối của bạn lúc {time}. Nếu bạn dừng ở đó, hãy kết thúc buổi tập vào giờ đó để thời lượng đúng.",
-  "forgotEndAction": "Kết thúc lúc {time}"
+  "forgotEndAction": "Kết thúc lúc {time}",
+  "tplCalisPush": "Lộ trình 5 cấp độ từ hít đất hạ chậm đến hít đất một tay",
+  "tplCalisPull": "Khởi động và 5 cấp độ từ kéo lưng, treo xà đến kéo xà đơn chuẩn",
+  "tplCalisSquat": "Khởi động và 5 cấp độ từ squat sâu đến pistol squat một chân"
 }

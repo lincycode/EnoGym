@@ -96,6 +96,36 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         GhostButton(label: t.mealAdd, icon: PhosphorIconsBold.plus, onTap: add),
         const SizedBox(height: 6),
         Text(t.mealsHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && fit.stepsAvailable) ...[
+          label(t.hcSection),
+          ToolGroup([
+            ToolRow(
+              label: t.hcFoodWrite,
+              control: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async {
+                  HapticFeedback.selectionClick();
+                  final ok = await fit.setHcFood(!fit.hcFood);
+                  if (!ok && context.mounted) {
+                    showNotchToast(context, t.healthLinkDenied,
+                        icon: PhosphorIconsFill.warningCircle,
+                        accent: gc.warn,
+                        action: t.healthOpenSettings,
+                        onTap: () => HealthSteps.openSettings());
+                  }
+                },
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(PhosphorIconsRegular.forkKnife, size: 15, color: fit.hcFood ? gc.accent : gc.textTertiary),
+                  const SizedBox(width: 12),
+                  TinySwitch(on: fit.hcFood),
+                ]),
+              ),
+            ),
+          ]),
+          const SizedBox(height: 6),
+          Text(t.hcFoodWriteHint,
+              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        ],
       ]);
     });
 
@@ -119,8 +149,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
       final gc = context.gc;
       final w = fit.weekNutrition();
       final days = fit.nutritionWeek;
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
+      final today = todayDate();
       final hot = days.indexOf(fit.nutritionDay);
       final labels = [for (final d in days) t.weekdayInitial(d.weekday)];
       bool open(DateTime d) => d.isAfter(today) || fit.entriesOn(d).isEmpty;
@@ -341,5 +370,48 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         const SizedBox(height: 10),
         Text(t.goalsFromProfileHint,
             textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+      ]);
+    });
+
+Future<void> showNutritionAbout(BuildContext context) => _sheet<void>(context, (sheet) {
+      final gc = sheet.gc;
+      Widget point(IconData icon, Color color, String title, String body) => Padding(
+            padding: const EdgeInsets.only(top: 18),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(12)),
+                child: Icon(icon, size: 18, color: color),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                  const SizedBox(height: 4),
+                  Text(body, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+                ]),
+              ),
+            ]),
+          );
+      return _sheetFrame(sheet, [
+        SheetTitle(t.nutritionAboutTitle, subtitle: t.nutritionAboutSub),
+        const SizedBox(height: 4),
+        point(PhosphorIconsRegular.barbell, gc.accent, t.nutritionAboutWhatTitle, t.nutritionAboutWhat),
+        point(PhosphorIconsRegular.shieldCheck, gc.sage, t.nutritionAboutScanTitle, t.nutritionAboutScan),
+        point(PhosphorIconsRegular.deviceMobile, gc.protein, t.nutritionAboutLocalTitle, t.nutritionAboutLocal),
+        point(PhosphorIconsRegular.lightbulb, gc.warn, t.nutritionAboutIdeasTitle, t.nutritionAboutBeta),
+        const SizedBox(height: 24),
+        PrimaryButton(label: t.nutritionAboutOk, onTap: () => Navigator.of(sheet).pop()),
+        const SizedBox(height: 10),
+        GhostButton(
+          label: t.nutritionAboutSuggest,
+          icon: PhosphorIconsBold.githubLogo,
+          onTap: () async {
+            try {
+              await launchUrl(Uri.parse('https://github.com/InlitX/GymMane/issues'), mode: LaunchMode.externalApplication);
+            } catch (_) {}
+          },
+        ),
       ]);
     });

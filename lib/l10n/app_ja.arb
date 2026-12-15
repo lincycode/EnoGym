@@ -104,6 +104,7 @@
   "logBodyweight": "体重を記録",
   "trackWeight": "体重の変化を追跡",
   "muscleMap": "筋肉マップ",
+  "bodyMap": "ボディマップ",
   "days7": "7日",
   "days30": "30日",
   "days90": "90日",
@@ -468,7 +469,6 @@
   "diffIntermediate": "中級",
   "about": "概要",
   "version": "バージョン {v}",
-  "aboutBlurb": "トレーニングする人が、トレーニングする人のために作りました。",
   "freeForever": "ずっと無料",
   "freeForeverWhy": "サブスクなし、広告なし、課金でロックされる機能なし。",
   "fullyOffline": "100%オフライン",
@@ -736,6 +736,8 @@
   "alarmStyleTitle": "休憩が終わったら",
   "alarmStyleLoud": "常に鳴らす",
   "alarmStyleQuiet": "マナーモードに従う",
+  "alarmStyleVibrate": "バイブのみ",
+  "alarmStyleHint": "「常に鳴らす」はマナーモードでもアラーム音量で鳴ります。「マナーモードに従う」は通知音量を使い、消音中はバイブだけになります。",
   "suggestedPicks": "あなたへのおすすめ",
   "moreOptions": "その他のオプション",
   "suggestInWorkouts": "クイックトレーニングで提案する",
@@ -1519,7 +1521,6 @@
   "momentsDays": "写真のある日",
   "awardsPick": "プロフィール用に選ぶ",
   "awardsPickHint": "プロフィールに表示したいものをタップ",
-
   "gymPassPicture": "コードの写真を保存",
   "gymPassPictureHint": "アプリが読めないコード用：写真を最大の明るさで表示します",
   "gymPassPictureFormat": "写真",
@@ -1530,7 +1531,6 @@
   "rotatePhoto": "回転",
   "cardioNoSets": "有酸素は部位ごとの週間セット数に入りません",
   "estOneRm": "推定1RM",
-
   "newInWorkout": "この回の追加種目",
   "newInWorkoutHint": "今やったセットのまま{routine}に追加します。ほかの内容は変わりません。",
   "addedToRoutine": "追加しました",
@@ -1603,7 +1603,6 @@
   "healthLinkDenied": "Health Connectの許可がありません",
   "healthOpenSettings": "開く",
   "hrMaxShort": "最大{bpm}",
-
   "setNote": "このセットのメモ",
   "setNoteHint": "グリップ、痛み、効いたコツ…",
   "setNoteLast": "前回: {note}",
@@ -1662,17 +1661,13 @@
   "circuitNoSteps": "種目を1つ以上追加してください",
   "circuitPrevious": "前へ",
   "circuitUpNext": "次はこれ",
-
   "onbHello": "こんにちは、{name}",
   "onbPlaceHero": "できる種目",
-
   "settingsRests": "休憩",
   "settingsDuring": "トレーニング中",
   "settingsLook": "表示",
-
   "importCardTitle": "ワークアウトをここに移そう",
   "importCardBody": "Hevy、Strong、FitNotes などから",
-
   "homeCardsTitle": "ホームのカード",
   "homeCardsHint": "オンにしたものがホームに表示されます",
   "homeCardFocus": "今日",
@@ -1744,12 +1739,9 @@
   "reportSharePdf": "PDFを共有",
   "reportShareCsv": "CSVを書き出す",
   "reportShareCsvBoth": "CSVを書き出す（トレーニングと栄養）",
-
   "newExerciseHint": "必須なのは名前だけ。ほかは後から追加できます。",
-
   "supportThanksTitle": "使ってくれてありがとう 🤍",
   "supportThanksBody": "GymMane はずっと無料です。広告も隠れた課金もありません。\n\nトレーニングの役に立っていたら、コーヒーをおごってもらえるとうれしいです ☕\n難しければ大丈夫。GitHub のスターでも十分うれしいです ⭐",
-
   "recapPull": "引き続き引っぱって{month}を見る",
   "recapRelease": "離して",
   "recapHi": "こんにちは、{name}",
@@ -1825,7 +1817,6 @@
   "recapFoodWaterLabel": "水/日",
   "recapFoodTimes": "{n, plural, other{{n}日}}",
   "recapFoodStarKicker": "今月の食べ物",
-
   "quickAddAmount": "食べた量",
   "dishArchive": "アーカイブ",
   "dishUnarchive": "元に戻す",
@@ -2237,16 +2228,13 @@
   "waterExplain": "体重 1 kg あたり約 35 ml、さらにトレーニング 1 分ごとに少し多めに。暑い日はもっと飲みましょう。",
   "autoBackupSync": "今すぐ同期",
   "autoBackupMerged": "ほかのデバイスの変更が届きました",
-  "autoBackupSyncHint": "このフォルダーを Syncthing で共有すると、各デバイスがほかのデバイスの置いたものを取り込みます。統合で何かが消えることはありません。",
   "webPhoneFolder": "共有フォルダー",
   "webPhoneFolderHow": "サーバーのインストール時に決まります。変更するには、サーバーの .env ファイルで GYMMANE_SYNC を設定して再起動してください。",
   "webPhoneOffHow": "オンにするには、サーバーの .env ファイルから GYMMANE_SYNC=off を消して再起動してください。",
   "webPhoneDevices": "{n, plural, =0{まだ同期したスマホはありません} other{{n} 台のスマホが同期済み}}",
   "webPhoneError": "フォルダーを読み込めませんでした：{error}",
-
   "duplicateExercise": "複製",
   "exerciseCopyName": "{name}（コピー）",
-
   "appIcon": "アプリアイコン",
   "appIconColors": "カラー",
   "appIconDefault": "オリジナル",
@@ -2309,7 +2297,6 @@
   "routineNotesAdded": "ルーティンのメモを追加しました",
   "todayNotNow": "今はしない",
   "todayRestBody": "休むのもプランのうち。回復している間に筋肉は育ちます。",
-
   "webSignOut": "ログアウト",
   "wearSyncTitle": "スマホ",
   "wearSyncNever": "まだ同期していません",
@@ -2396,7 +2383,6 @@
   "watchLast": "{when} に同期しました。",
   "watchLastWith": "{name} と {when} に同期しました。",
   "watchTip": "ベータ版：まだすべてのウォッチで試していません。うまくいかなければ GitHub で教えてください。",
-
   "bfAbdomen": "腹囲（へその高さ）",
   "bfHipWide": "ヒップ（いちばん広い位置）",
   "bfNeckBelow": "首（のど仏の下）",
@@ -2428,7 +2414,6 @@
   "qsTitle": "クイック設定のタイル",
   "qsToday": "今日のワークアウト",
   "qsTodayHint": "NFC ステッカーと同じく、今日の予定を開きます",
-
   "jumpSet": "ジャンプセット",
   "jumpSetHint": "つないだ種目のあとにも休憩してから、次の種目へ進みます。",
   "jumpSetLink": "ジャンプセットにする",

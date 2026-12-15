@@ -31,7 +31,7 @@ class NutritionWidgets {
   static String _signature = '';
 
   static String signature() {
-    final today = DateTime.now();
+    final today = todayDate();
     final g = fit.goalsFor(today);
     final m = fit.totalOn(today);
     return [
@@ -101,10 +101,10 @@ class NutritionWidgets {
     required GymColors night,
     required bool framed,
   }) async {
-    final today = DateTime.now();
+    final today = todayDate();
     final g = fit.goalsFor(today);
     final total = fit.totalOn(today);
-    final off = fit.nutritionBeta ? null : t.widgetNutritionOff;
+    final off = fit.nutritionBeta ? null : t.widgetNutritionOffHome;
     await HomeWidget.saveWidgetData<String>('nutri_on', fit.nutritionBeta ? '1' : '0');
     await HomeWidget.saveWidgetData<String>('nutri_day', _stamp(today));
     await HomeWidget.saveWidgetData<String>('nutri_dec', decimalSeparator);

@@ -104,6 +104,7 @@
   "logBodyweight": "記錄體重",
   "trackWeight": "追蹤你的體重變化",
   "muscleMap": "肌肉地圖",
+  "bodyMap": "身體圖",
   "days7": "7 天",
   "days30": "30 天",
   "days90": "90 天",
@@ -444,7 +445,6 @@
   "muscleAbdomen": "腹肌",
   "muscleObliques": "腹斜肌",
   "muscleQuads": "股四頭肌",
-  "muscleAdductors": "大腿內收肌",
   "muscleHamstrings": "腿後肌",
   "muscleGlutes": "臀肌",
   "muscleCalves": "小腿",
@@ -469,7 +469,6 @@
   "diffIntermediate": "中階",
   "about": "關於",
   "version": "版本 {v}",
-  "aboutBlurb": "由訓練者為訓練者打造。",
   "freeForever": "永久免費",
   "freeForeverWhy": "無訂閱、無廣告、沒有付費鎖定功能。",
   "fullyOffline": "100% 離線",
@@ -534,7 +533,6 @@
   "liveChannel": "訓練進行中",
   "liveChannelWhy": "訓練時顯示目前的動作、組數和休息計時",
   "liveSet": "第 {n} 組，共 {total} 組",
-  "liveAddSeconds": "+{n} 秒",
   "liveResting": "休息中",
   "liveAllDone": "所有組數已完成",
   "autoAdvanceHint": "最後一組後進入下一個",
@@ -738,8 +736,8 @@
   "alarmStyleTitle": "休息結束時",
   "alarmStyleLoud": "一律響鈴",
   "alarmStyleQuiet": "遵循靜音模式",
-  "alarmStyleNotificationOnly": "僅通知",
-  "alarmStyleSoundHint": "使用鬧鐘音量、遵循手機靜音模式，或只顯示通知。",
+  "alarmStyleVibrate": "僅震動",
+  "alarmStyleHint": "「一律響鈴」使用鬧鐘音量，靜音時也會響。「遵循靜音模式」使用通知音量，手機靜音時只會震動。",
   "suggestedPicks": "為你推薦",
   "moreOptions": "更多選項",
   "suggestInWorkouts": "在快速訓練中推薦",
@@ -1523,7 +1521,6 @@
   "momentsDays": "有照片的天數",
   "awardsPick": "選擇顯示在個人檔案",
   "awardsPickHint": "點選你想在個人檔案展示的",
-
   "gymPassPicture": "儲存一張條碼照片",
   "gymPassPictureHint": "適用於應用程式讀不出的條碼：以最高亮度顯示你的照片",
   "gymPassPictureFormat": "照片",
@@ -1534,7 +1531,6 @@
   "rotatePhoto": "旋轉",
   "cardioNoSets": "有氧不計入每週各肌群組數",
   "estOneRm": "估算 1RM",
-
   "newInWorkout": "本次訓練新增",
   "newInWorkoutHint": "用剛做的組數把它加到{routine}。計畫的其他部分不變。",
   "addedToRoutine": "已加入",
@@ -1607,7 +1603,6 @@
   "healthLinkDenied": "Health Connect沒有授權",
   "healthOpenSettings": "開啟",
   "hrMaxShort": "最高 {bpm}",
-
   "setNote": "本組備註",
   "setNoteHint": "握法、不適、有用的小技巧…",
   "setNoteLast": "上次:{note}",
@@ -1666,17 +1661,13 @@
   "circuitNoSteps": "至少新增一個動作",
   "circuitPrevious": "上一個",
   "circuitUpNext": "接下來",
-
   "onbHello": "你好,{name}",
   "onbPlaceHero": "個可做的動作",
-
   "settingsRests": "休息",
   "settingsDuring": "訓練時",
   "settingsLook": "外觀",
-
   "importCardTitle": "把你的訓練紀錄搬過來",
   "importCardBody": "支援 Hevy、Strong、FitNotes 等",
-
   "homeCardsTitle": "首頁卡片",
   "homeCardsHint": "開啟的內容會顯示在首頁",
   "homeCardFocus": "今天",
@@ -1748,12 +1739,9 @@
   "reportSharePdf": "分享 PDF",
   "reportShareCsv": "匯出 CSV",
   "reportShareCsvBoth": "匯出 CSV（訓練與營養）",
-
   "newExerciseHint": "只需填寫名稱。其他資訊有幫助，也可以之後再加。",
-
   "supportThanksTitle": "謝謝你在這裡 🤍",
   "supportThanksBody": "GymMane 永遠免費，沒有廣告，也沒有任何隱藏收費。\n\n如果它對你的訓練有幫助，請我喝杯咖啡會讓我開心一整天 ☕\n如果不方便也沒關係：在 GitHub 上點一顆星也一樣 ⭐",
-
   "recapPull": "繼續下拉查看你的{month}",
   "recapRelease": "放開",
   "recapHi": "你好，{name}",
@@ -1829,7 +1817,6 @@
   "recapFoodWaterLabel": "飲水/天",
   "recapFoodTimes": "{n, plural, other{{n}天}}",
   "recapFoodStarKicker": "本月食物",
-
   "quickAddAmount": "吃了多少",
   "dishArchive": "封存",
   "dishUnarchive": "還原",
@@ -2241,16 +2228,13 @@
   "waterExplain": "每公斤體重約 35 ml，每訓練一分鐘再多喝一點。天氣熱時多喝。",
   "autoBackupSync": "立即同步",
   "autoBackupMerged": "其他裝置上的變更已同步",
-  "autoBackupSyncHint": "用 Syncthing 共用這個資料夾，每台裝置都會取回其他裝置留在這裡的內容。合併時絕不會刪除任何東西。",
   "webPhoneFolder": "共用資料夾",
   "webPhoneFolderHow": "在安裝伺服器時選定。要更改，請在伺服器的 .env 檔案中設定 GYMMANE_SYNC 並重新啟動。",
   "webPhoneOffHow": "要開啟，請從伺服器的 .env 檔案中刪除 GYMMANE_SYNC=off 並重新啟動。",
   "webPhoneDevices": "{n, plural, =0{還沒有手機同步過} other{已同步 {n} 支手機}}",
   "webPhoneError": "無法讀取資料夾：{error}",
-
   "duplicateExercise": "複製",
   "exerciseCopyName": "{name}（副本）",
-
   "appIcon": "應用程式圖示",
   "appIconColors": "顏色",
   "appIconDefault": "原版",
@@ -2313,7 +2297,6 @@
   "routineNotesAdded": "已新增訓練計畫備註",
   "todayNotNow": "以後再說",
   "todayRestBody": "休息也是計畫的一部分。肌肉在你恢復時生長。",
-
   "webSignOut": "登出",
   "wearSyncTitle": "手機",
   "wearSyncNever": "尚未同步",
@@ -2400,7 +2383,6 @@
   "watchLast": "已於 {when} 同步。",
   "watchLastWith": "已於 {when} 與 {name} 同步。",
   "watchTip": "測試版：還沒在所有手錶上試過。如有問題，請在 GitHub 上告訴我們。",
-
   "bfAbdomen": "腹圍（肚臍高度）",
   "bfHipWide": "臀圍（最寬處）",
   "bfNeckBelow": "頸圍（喉結下方）",
@@ -2432,7 +2414,6 @@
   "qsTitle": "快速設定圖塊",
   "qsToday": "今天的訓練",
   "qsTodayHint": "和 NFC 貼紙一樣：開啟今天的安排",
-
   "jumpSet": "跳組",
   "jumpSetHint": "每個串聯動作之後也休息，然後再做下一個。",
   "jumpSetLink": "設為跳組",
@@ -2600,5 +2581,9 @@
   "dayTapHint": "點按動作或時間即可修改。",
   "forgotEndTitle": "忘記結束了？",
   "forgotEndBody": "你的最後一組在 {time}。如果你在那時就停了，請在那個時間結束訓練，這樣時長才正確。",
-  "forgotEndAction": "在 {time} 結束"
+  "forgotEndAction": "在 {time} 結束",
+  "muscleAdductors": "大腿內收肌",
+  "liveAddSeconds": "+{n} 秒",
+  "alarmStyleNotificationOnly": "僅通知",
+  "alarmStyleSoundHint": "使用鬧鐘音量、遵循手機靜音模式，或只顯示通知。"
 }

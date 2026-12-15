@@ -1,6 +1,5 @@
 {
   "@@locale": "hi",
-
   "languageName": "हिन्दी",
   "vsLastMonthLabel": "पिछले महीने से {pct}%",
   "levelStreakLabel": "लेवल {level} · {streak}",
@@ -143,6 +142,7 @@
   "logBodyweight": "वज़न दर्ज करें",
   "trackWeight": "समय के साथ अपना वज़न देखो",
   "muscleMap": "मसल मैप",
+  "bodyMap": "शरीर का नक्शा",
   "days7": "7दि",
   "days30": "30दि",
   "days90": "90दि",
@@ -281,7 +281,6 @@
   "measureChest": "छाती",
   "measureArm": "बाँह",
   "measureForearm": "अग्रबाहु",
-
   "measureWaist": "कमर",
   "measureHips": "कूल्हे",
   "measureThigh": "जांघ",
@@ -528,7 +527,6 @@
   "diffIntermediate": "मध्यम",
   "about": "बारे में",
   "version": "वर्ज़न {v}",
-  "aboutBlurb": "वज़न उठाने वालों ने, वज़न उठाने वालों के लिए बनाया।",
   "freeForever": "हमेशा मुफ़्त",
   "freeForeverWhy": "न सब्सक्रिप्शन, न विज्ञापन, कुछ भी पेवॉल के पीछे बंद नहीं।",
   "fullyOffline": "पूरी तरह ऑफ़लाइन",
@@ -562,7 +560,6 @@
   "onbGoalTitle": "कितनी बार ट्रेनिंग करते हो?",
   "onbGoalWhy": "तुम्हारे साप्ताहिक लक्ष्य की रिंग तय करता है। ईमानदार रहो, महत्वाकांक्षी नहीं।",
   "perWeek": "{n, plural, one{हफ़्ते में {n} सेशन} other{हफ़्ते में {n} सेशन}}",
-
   "onbUnitsTitle": "किलो या पाउंड?",
   "next": "आगे",
   "back": "वापस",
@@ -798,6 +795,8 @@
   "alarmStyleTitle": "जब आराम ख़त्म हो",
   "alarmStyleLoud": "हमेशा बजे",
   "alarmStyleQuiet": "साइलेंट मोड माने",
+  "alarmStyleVibrate": "सिर्फ़ वाइब्रेट",
+  "alarmStyleHint": "हमेशा बजे अलार्म वॉल्यूम इस्तेमाल करता है, साइलेंट पर भी। साइलेंट मोड माने नोटिफ़िकेशन वॉल्यूम इस्तेमाल करता है और फ़ोन म्यूट हो तो सिर्फ़ वाइब्रेट करता है।",
   "suggestedPicks": "तुम्हारे लिए सुझाव",
   "moreOptions": "और विकल्प",
   "suggestInWorkouts": "क्विक वर्कआउट में सुझाएँ",
@@ -841,7 +840,6 @@
   "timeOnly": "सिर्फ़ समय",
   "autoValue": "ऑटो",
   "clearPlan": "प्लान हटाएँ",
-
   "shareRoutine": "रूटीन शेयर करें",
   "shareWeek": "मेरा हफ़्ता शेयर करें",
   "shareWeekHint": "तुम्हारे सभी रूटीन और हर एक का दिन।",
@@ -1122,7 +1120,6 @@
   "removeSupplementBody": "जिन दिनों इसे लिया चिह्नित किया, वे भी हट जाएँगे।",
   "suppCreatine": "क्रिएटिन",
   "suppVitaminD": "विटामिन D",
-
   "suppOmega3": "ओमेगा-3",
   "suppMagnesium": "मैग्नीशियम",
   "suppMultivitamin": "मल्टीविटामिन",
@@ -1403,7 +1400,6 @@
   "dishNew": "अपनी डिश बनाएँ",
   "dishNewHint": "सामग्री और मात्रा चुनो, सेव करो और एक टैप में दर्ज करो।",
   "dishEdit": "डिश बदलें",
-
   "dishNameHint": "जैसे माँ की दाल",
   "dishIngredients": "सामग्री",
   "dishEmptyHint": "इसमें जो जाता है उसे उस मात्रा में जोड़ो जितना आमतौर पर खाते हो।",
@@ -1684,7 +1680,6 @@
   "addedToRoutine": "जोड़ा गया",
   "addShort": "जोड़ें",
   "allTimeLifted": "उठाया",
-
   "pctBodyweight": "% शरीर का वज़न",
   "ofBodyweight": "तुम्हारे वज़न का",
   "recoveryStateMid": "रिकवर हो रही है",
@@ -1965,7 +1960,6 @@
   "recapGo": "चलो",
   "recapEmpty": "{month} में अभी कोई वर्कआउट नहीं। तुम्हारा पहला इसे खोलेगा।",
   "recapClose": "बंद करें",
-
   "recapShare": "शेयर करें",
   "recapWorkoutsKicker": "इस महीने तुमने ट्रेनिंग की",
   "recapWorkouts": "{n, plural, =1{वर्कआउट} other{वर्कआउट}}",
@@ -2234,16 +2228,13 @@
   "waterExplain": "शरीर के हर किलो पर लगभग 35 मिली, और ट्रेनिंग के हर मिनट के लिए थोड़ा ज़्यादा। गर्म दिनों में ज़्यादा पियो।",
   "autoBackupSync": "अभी सिंक करें",
   "autoBackupMerged": "तुम्हारे दूसरे डिवाइस के बदलाव आ गए",
-  "autoBackupSyncHint": "इस फ़ोल्डर को Syncthing से साझा करो और हर डिवाइस वह ले लेगा जो दूसरे यहाँ छोड़ते हैं। मिलाने पर कभी कुछ नहीं हटता।",
   "webPhoneFolder": "साझा फ़ोल्डर",
   "webPhoneFolderHow": "सर्वर इंस्टॉल करते समय चुना जाता है। बदलने के लिए सर्वर की .env फ़ाइल में GYMMANE_SYNC सेट करो और उसे रीस्टार्ट करो।",
   "webPhoneOffHow": "चालू करने के लिए सर्वर की .env फ़ाइल से GYMMANE_SYNC=off हटाओ और उसे रीस्टार्ट करो।",
   "webPhoneDevices": "{n, plural, =0{अभी किसी फ़ोन ने सिंक नहीं किया} =1{1 फ़ोन सिंक हुआ} other{{n} फ़ोन सिंक हुए}}",
   "webPhoneError": "फ़ोल्डर नहीं पढ़ा जा सका: {error}",
-
   "duplicateExercise": "डुप्लिकेट करें",
   "exerciseCopyName": "{name} (कॉपी)",
-
   "appIcon": "ऐप आइकन",
   "appIconColors": "रंग",
   "appIconDefault": "मूल",
@@ -2306,7 +2297,6 @@
   "routineNotesAdded": "रूटीन नोट जोड़ दिए गए",
   "todayNotNow": "अभी नहीं",
   "todayRestBody": "आराम भी प्लान का हिस्सा है। रिकवरी के दौरान मांसपेशियाँ बढ़ती हैं।",
-
   "webSignOut": "साइन आउट",
   "wearSyncTitle": "फ़ोन",
   "wearSyncNever": "अभी सिंक नहीं हुआ",
@@ -2393,7 +2383,6 @@
   "watchLast": "{when} को सिंक हुआ।",
   "watchLastWith": "{name} के साथ {when} को सिंक हुआ।",
   "watchTip": "बीटा: अभी हर घड़ी पर नहीं परखा गया। काम न करे तो GitHub पर बताएँ।",
-
   "bfAbdomen": "पेट (नाभि की ऊँचाई पर)",
   "bfHipWide": "कूल्हे (सबसे चौड़ी जगह)",
   "bfNeckBelow": "गर्दन (टेंटुए के नीचे)",
@@ -2425,7 +2414,6 @@
   "qsTitle": "क्विक सेटिंग्स टाइलें",
   "qsToday": "आज की वर्कआउट",
   "qsTodayHint": "NFC स्टिकर की तरह: आज जो तय है वह खुलता है",
-
   "jumpSet": "जंप सेट",
   "jumpSetHint": "हर जुड़ी हुई एक्सरसाइज़ के बाद भी आराम करें, फिर अगली पर जाएँ।",
   "jumpSetLink": "जंप सेट बनाएँ",

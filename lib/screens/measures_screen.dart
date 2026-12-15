@@ -9,6 +9,7 @@ import '../models/measure.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'pressure_screen.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
@@ -42,7 +43,7 @@ class MeasuresScreen extends StatelessWidget {
             const SizedBox(height: 18),
             const _MeasureReminder(),
             const SizedBox(height: 20),
-            for (final key in fit.allMeasureKeys) _MeasureRow(key: ValueKey(key), measureKey: key),
+            _MeasureGrid(keys: fit.allMeasureKeys),
             const SizedBox(height: 4),
             GhostButton(
               label: t.newMeasure,
@@ -135,8 +136,35 @@ class _MeasureReminder extends StatelessWidget {
   }
 }
 
-class _MeasureRow extends StatelessWidget {
-  const _MeasureRow({super.key, required this.measureKey});
+class _MeasureGrid extends StatelessWidget {
+  const _MeasureGrid({required this.keys});
+
+  final List<String> keys;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      for (var i = 0; i < keys.length; i += 2)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: _MeasureTile(key: ValueKey(keys[i]), measureKey: keys[i])),
+              const SizedBox(width: 10),
+              Expanded(
+                child: i + 1 < keys.length
+                    ? _MeasureTile(key: ValueKey(keys[i + 1]), measureKey: keys[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ]),
+          ),
+        ),
+    ]);
+  }
+}
+
+class _MeasureTile extends StatelessWidget {
+  const _MeasureTile({super.key, required this.measureKey});
 
   final String measureKey;
 
@@ -147,72 +175,64 @@ class _MeasureRow extends StatelessWidget {
     final change = fit.measureChange(measureKey);
     final series = fit.measureSeries(measureKey);
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => showMeasureSheet(context, measureKey),
-        child: SoftCard(
-          radius: 16,
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-          child: Row(
-            children: [
+    return Pressable(
+      onTap: () => fit.isPressure(measureKey) ? openPressureScreen(context) : showMeasureSheet(context, measureKey),
+      child: SoftCard(
+        radius: 16,
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Text(fit.measureTitle(measureKey),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
+              ),
+              if (latest == null) Icon(PhosphorIconsRegular.plusCircle, size: 18, color: gc.textTertiary),
+            ]),
+            const SizedBox(height: 8),
+            if (latest == null)
+              Text('—', style: AppTheme.d(22, weight: FontWeight.w700, color: gc.textTertiary))
+            else
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(fit.measureTitle(measureKey),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTheme.s(12,
-                            weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
-                    const SizedBox(height: 6),
-                    if (latest == null)
-                      Text(t.measureNoneYet, style: AppTheme.s(14, color: gc.textTertiary))
-                    else
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(fit.measureHeadline(latest),
-                              style: AppTheme.d(26, weight: FontWeight.w700, color: gc.text)),
-                          const SizedBox(width: 4),
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 3),
-                            child: Text(fit.measureUnit(measureKey),
-                                style: AppTheme.d(13,
-                                    weight: FontWeight.w600, color: gc.textSecondary)),
-                          ),
-                          if (change != null && change != 0) ...[
-                            const SizedBox(width: 10),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 3),
-                              child: Text(
-                                '${change > 0 ? '+' : ''}${fmt(change)}',
-                                style: AppTheme.s(12.5,
-                                    weight: FontWeight.w600,
-                                    color: change > 0 ? gc.sage : gc.accent),
-                              ),
-                            ),
-                          ],
-                        ],
+                    Text(fit.measureHeadline(latest),
+                        style: AppTheme.d(22, weight: FontWeight.w700, color: gc.text)),
+                    const SizedBox(width: 3),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: Text(fit.measureUnit(measureKey),
+                          style: AppTheme.d(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                    ),
+                    if (change != null && change != 0) ...[
+                      const SizedBox(width: 8),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 3),
+                        child: Text('${change > 0 ? '+' : ''}${fmt(change)}',
+                            style: AppTheme.s(12,
+                                weight: FontWeight.w600, color: change > 0 ? gc.sage : gc.accent)),
                       ),
+                    ],
                   ],
                 ),
               ),
-              if (series.length > 1)
-                SizedBox(
-                  width: 108,
-                  child: Sparkline(
-                    values: [for (final v in series) fit.toDisplayMeasure(measureKey, v)],
-                    height: 38,
-                    color: gc.accent,
-                    scale: fmt,
-                  ),
-                )
-              else
-                Icon(PhosphorIconsRegular.plusCircle, size: 20, color: gc.textTertiary),
+            const Spacer(),
+            if (series.length > 1) ...[
+              const SizedBox(height: 10),
+              Sparkline(
+                values: [for (final v in series) fit.toDisplayMeasure(measureKey, v)],
+                height: 26,
+                color: gc.accent,
+                scale: fmt,
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );
@@ -564,7 +584,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
                     _noteField(gc),
                     const SizedBox(height: 14),
                     PrimaryButton(label: t.save, onTap: _save, height: 52),
-                    if (history.isNotEmpty) ...[
+                    if (history.isNotEmpty && !_bp) ...[
                       const SizedBox(height: 22),
                       Text(t.measureHistory,
                           style: AppTheme.d(12, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 2)),
@@ -735,7 +755,7 @@ class _NewMeasureSheetState extends State<_NewMeasureSheet> {
       child: Container(
         padding: sheetPad(context),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

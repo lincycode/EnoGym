@@ -15,6 +15,7 @@ class HeatmapWidgetProvider : RefreshingWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_heatmap).apply {
                 bindThemedImage(context, widgetData, "heatmap_img", R.drawable.preview_heatmap)
+                bindCard(widgetData)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
         }

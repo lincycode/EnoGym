@@ -104,6 +104,7 @@
   "logBodyweight": "REGISTRA PESO",
   "trackWeight": "Monitora il tuo peso nel tempo",
   "muscleMap": "MAPPA MUSCOLARE",
+  "bodyMap": "Mappa corporea",
   "days7": "7G",
   "days30": "30G",
   "days90": "90G",
@@ -444,7 +445,6 @@
   "muscleAbdomen": "Addome",
   "muscleObliques": "Obliqui",
   "muscleQuads": "Quadricipiti",
-  "muscleAdductors": "Adduttori",
   "muscleHamstrings": "Femorali",
   "muscleGlutes": "Glutei",
   "muscleCalves": "Polpacci",
@@ -469,7 +469,6 @@
   "diffIntermediate": "Intermedio",
   "about": "INFO",
   "version": "Versione {v}",
-  "aboutBlurb": "Fatta da chi si allena, per chi si allena.",
   "freeForever": "Gratis per sempre",
   "freeForeverWhy": "Nessun abbonamento, nessuna pubblicità, niente bloccato a pagamento.",
   "fullyOffline": "Tutto offline",
@@ -740,6 +739,8 @@
   "alarmStyleTitle": "A fine recupero",
   "alarmStyleLoud": "Suona sempre",
   "alarmStyleQuiet": "Rispetta il silenzioso",
+  "alarmStyleVibrate": "Solo vibrazione",
+  "alarmStyleHint": "«Suona sempre» usa il volume della sveglia, anche in silenzioso. «Rispetta il silenzioso» usa quello delle notifiche e, se il telefono è muto, vibra soltanto.",
   "suggestedPicks": "Suggeriti per te",
   "moreOptions": "Altre opzioni",
   "suggestInWorkouts": "Suggerisci negli allenamenti rapidi",
@@ -1523,7 +1524,6 @@
   "momentsDays": "Giorni con foto",
   "awardsPick": "Scegli per il profilo",
   "awardsPickHint": "Tocca quelle che vuoi nel profilo",
-
   "gymPassPicture": "Salva una foto del codice",
   "gymPassPictureHint": "Per i codici che l'app non legge: mostra la tua foto alla massima luminosità",
   "gymPassPictureFormat": "Foto",
@@ -1534,7 +1534,6 @@
   "rotatePhoto": "Ruota",
   "cardioNoSets": "Il cardio non conta nelle serie settimanali per muscolo",
   "estOneRm": "1RM stimato",
-
   "newInWorkout": "Nuovo in questo allenamento",
   "newInWorkoutHint": "Aggiungilo a {routine} con le serie appena fatte. Il resto della scheda non cambia.",
   "addedToRoutine": "Aggiunto",
@@ -1607,7 +1606,6 @@
   "healthLinkDenied": "Health Connect non ha dato il permesso",
   "healthOpenSettings": "Apri",
   "hrMaxShort": "max {bpm}",
-
   "setNote": "Nota per questa serie",
   "setNoteHint": "Presa, un fastidio, un consiglio che ha funzionato…",
   "setNoteLast": "L’ultima volta: {note}",
@@ -1666,17 +1664,13 @@
   "circuitNoSteps": "Aggiungi almeno un esercizio",
   "circuitPrevious": "Precedente",
   "circuitUpNext": "Ora tocca a",
-
   "onbHello": "Ciao, {name}",
   "onbPlaceHero": "esercizi che puoi fare",
-
   "settingsRests": "Recuperi",
   "settingsDuring": "Durante l’allenamento",
   "settingsLook": "Aspetto",
-
   "importCardTitle": "Porta qui i tuoi allenamenti",
   "importCardBody": "Da Hevy, Strong, FitNotes e altre",
-
   "homeCardsTitle": "Schede della Home",
   "homeCardsHint": "Ciò che attivi appare nella Home",
   "homeCardFocus": "Oggi",
@@ -1748,12 +1742,9 @@
   "reportSharePdf": "Condividi PDF",
   "reportShareCsv": "Esporta CSV",
   "reportShareCsvBoth": "Esporta CSV (allenamenti e nutrizione)",
-
   "newExerciseHint": "Serve solo il nome. Il resto aiuta, ma puoi aggiungerlo dopo.",
-
   "supportThanksTitle": "Grazie di essere qui 🤍",
   "supportThanksBody": "GymMane è gratis e lo sarà sempre, senza pubblicità e niente di nascosto.\n\nSe ti aiuta ad allenarti, offrirmi un caffè mi rallegra la giornata ☕\nE se non puoi, nessun problema: anche una stella su GitHub ⭐",
-
   "recapPull": "Continua a tirare per vedere il tuo {month}",
   "recapRelease": "Lascia",
   "recapHi": "Ciao, {name}",
@@ -1829,7 +1820,6 @@
   "recapFoodWaterLabel": "Acqua/giorno",
   "recapFoodTimes": "{n, plural, =1{1 giorno} other{{n} giorni}}",
   "recapFoodStarKicker": "Il tuo cibo del mese",
-
   "quickAddAmount": "Quanto ne hai preso",
   "dishArchive": "Archivia",
   "dishUnarchive": "Ripristina",
@@ -2241,16 +2231,13 @@
   "waterExplain": "Circa 35 ml per chilo di peso corporeo, più un po' per ogni minuto di allenamento. Bevi di più nei giorni caldi.",
   "autoBackupSync": "Sincronizza ora",
   "autoBackupMerged": "Sono arrivate le modifiche dei tuoi altri dispositivi",
-  "autoBackupSyncHint": "Condividi questa cartella con Syncthing e ogni dispositivo prende quello che gli altri lasciano qui. Unire non cancella mai nulla.",
   "webPhoneFolder": "Cartella condivisa",
   "webPhoneFolderHow": "Si sceglie quando installi il server. Per cambiarla, imposta GYMMANE_SYNC nel file .env del server e riavvialo.",
   "webPhoneOffHow": "Per attivarla, togli GYMMANE_SYNC=off dal file .env del server e riavvialo.",
   "webPhoneDevices": "{n, plural, =0{Nessun telefono ha ancora sincronizzato} =1{1 telefono sincronizzato} other{{n} telefoni sincronizzati}}",
   "webPhoneError": "Impossibile leggere la cartella: {error}",
-
   "duplicateExercise": "Duplica",
   "exerciseCopyName": "{name} (copia)",
-
   "appIcon": "Icona dell'app",
   "appIconColors": "Colori",
   "appIconDefault": "Originale",
@@ -2313,7 +2300,6 @@
   "routineNotesAdded": "Note della routine aggiunte",
   "todayNotNow": "Non ora",
   "todayRestBody": "Riposare fa parte del piano. I muscoli crescono mentre recuperi.",
-
   "webSignOut": "Esci",
   "wearSyncTitle": "Telefono",
   "wearSyncNever": "Non ancora sincronizzato",
@@ -2400,7 +2386,6 @@
   "watchLast": "Sincronizzato il {when}.",
   "watchLastWith": "Sincronizzato con {name} il {when}.",
   "watchTip": "Beta: non ancora provato su tutti gli orologi. Se non funziona, dillo su GitHub.",
-
   "bfAbdomen": "Addome (all’altezza dell’ombelico)",
   "bfHipWide": "Fianchi (punto più largo)",
   "bfNeckBelow": "Collo (sotto il pomo d’Adamo)",
@@ -2432,7 +2417,6 @@
   "qsTitle": "Riquadri nelle impostazioni rapide",
   "qsToday": "Allenamento di oggi",
   "qsTodayHint": "Come l’adesivo NFC: apre quello che c’è oggi",
-
   "autoHold": "Collega le serie a tempo",
   "autoHoldHint": "Dopo il recupero, la serie a tempo successiva parte da sola",
   "recoveryTitle": "Recupero",
@@ -2597,5 +2581,6 @@
   "dayTapHint": "Tocca un esercizio o la durata per correggerli.",
   "forgotEndTitle": "Ti sei dimenticato di terminare?",
   "forgotEndBody": "La tua ultima serie è stata alle {time}. Se ti sei fermato lì, termina l'allenamento a quell'ora così la durata è giusta.",
-  "forgotEndAction": "Termina alle {time}"
+  "forgotEndAction": "Termina alle {time}",
+  "muscleAdductors": "Adduttori"
 }

@@ -104,6 +104,7 @@
   "logBodyweight": "ENREGISTRER LE POIDS",
   "trackWeight": "Suis l’évolution de ton poids",
   "muscleMap": "CARTE MUSCULAIRE",
+  "bodyMap": "Carte du corps",
   "days7": "7 J",
   "days30": "30 J",
   "days90": "90 J",
@@ -468,7 +469,6 @@
   "diffIntermediate": "Intermédiaire",
   "about": "À PROPOS",
   "version": "Version {v}",
-  "aboutBlurb": "Créé par des pratiquants, pour des pratiquants.",
   "freeForever": "Gratuit pour toujours",
   "freeForeverWhy": "Pas d’abonnement, pas de pub, rien de bloqué derrière un paiement.",
   "fullyOffline": "100 % hors ligne",
@@ -736,6 +736,8 @@
   "alarmStyleTitle": "À la fin du repos",
   "alarmStyleLoud": "Toujours sonner",
   "alarmStyleQuiet": "Respecter le mode silencieux",
+  "alarmStyleVibrate": "Vibrer seulement",
+  "alarmStyleHint": "« Toujours sonner » utilise le volume de l'alarme, même en silencieux. « Respecter le mode silencieux » utilise le volume des notifications et vibre seulement quand le téléphone est muet.",
   "suggestedPicks": "Suggérés pour toi",
   "moreOptions": "Plus d'options",
   "suggestInWorkouts": "Suggérer dans les séances rapides",
@@ -1519,7 +1521,6 @@
   "momentsDays": "Jours avec photo",
   "awardsPick": "Choisir pour ton profil",
   "awardsPickHint": "Touche celles que tu veux sur ton profil",
-
   "gymPassPicture": "Enregistrer une photo du code",
   "gymPassPictureHint": "Pour les codes que l'app ne lit pas : elle affiche ta photo à pleine luminosité",
   "gymPassPictureFormat": "Photo",
@@ -1530,7 +1531,6 @@
   "rotatePhoto": "Pivoter",
   "cardioNoSets": "Le cardio ne compte pas dans tes séries par muscle de la semaine",
   "estOneRm": "1RM estimé",
-
   "newInWorkout": "Nouveau dans cette séance",
   "newInWorkoutHint": "Ajoute-le à {routine} avec les séries que tu viens de faire. Le reste de la routine ne change pas.",
   "addedToRoutine": "Ajouté",
@@ -1603,7 +1603,6 @@
   "healthLinkDenied": "Health Connect n’a pas donné l’autorisation",
   "healthOpenSettings": "Ouvrir",
   "hrMaxShort": "max {bpm}",
-
   "setNote": "Note pour cette série",
   "setNoteHint": "Prise, une gêne, un repère qui a marché…",
   "setNoteLast": "La dernière fois : {note}",
@@ -1662,17 +1661,13 @@
   "circuitNoSteps": "Ajoute au moins un exercice",
   "circuitPrevious": "Précédent",
   "circuitUpNext": "Ensuite",
-
   "onbHello": "Salut, {name}",
   "onbPlaceHero": "exercices possibles",
-
   "settingsRests": "Repos",
   "settingsDuring": "Pendant la séance",
   "settingsLook": "Affichage",
-
   "importCardTitle": "Ramène tes séances ici",
   "importCardBody": "Depuis Hevy, Strong, FitNotes et plus",
-
   "homeCardsTitle": "Cartes de l’accueil",
   "homeCardsHint": "Ce que tu actives apparaît sur l’accueil",
   "homeCardFocus": "Aujourd’hui",
@@ -1744,12 +1739,9 @@
   "reportSharePdf": "Partager le PDF",
   "reportShareCsv": "Exporter le CSV",
   "reportShareCsvBoth": "Exporter le CSV (séances et nutrition)",
-
   "newExerciseHint": "Seul le nom est obligatoire. Le reste aide, mais tu peux l’ajouter plus tard.",
-
   "supportThanksTitle": "Merci d’être là 🤍",
   "supportThanksBody": "GymMane est gratuit et le restera, sans pub et sans rien de caché.\n\nS’il t’aide à t’entraîner, m’offrir un café me fait plaisir ☕\nEt sinon, pas de souci : une étoile sur GitHub aussi ⭐",
-
   "recapPull": "Continue à tirer pour voir ton {month}",
   "recapRelease": "Lâche",
   "recapHi": "Salut, {name}",
@@ -1825,7 +1817,6 @@
   "recapFoodWaterLabel": "Eau/jour",
   "recapFoodTimes": "{n, plural, =1{1 jour} other{{n} jours}}",
   "recapFoodStarKicker": "Ton aliment du mois",
-
   "quickAddAmount": "Combien tu en as pris",
   "dishArchive": "Archiver",
   "dishUnarchive": "Restaurer",
@@ -2237,16 +2228,13 @@
   "waterExplain": "Environ 35 ml par kilo de poids corporel, plus un peu pour chaque minute d’entraînement. Bois davantage les jours de chaleur.",
   "autoBackupSync": "Synchroniser maintenant",
   "autoBackupMerged": "Les changements de tes autres appareils sont arrivés",
-  "autoBackupSyncHint": "Partage ce dossier avec Syncthing et chaque appareil récupère ce que les autres y déposent. La fusion ne supprime jamais rien.",
   "webPhoneFolder": "Dossier partagé",
   "webPhoneFolderHow": "Choisi à l’installation du serveur. Pour le changer, définis GYMMANE_SYNC dans le fichier .env du serveur et redémarre-le.",
   "webPhoneOffHow": "Pour l’activer, retire GYMMANE_SYNC=off du fichier .env du serveur et redémarre-le.",
   "webPhoneDevices": "{n, plural, =0{Aucun téléphone synchronisé pour l’instant} =1{1 téléphone synchronisé} other{{n} téléphones synchronisés}}",
   "webPhoneError": "Impossible de lire le dossier : {error}",
-
   "duplicateExercise": "Dupliquer",
   "exerciseCopyName": "{name} (copie)",
-
   "appIcon": "Icône de l’app",
   "appIconColors": "Couleurs",
   "appIconDefault": "Original",
@@ -2309,7 +2297,6 @@
   "routineNotesAdded": "Notes de routine ajoutées",
   "todayNotNow": "Pas maintenant",
   "todayRestBody": "Se reposer fait partie du plan. Tes muscles grandissent pendant que tu récupères.",
-
   "webSignOut": "Se déconnecter",
   "wearSyncTitle": "Téléphone",
   "wearSyncNever": "Pas encore synchronisé",
@@ -2396,7 +2383,6 @@
   "watchLast": "Synchronisé le {when}.",
   "watchLastWith": "Synchronisé avec {name} le {when}.",
   "watchTip": "Bêta : pas encore testé sur toutes les montres. Si ça échoue, dis-le sur GitHub.",
-
   "bfAbdomen": "Abdomen (au niveau du nombril)",
   "bfHipWide": "Hanches (partie la plus large)",
   "bfNeckBelow": "Cou (sous la pomme d’Adam)",
@@ -2428,7 +2414,6 @@
   "qsTitle": "Tuiles des réglages rapides",
   "qsToday": "Entraînement du jour",
   "qsTodayHint": "Comme l’autocollant NFC : ouvre ce qui est prévu aujourd’hui",
-
   "jumpSet": "Série sautée",
   "jumpSetHint": "Repos aussi après chaque exercice enchaîné, puis passe au suivant.",
   "jumpSetLink": "En faire une série sautée",

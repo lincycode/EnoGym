@@ -253,13 +253,22 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final out = <SessionSet>[];
     var w = 0;
     final hold = nextHoldSeconds(id, nth);
+    final known = modeOf(id).isEmpty && !isRepsOnly(id) && lastSetsFor(id, nth).any((l) => l.counts);
+    double weightFor(PlannedSet p, SessionSet b, bool warm) {
+      final set = p.weightKg;
+      if (set == null) return warm ? warmWeight : b.weight;
+      if (warm || !known) return set;
+      if (hasProgress(id)) return b.weight;
+      return math.max(set, b.weight);
+    }
+
     for (final p in planned) {
       final warm = p.kind == SetKind.warmup;
       final b = warm || base.isEmpty ? first : base[(w++).clamp(0, base.length - 1)];
       final own = !warm && _drivesReps(id);
       out.add(SessionSet(
         own ? b.reps : p.reps ?? (warm ? 10 : b.reps),
-        own ? b.weight : p.weightKg ?? (warm ? warmWeight : b.weight),
+        own ? b.weight : weightFor(p, b, warm),
         false,
         kind: p.kind,
         sec: !warm && hold != null ? hold : p.sec ?? b.sec,
@@ -424,6 +433,21 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   ({List<SessionSet> sets, double weightKg, int reps, NextMove move})? _nextPlan(String id, [int nth = 0]) {
+    final plan = _rulePlan(id, nth);
+    if (plan == null) return null;
+    final cap = progressRule(id).maxRpe;
+    if (cap <= 0 || (plan.move != NextMove.up && plan.move != NextMove.addSet)) return plan;
+    final last = lastSetsFor(id, nth).where((l) => l.counts).toList();
+    if (!last.any((l) => (l.rpe ?? 0) > cap + 0.001)) return plan;
+    return (
+      sets: [for (final l in last) SessionSet(l.reps, l.weight, false)],
+      weightKg: isAssisted(id) ? last.map((l) => l.weight).reduce(math.min) : last.map((l) => l.weight).reduce(math.max),
+      reps: last.first.reps,
+      move: NextMove.tough,
+    );
+  }
+
+  ({List<SessionSet> sets, double weightKg, int reps, NextMove move})? _rulePlan(String id, [int nth = 0]) {
     if (modeOf(id).isNotEmpty) return null;
     final rule = progressRule(id);
     if (rule.kind == ProgressKind.manual) return null;
@@ -532,6 +556,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       NextMove.reps => isRepsOnly(id) ? null : t.nextMoreReps,
       NextMove.addSet => t.nextAddSet,
       NextMove.hold => amrap ? t.nextAmrap : t.nextHold,
+      NextMove.tough => t.nextTough(effortLabel(progressRule(id).maxRpe)),
       NextMove.up => amrap ? t.nextAmrap : null,
     };
   }
@@ -539,6 +564,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   String? nextTargetLabel(String id) {
     final hold = nextHoldSeconds(id);
     if (hold != null) return durationLabel(hold);
+    if (!hasProgress(id)) return null;
     final target = nextTarget(id);
     if (target == null) return null;
     if (isRepsOnly(id)) return '${target.reps} ${t.repsCol.toLowerCase()}';
@@ -590,6 +616,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     route = 'session';
     persistNow();
     notifyListeners();
+    if (countdownUntil == null) _sayNext();
+  }
+
+  void _sayNext() {
+    if (!voiceCoach || session == null || session!.manual || sessionPaused) return;
+    final next = voiceNext();
+    if (next != null) VoiceCoach.say(next, intlLocale);
   }
 
   void _lighten(WorkoutSession s) {
@@ -676,6 +709,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (!sessionPaused && _runningSince != null && _runningSince!.isAfter(now)) _runningSince = now;
     persistNow();
     notifyListeners();
+    _sayNext();
   }
 
   void toggleSessionPause() {
@@ -736,14 +770,14 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   bool get todayPlanDone {
-    final now = DateTime.now();
+    final now = todayDate();
     return routinesOn(now).length > 1 ? pendingRoutinesOn(now).isEmpty : isDayDone(todayIndex);
   }
 
   Routine? get nextRoutineToday {
     final s = session;
     if (s == null || s.manual) return null;
-    for (final r in pendingRoutinesOn(DateTime.now())) {
+    for (final r in pendingRoutinesOn(todayDate())) {
       if (r.id != s.routineId && r.exerciseIds.isNotEmpty) return r;
     }
     return null;
@@ -1045,8 +1079,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final s = session!;
     final after = chain.where((i) => i > exIdx && s.exercises[i].hasUndone).toList();
     if (after.isNotEmpty) {
-      if (s.exercises[exIdx].jumpNext) startRest(mini: mini, seconds: rest);
+      final rests = s.exercises[exIdx].jumpNext;
+      if (rests) startRest(mini: mini, seconds: rest);
       s.currentIndex = after.first;
+      if (!rests) _sayNext();
       _persist();
       notifyListeners();
       return;
@@ -1199,6 +1235,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (seconds <= 0) {
       _clearRest();
       notifyListeners();
+      _sayNext();
       return;
     }
 
@@ -2119,6 +2156,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       if (rated != null) {
         entry.sleep = rated.sleep;
         entry.energy = rated.energy;
+        entry.stars = rated.stars;
+        entry.strain = rated.strain;
       }
       _checkInBefore = null;
       sessions.add(entry);
@@ -2378,6 +2417,29 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       _planFromSession(id, slot, ex);
     }
     session!.routineId = id;
+    persistNow();
+    notifyListeners();
+    return id;
+  }
+
+  String routineFromLogged(LoggedSession s, String name) {
+    final exs = [for (final e in s.exercises) if (exerciseById(e.id) != null) e];
+    if (exs.isEmpty) return '';
+    final id = createRoutine(name);
+    for (final e in exs) {
+      final slot = addRoutineSlot(id, e.id);
+      if (slot.isEmpty || e.sets.isEmpty) continue;
+      setPlannedSets(id, slot, [
+        for (final st in e.sets)
+          PlannedSet(
+            reps: modeOf(e.id).isEmpty ? st.reps : null,
+            weightKg: st.weight > 0 ? st.weight : null,
+            kind: st.kind,
+            sec: st.sec,
+            km: st.km,
+          ),
+      ]);
+    }
     persistNow();
     notifyListeners();
     return id;
@@ -2667,9 +2729,18 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   LoggedSession? _filed;
   DateTime? _photosFrom;
   (String, DateTime?)? _rotationBefore;
-  ({int? sleep, int? energy})? _checkInBefore;
+  ({int? sleep, int? energy, double? stars, int? strain})? _checkInBefore;
 
   LoggedSession? get filedSession => _filed;
+
+  void fileHeart(({int avg, int max}) heart) {
+    final s = _filed;
+    if (s == null || s.hrAvg != null) return;
+    s.hrAvg = heart.avg;
+    s.hrMax = heart.max;
+    _persist();
+    notifyListeners();
+  }
 
   void renameSession(LoggedSession s, String name) {
     final clean = name.trim().isEmpty ? null : name.trim();
@@ -2748,7 +2819,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     final filed = _filed;
     if (filed != null) {
-      if (filed.sleep != null || filed.energy != null) _checkInBefore = (sleep: filed.sleep, energy: filed.energy);
+      _checkInBefore = _feltOf(filed);
       sessions.remove(filed);
       _photosFrom = filed.date;
       final back = _rotationBefore;
@@ -2773,12 +2844,18 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
+  ({int? sleep, int? energy, double? stars, int? strain})? _feltOf(LoggedSession s) =>
+      s.sleep == null && s.energy == null && s.stars == null && s.strain == null
+          ? null
+          : (sleep: s.sleep, energy: s.energy, stars: s.stars, strain: s.strain);
+
   void resumeLoggedSession(LoggedSession ls) {
     if (session != null && !session!.complete) return;
     sessions.remove(ls);
+    _checkInBefore = _feltOf(ls);
     final s = WorkoutSession()
       ..loggedAt = ls.date
-      ..manual = _dayKey(ls.date) != _dayKey(DateTime.now())
+      ..manual = _dayKey(ls.date) != todayDate()
       ..routineId = ls.routineId
       ..name = ls.name
       ..exercises = ls.exercises
@@ -2861,5 +2938,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void discardSession() => saveAndExit();
 
   bool get isSessionActive => route == 'session' && session != null && !session!.complete;
+
+  bool get isWorkoutRunning {
+    final s = session;
+    return s != null && !s.complete && !s.manual && !sessionPaused;
+  }
   bool get isSessionComplete => route == 'session' && session != null && session!.complete;
 }

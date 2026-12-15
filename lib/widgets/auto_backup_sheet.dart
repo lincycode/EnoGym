@@ -46,6 +46,7 @@ void showAutoBackupSheet(BuildContext context) {
     (AutoBackupMode.workout, t.autoBackupWorkout, null),
     (AutoBackupMode.daily, t.autoBackupDaily, t.autoBackupOnLeave),
     (AutoBackupMode.weekly, t.autoBackupWeekly, t.autoBackupOnLeave),
+    (AutoBackupMode.sync, t.autoBackupKeepSync, t.autoBackupKeepSyncHint),
   ];
 
   showAppSheet<void>(

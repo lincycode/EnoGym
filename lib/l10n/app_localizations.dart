@@ -920,18 +920,6 @@ abstract class AppLocalizations {
   /// **'Rest over'**
   String get restOverTitle;
 
-  /// No description provided for @restOvertime.
-  ///
-  /// In en, this message translates to:
-  /// **'Rest overtime'**
-  String get restOvertime;
-
-  /// No description provided for @endRest.
-  ///
-  /// In en, this message translates to:
-  /// **'End rest'**
-  String get endRest;
-
   /// No description provided for @restOverBody.
   ///
   /// In en, this message translates to:
@@ -998,6 +986,12 @@ abstract class AppLocalizations {
   /// **'MUSCLE MAP'**
   String get muscleMap;
 
+  /// No description provided for @bodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Map'**
+  String get bodyMap;
+
   /// No description provided for @days7.
   ///
   /// In en, this message translates to:
@@ -1063,6 +1057,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log a session and your body starts lighting up here.'**
   String get muscleMapEmpty;
+
+  /// No description provided for @muscleSeeExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get muscleSeeExercises;
 
   /// No description provided for @muscleMapHint.
   ///
@@ -2756,6 +2756,12 @@ abstract class AppLocalizations {
   /// **'AGE'**
   String get ageLabel;
 
+  /// No description provided for @birthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get birthDate;
+
   /// No description provided for @heightLabel.
   ///
   /// In en, this message translates to:
@@ -3092,6 +3098,42 @@ abstract class AppLocalizations {
   /// **'Moderate'**
   String get actModerate;
 
+  /// No description provided for @actSedentaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Desk job and little or no training'**
+  String get actSedentaryHint;
+
+  /// No description provided for @actLightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You train 1 or 2 days a week'**
+  String get actLightHint;
+
+  /// No description provided for @actModerateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You train 3 to 5 days a week'**
+  String get actModerateHint;
+
+  /// No description provided for @actActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You train 6 or 7 days a week or have a physical job'**
+  String get actActiveHint;
+
+  /// No description provided for @activityFromWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workouts say: {level}'**
+  String activityFromWorkouts(String level);
+
+  /// No description provided for @activityUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get activityUse;
+
   /// No description provided for @muscleChest.
   ///
   /// In en, this message translates to:
@@ -3302,12 +3344,6 @@ abstract class AppLocalizations {
   /// **'Version {v}'**
   String version(String v);
 
-  /// No description provided for @aboutBlurb.
-  ///
-  /// In en, this message translates to:
-  /// **'Built by lifters, for lifters.'**
-  String get aboutBlurb;
-
   /// No description provided for @freeForever.
   ///
   /// In en, this message translates to:
@@ -3385,6 +3421,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Volume, records and streaks come from your own sets. Nothing here is decoration.'**
   String get mathInsideWhy;
+
+  /// No description provided for @aboutToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get aboutToolsTitle;
+
+  /// No description provided for @aboutToolsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'1RM, plates, calories and more, each with its formula.'**
+  String get aboutToolsWhy;
+
+  /// No description provided for @aboutContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact and support'**
+  String get aboutContact;
+
+  /// No description provided for @writeToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to me'**
+  String get writeToMe;
 
   /// No description provided for @streakCaps.
   ///
@@ -3655,6 +3715,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep the screen on while training'**
   String get keepScreenOn;
+
+  /// No description provided for @hrStrapSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate monitor'**
+  String get hrStrapSetting;
+
+  /// No description provided for @hrStrapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A strap or watch that broadcasts your heart rate over Bluetooth'**
+  String get hrStrapHint;
+
+  /// No description provided for @hrStrapConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get hrStrapConnect;
+
+  /// No description provided for @hrStrapForgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this monitor?'**
+  String get hrStrapForgetTitle;
+
+  /// No description provided for @hrStrapForgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'GymMane will stop reading its heart rate during workouts.'**
+  String get hrStrapForgetBody;
+
+  /// No description provided for @hrStrapForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get hrStrapForget;
 
   /// No description provided for @lockWorkout.
   ///
@@ -4136,6 +4232,12 @@ abstract class AppLocalizations {
   /// **'Any other CSV with date, exercise, reps and weight'**
   String get importOtherCsv;
 
+  /// No description provided for @importAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.'**
+  String get importAppsHint;
+
   /// No description provided for @importAskApp.
   ///
   /// In en, this message translates to:
@@ -4610,6 +4712,306 @@ abstract class AppLocalizations {
   /// **'A workout for every day of a year, logged one by one.'**
   String get awardWorkouts365Line;
 
+  /// No description provided for @awardFood1Name.
+  ///
+  /// In en, this message translates to:
+  /// **'First bite'**
+  String get awardFood1Name;
+
+  /// No description provided for @awardFood1Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first meal logged.'**
+  String get awardFood1Line;
+
+  /// No description provided for @awardFood7Name.
+  ///
+  /// In en, this message translates to:
+  /// **'A week on the plate'**
+  String get awardFood7Name;
+
+  /// No description provided for @awardFood7Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Food logged on seven different days.'**
+  String get awardFood7Line;
+
+  /// No description provided for @awardWater30Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Well watered'**
+  String get awardWater30Name;
+
+  /// No description provided for @awardWater30Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Water logged on thirty different days.'**
+  String get awardWater30Line;
+
+  /// No description provided for @awardFood30Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen habit'**
+  String get awardFood30Name;
+
+  /// No description provided for @awardFood30Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Food logged on thirty different days.'**
+  String get awardFood30Line;
+
+  /// No description provided for @awardFood100Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel keeper'**
+  String get awardFood100Name;
+
+  /// No description provided for @awardFood100Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred days of meals logged.'**
+  String get awardFood100Line;
+
+  /// No description provided for @awardKm5Name.
+  ///
+  /// In en, this message translates to:
+  /// **'First 5K'**
+  String get awardKm5Name;
+
+  /// No description provided for @awardKm5Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Five kilometres of cardio in total.'**
+  String get awardKm5Line;
+
+  /// No description provided for @awardKm21Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Half marathon'**
+  String get awardKm21Name;
+
+  /// No description provided for @awardKm21Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty-one kilometres covered in total.'**
+  String get awardKm21Line;
+
+  /// No description provided for @awardKm42Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon'**
+  String get awardKm42Name;
+
+  /// No description provided for @awardKm42Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A full marathon of distance, piece by piece.'**
+  String get awardKm42Line;
+
+  /// No description provided for @awardKm100Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The hundred'**
+  String get awardKm100Name;
+
+  /// No description provided for @awardKm100Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred kilometres behind you.'**
+  String get awardKm100Line;
+
+  /// No description provided for @awardKm250Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Long road'**
+  String get awardKm250Name;
+
+  /// No description provided for @awardKm250Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Two hundred and fifty kilometres covered.'**
+  String get awardKm250Line;
+
+  /// No description provided for @awardStreak365Name.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole year'**
+  String get awardStreak365Name;
+
+  /// No description provided for @awardStreak365Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A streak of 365 days. Few ever get here.'**
+  String get awardStreak365Line;
+
+  /// No description provided for @awardWorkouts500Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred'**
+  String get awardWorkouts500Name;
+
+  /// No description provided for @awardWorkouts500Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred workouts logged.'**
+  String get awardWorkouts500Line;
+
+  /// No description provided for @awardWorkouts1000Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The thousand'**
+  String get awardWorkouts1000Name;
+
+  /// No description provided for @awardWorkouts1000Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A thousand workouts. A life of training.'**
+  String get awardWorkouts1000Line;
+
+  /// No description provided for @awardTonnes1000Name.
+  ///
+  /// In en, this message translates to:
+  /// **'A thousand tonnes'**
+  String get awardTonnes1000Name;
+
+  /// No description provided for @awardTonnes1000Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A million kilos lifted across your sets.'**
+  String get awardTonnes1000Line;
+
+  /// No description provided for @awardHours500Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred hours'**
+  String get awardHours500Name;
+
+  /// No description provided for @awardHours500Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred hours of training on the clock.'**
+  String get awardHours500Line;
+
+  /// No description provided for @awardRecords100Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Record hunter'**
+  String get awardRecords100Name;
+
+  /// No description provided for @awardRecords100Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred personal records broken.'**
+  String get awardRecords100Line;
+
+  /// No description provided for @awardHeavyDayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy day'**
+  String get awardHeavyDayName;
+
+  /// No description provided for @awardHeavyDayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten tonnes moved in a single workout.'**
+  String get awardHeavyDayLine;
+
+  /// No description provided for @awardEarlyBirdName.
+  ///
+  /// In en, this message translates to:
+  /// **'Early bird'**
+  String get awardEarlyBirdName;
+
+  /// No description provided for @awardEarlyBirdLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty-five workouts started before 7 am.'**
+  String get awardEarlyBirdLine;
+
+  /// No description provided for @awardExercises75Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer'**
+  String get awardExercises75Name;
+
+  /// No description provided for @awardExercises75Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Seventy-five different exercises trained.'**
+  String get awardExercises75Line;
+
+  /// No description provided for @awardSets10000Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten thousand'**
+  String get awardSets10000Name;
+
+  /// No description provided for @awardSets10000Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten thousand sets finished, one at a time.'**
+  String get awardSets10000Line;
+
+  /// No description provided for @awardWinterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter edition'**
+  String get awardWinterName;
+
+  /// No description provided for @awardWinterLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Five workouts between 20 December and 6 January. Only while winter lasts.'**
+  String get awardWinterLine;
+
+  /// No description provided for @festiveSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get festiveSetting;
+
+  /// No description provided for @festiveSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow, a hat and lights until 6 January'**
+  String get festiveSettingHint;
+
+  /// No description provided for @festiveEve.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas Eve'**
+  String get festiveEve;
+
+  /// No description provided for @festiveChristmas.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas Day'**
+  String get festiveChristmas;
+
+  /// No description provided for @festiveNewYearsEve.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year\'s Eve'**
+  String get festiveNewYearsEve;
+
+  /// No description provided for @festiveNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year\'s Day'**
+  String get festiveNewYear;
+
+  /// No description provided for @festiveKings.
+  ///
+  /// In en, this message translates to:
+  /// **'Epiphany'**
+  String get festiveKings;
+
+  /// No description provided for @yearCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {year}'**
+  String yearCardTitle(String year);
+
   /// No description provided for @awardTonnes10Name.
   ///
   /// In en, this message translates to:
@@ -4933,6 +5335,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow silent mode'**
   String get alarmStyleQuiet;
+
+  /// No description provided for @alarmStyleVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate only'**
+  String get alarmStyleVibrate;
+
+  /// No description provided for @alarmStyleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Always ring uses the alarm volume, even on silent. Follow silent mode uses the notification volume and just vibrates when your phone is muted.'**
+  String get alarmStyleHint;
 
   /// No description provided for @suggestedPicks.
   ///
@@ -5498,6 +5912,36 @@ abstract class AppLocalizations {
   /// **'Saved to your gallery'**
   String get stickerSaved;
 
+  /// No description provided for @stickerAnimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated'**
+  String get stickerAnimated;
+
+  /// No description provided for @stickerMakingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the video…'**
+  String get stickerMakingVideo;
+
+  /// No description provided for @stickerVideoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Video saved to your gallery'**
+  String get stickerVideoSaved;
+
+  /// No description provided for @stickerMotionDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace'**
+  String get stickerMotionDraw;
+
+  /// No description provided for @stickerMotionComet.
+  ///
+  /// In en, this message translates to:
+  /// **'Comet'**
+  String get stickerMotionComet;
+
   /// No description provided for @stickerWeek.
   ///
   /// In en, this message translates to:
@@ -5617,30 +6061,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'0 is nothing left in the tank, 2 is two reps to spare.'**
   String get rirHint;
-
-  /// No description provided for @remainingRepsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How many more reps with good form?'**
-  String get remainingRepsTitle;
-
-  /// No description provided for @remainingRepsUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'reps'**
-  String get remainingRepsUnit;
-
-  /// No description provided for @remainingRepsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose 0 if your last rep was all you had.'**
-  String get remainingRepsHint;
-
-  /// No description provided for @effortDisplayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For exercises counted in reps, enter how many you had left. This setting chooses how effort scores are displayed.'**
-  String get effortDisplayHint;
 
   /// No description provided for @addWeekWidget.
   ///
@@ -7033,6 +7453,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The screen stays on while you train'**
   String get keepScreenOnHint;
+
+  /// No description provided for @librePodsHrmSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Control AirPods heart rate with LibrePods'**
+  String get librePodsHrmSetting;
+
+  /// No description provided for @librePodsHrmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end'**
+  String get librePodsHrmHint;
+
+  /// No description provided for @librePodsHrmMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'LibrePods isn\'t installed, so this does nothing yet'**
+  String get librePodsHrmMissing;
 
   /// No description provided for @demoSizeRowHint.
   ///
@@ -8600,6 +9038,12 @@ abstract class AppLocalizations {
   /// **'Still in beta'**
   String get nutritionAboutBetaTitle;
 
+  /// No description provided for @nutritionAboutIdeasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas and suggestions'**
+  String get nutritionAboutIdeasTitle;
+
   /// No description provided for @nutritionAboutBeta.
   ///
   /// In en, this message translates to:
@@ -8611,6 +9055,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggest an idea'**
   String get nutritionAboutSuggest;
+
+  /// No description provided for @betaAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the beta'**
+  String get betaAboutTitle;
+
+  /// No description provided for @betaAboutWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why they are in beta'**
+  String get betaAboutWhyTitle;
+
+  /// No description provided for @betaAboutWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes and Recovery already work, but they are young. Some screens and details may still change while they get polished.'**
+  String get betaAboutWhy;
+
+  /// No description provided for @betaAboutDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe'**
+  String get betaAboutDataTitle;
+
+  /// No description provided for @betaAboutData.
+  ///
+  /// In en, this message translates to:
+  /// **'What you log here is saved like the rest and goes into your backup. Turning a beta off only hides it: your data stays.'**
+  String get betaAboutData;
+
+  /// No description provided for @betaAboutNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next'**
+  String get betaAboutNextTitle;
+
+  /// No description provided for @betaAboutNext.
+  ///
+  /// In en, this message translates to:
+  /// **'They get better with each version, partly thanks to what you tell me. When they feel finished they leave beta, just like Nutrition did.'**
+  String get betaAboutNext;
+
+  /// No description provided for @betaAboutIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Found something odd or miss a feature? Tell me on GitHub and it goes on the list.'**
+  String get betaAboutIdeas;
 
   /// No description provided for @nutritionAboutOk.
   ///
@@ -9331,6 +9823,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on Nutrition in Settings › Beta to use this widget.'**
   String get widgetNutritionOff;
+
+  /// No description provided for @widgetNutritionOffHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Nutrition in Settings › Home to use this widget.'**
+  String get widgetNutritionOffHome;
 
   /// No description provided for @widgetPickShake.
   ///
@@ -11960,6 +12458,48 @@ abstract class AppLocalizations {
   /// **'A quiet countdown while you fast.'**
   String get notifFastLiveChannelWhy;
 
+  /// No description provided for @notifRecoveryChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery timer'**
+  String get notifRecoveryChannel;
+
+  /// No description provided for @notifRecoveryChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you when a sauna or cold plunge phase is over'**
+  String get notifRecoveryChannelWhy;
+
+  /// No description provided for @notifRecoveryLiveChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery in progress'**
+  String get notifRecoveryLiveChannel;
+
+  /// No description provided for @notifRecoveryLiveChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the running sauna or cold plunge timer.'**
+  String get notifRecoveryLiveChannelWhy;
+
+  /// No description provided for @notifRecoveryGoalAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal at {time}'**
+  String notifRecoveryGoalAt(String time);
+
+  /// No description provided for @notifRecoveryGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get notifRecoveryGoal;
+
+  /// No description provided for @notifRecoveryPhaseNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} over · {next} now'**
+  String notifRecoveryPhaseNow(String done, String next);
+
   /// No description provided for @notifFastChannel.
   ///
   /// In en, this message translates to:
@@ -12661,6 +13201,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New'**
   String get recapTickFresh;
+
+  /// No description provided for @recapYearWorkoutsKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'This year you trained'**
+  String get recapYearWorkoutsKicker;
+
+  /// No description provided for @recapYearMuscleKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscle of the year'**
+  String get recapYearMuscleKicker;
+
+  /// No description provided for @recapYearShareKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year, ready to share'**
+  String get recapYearShareKicker;
+
+  /// No description provided for @recapYearLiftKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise of the year'**
+  String get recapYearLiftKicker;
+
+  /// No description provided for @recapYearFreshKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'First time this year'**
+  String get recapYearFreshKicker;
+
+  /// No description provided for @recapYearFoodStarKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your food of the year'**
+  String get recapYearFoodStarKicker;
+
+  /// No description provided for @recapBestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Best month: {month}, with {n, plural, =1{1 workout} other{{n} workouts}}'**
+  String recapBestMonth(String month, int n);
 
   /// No description provided for @recapStreak.
   ///
@@ -13976,11 +14558,23 @@ abstract class AppLocalizations {
   /// **'Changes from your other devices are in'**
   String get autoBackupMerged;
 
-  /// No description provided for @autoBackupSyncHint.
+  /// No description provided for @autoBackupShareHint.
   ///
   /// In en, this message translates to:
-  /// **'Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.'**
-  String get autoBackupSyncHint;
+  /// **'Share this folder with Syncthing and each device brings in what the others leave here.'**
+  String get autoBackupShareHint;
+
+  /// No description provided for @autoBackupKeepSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep devices in sync'**
+  String get autoBackupKeepSync;
+
+  /// No description provided for @autoBackupKeepSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves after each change and checks the folder every few minutes. Deletions sync across devices.'**
+  String get autoBackupKeepSyncHint;
 
   /// No description provided for @webPhoneFolder.
   ///
@@ -14012,390 +14606,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t read the folder: {error}'**
   String webPhoneError(String error);
 
-  /// No description provided for @frequentExercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Frequent'**
-  String get frequentExercises;
-
-  /// No description provided for @frequentExerciseCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{recent} sessions in 90 days · {total} total'**
-  String frequentExerciseCounts(int recent, int total);
-
-  /// No description provided for @noFrequentExercises.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching frequent exercises'**
-  String get noFrequentExercises;
-
-  /// No description provided for @frequentExercisesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercises you trained at least twice in the last 90 days appear here.'**
-  String get frequentExercisesHint;
-
-  /// No description provided for @exitFrequentExercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Exit Frequent'**
-  String get exitFrequentExercises;
-
-  /// No description provided for @muscleAdductors.
-  ///
-  /// In en, this message translates to:
-  /// **'Adductors'**
-  String get muscleAdductors;
-
-  /// No description provided for @liveAddSeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'+{n} s'**
-  String liveAddSeconds(int n);
-
-  /// No description provided for @alarmStyleNotificationOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Notification only'**
-  String get alarmStyleNotificationOnly;
-
-  /// No description provided for @alarmStyleSoundHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the alarm volume, follow your phone’s silent mode, or show a notification without sound.'**
-  String get alarmStyleSoundHint;
-
-  /// No description provided for @ownManagePlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage training plan'**
-  String get ownManagePlan;
-
-  /// No description provided for @ownFromTemplate.
-  ///
-  /// In en, this message translates to:
-  /// **'Use a plan template'**
-  String get ownFromTemplate;
-
-  /// No description provided for @ownNewRoutine.
-  ///
-  /// In en, this message translates to:
-  /// **'New workout routine'**
-  String get ownNewRoutine;
-
-  /// No description provided for @ownWeeklySchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly schedule'**
-  String get ownWeeklySchedule;
-
-  /// No description provided for @ownRotationOrder.
-  ///
-  /// In en, this message translates to:
-  /// **'Rotation order'**
-  String get ownRotationOrder;
-
-  /// No description provided for @ownSavedWeeks.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved weekly plans'**
-  String get ownSavedWeeks;
-
-  /// No description provided for @ownMyRoutines.
-  ///
-  /// In en, this message translates to:
-  /// **'My workout routines'**
-  String get ownMyRoutines;
-
-  /// No description provided for @ownPlanTemplates.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan templates'**
-  String get ownPlanTemplates;
-
-  /// No description provided for @ownPreviewTemplate.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview template'**
-  String get ownPreviewTemplate;
-
-  /// No description provided for @ownTemplateCreates.
-  ///
-  /// In en, this message translates to:
-  /// **'Creates {n, plural, =1{1 workout routine} other{{n} workout routines}}. No workouts are logged.'**
-  String ownTemplateCreates(int n);
-
-  /// No description provided for @ownTemplateSchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'Also fill my empty weekly schedule'**
-  String get ownTemplateSchedule;
-
-  /// No description provided for @ownTemplateKeepWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Only adds workout routines. Your existing schedule stays unchanged.'**
-  String get ownTemplateKeepWeek;
-
-  /// No description provided for @ownTemplateKeepRotation.
-  ///
-  /// In en, this message translates to:
-  /// **'Only adds workout routines. Add them to your rotation when you are ready.'**
-  String get ownTemplateKeepRotation;
-
-  /// No description provided for @ownTemplateMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Some exercises could not be matched. Nothing will be added until they are available.'**
-  String get ownTemplateMissing;
-
-  /// No description provided for @ownTemplateAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add workout routines'**
-  String get ownTemplateAdd;
-
-  /// No description provided for @ownAttribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on GymMane by InlitX'**
-  String get ownAttribution;
-
-  /// No description provided for @ownSourceCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Personal version source'**
-  String get ownSourceCode;
-
-  /// No description provided for @ownMaintainer.
-  ///
-  /// In en, this message translates to:
-  /// **'Customized and maintained by'**
-  String get ownMaintainer;
-
-  /// No description provided for @ownOriginalAuthor.
-  ///
-  /// In en, this message translates to:
-  /// **'Original author'**
-  String get ownOriginalAuthor;
-
-  /// No description provided for @ownOriginalSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Original project source'**
-  String get ownOriginalSource;
-
-  /// No description provided for @ownSupportOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Support the original author'**
-  String get ownSupportOriginal;
-
-  /// No description provided for @ownBackupFolderSync.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared-folder sync'**
-  String get ownBackupFolderSync;
-
-  /// No description provided for @ownBackupFolderSyncHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Merge training data from backups in this folder. Set up Syncthing separately.'**
-  String get ownBackupFolderSyncHint;
-
-  /// No description provided for @ownDisplayEffects.
-  ///
-  /// In en, this message translates to:
-  /// **'Display effects'**
-  String get ownDisplayEffects;
-
-  /// No description provided for @ownBackgroundBlur.
-  ///
-  /// In en, this message translates to:
-  /// **'Background blur'**
-  String get ownBackgroundBlur;
-
-  /// No description provided for @ownNutritionKeepRecords.
-  ///
-  /// In en, this message translates to:
-  /// **'Turning this off keeps your existing records.'**
-  String get ownNutritionKeepRecords;
-
-  /// No description provided for @ownCheckUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Check for updates'**
-  String get ownCheckUpdates;
-
-  /// No description provided for @ownChangelog.
-  ///
-  /// In en, this message translates to:
-  /// **'Changelog'**
-  String get ownChangelog;
-
-  /// No description provided for @ownChangelogInstalled.
-  ///
-  /// In en, this message translates to:
-  /// **'Installed version'**
-  String get ownChangelogInstalled;
-
-  /// No description provided for @ownChangelogBundled.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest in this log'**
-  String get ownChangelogBundled;
-
-  /// No description provided for @ownChangelogMerged.
-  ///
-  /// In en, this message translates to:
-  /// **'Upstream included in this build'**
-  String get ownChangelogMerged;
-
-  /// No description provided for @ownChangelogGitHub.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest releases on GitHub'**
-  String get ownChangelogGitHub;
-
-  /// No description provided for @ownChangelogUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'No offline notes available. View releases on GitHub.'**
-  String get ownChangelogUnavailable;
-
-  /// No description provided for @ownUpdateChecking.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking for updates…'**
-  String get ownUpdateChecking;
-
-  /// No description provided for @ownUpdateCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'You have the latest version.'**
-  String get ownUpdateCurrent;
-
-  /// No description provided for @ownUpdateNoRelease.
-  ///
-  /// In en, this message translates to:
-  /// **'No EnoGym release has been published yet.'**
-  String get ownUpdateNoRelease;
-
-  /// No description provided for @ownUpdateRateLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many requests. Try again later or open the releases page.'**
-  String get ownUpdateRateLimit;
-
-  /// No description provided for @ownUpdateMetadataError.
-  ///
-  /// In en, this message translates to:
-  /// **'The update information is incomplete or does not match EnoGym. Try again later.'**
-  String get ownUpdateMetadataError;
-
-  /// No description provided for @ownUpdateInvalidApk.
-  ///
-  /// In en, this message translates to:
-  /// **'The APK could not be verified. Installation was blocked. Download it again; your existing data is unchanged.'**
-  String get ownUpdateInvalidApk;
-
-  /// No description provided for @ownUpdateUnsupported.
-  ///
-  /// In en, this message translates to:
-  /// **'This update requires the EnoGym Android release edition on a supported arm64 device.'**
-  String get ownUpdateUnsupported;
-
-  /// No description provided for @ownUpdateForeground.
-  ///
-  /// In en, this message translates to:
-  /// **'Return to EnoGym and tap Install update again.'**
-  String get ownUpdateForeground;
-
-  /// No description provided for @ownUpdateInstallerError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not open the system installer. Check system settings or download from the releases page.'**
-  String get ownUpdateInstallerError;
-
-  /// No description provided for @ownUpdatePermission.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow EnoGym to install apps, then return and tap Install update again.'**
-  String get ownUpdatePermission;
-
-  /// No description provided for @ownUpdateTraining.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish your current workout before installing. The downloaded APK will be kept.'**
-  String get ownUpdateTraining;
-
-  /// No description provided for @ownUpdateNetworkError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not connect or finish downloading. Check your connection and free space, then retry. Training remains available offline.'**
-  String get ownUpdateNetworkError;
-
-  /// No description provided for @ownUpdateSize.
-  ///
-  /// In en, this message translates to:
-  /// **'APK · {size} MB'**
-  String ownUpdateSize(String size);
-
-  /// No description provided for @ownUpdateProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloading · {percent}%'**
-  String ownUpdateProgress(int percent);
-
-  /// No description provided for @ownUpdateVerifying.
-  ///
-  /// In en, this message translates to:
-  /// **'Verifying the APK…'**
-  String get ownUpdateVerifying;
-
-  /// No description provided for @ownUpdateReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Download verified. The app will close during installation; Android keeps your existing data.'**
-  String get ownUpdateReady;
-
-  /// No description provided for @ownUpdatePrivacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Connects to GitHub only to check and download updates. No workout records are uploaded.'**
-  String get ownUpdatePrivacy;
-
-  /// No description provided for @ownUpdateReleases.
-  ///
-  /// In en, this message translates to:
-  /// **'Releases'**
-  String get ownUpdateReleases;
-
-  /// No description provided for @ownUpdateDownload.
-  ///
-  /// In en, this message translates to:
-  /// **'Download update'**
-  String get ownUpdateDownload;
-
-  /// No description provided for @ownUpdateInstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Install update'**
-  String get ownUpdateInstall;
-
-  /// No description provided for @ownOfflineTraining.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline training'**
-  String get ownOfflineTraining;
-
-  /// No description provided for @ownOfflineTrainingWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Training stays on your phone, with no account. Only manual update checks and downloads use the internet.'**
-  String get ownOfflineTrainingWhy;
-
   /// No description provided for @duplicateExercise.
   ///
   /// In en, this message translates to:
@@ -14407,24 +14617,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} (copy)'**
   String exerciseCopyName(String name);
-
-  /// No description provided for @ownLightPalette.
-  ///
-  /// In en, this message translates to:
-  /// **'Light palette'**
-  String get ownLightPalette;
-
-  /// No description provided for @ownPaletteSage.
-  ///
-  /// In en, this message translates to:
-  /// **'Sage white'**
-  String get ownPaletteSage;
-
-  /// No description provided for @ownPaletteOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Original warm neutral'**
-  String get ownPaletteOriginal;
 
   /// No description provided for @foodAiRow.
   ///
@@ -16652,12 +16844,6 @@ abstract class AppLocalizations {
   /// **'Features with AI'**
   String get aiSetting;
 
-  /// No description provided for @aiSettingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows the options to ask your own assistant for a routine or a meal. EnoGym never talks to an AI: you copy and paste.'**
-  String get aiSettingHint;
-
   /// No description provided for @importPasteHintNoAi.
   ///
   /// In en, this message translates to:
@@ -16748,6 +16934,18 @@ abstract class AppLocalizations {
   /// **'Runs, rides and hikes from GPX or FIT files'**
   String get routesBetaHint;
 
+  /// No description provided for @routesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.'**
+  String get routesEmpty;
+
+  /// No description provided for @routesHomeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 route} other{{n} routes}} this month · {distance}'**
+  String routesHomeDetail(int n, String distance);
+
   /// No description provided for @routeBestsCaps.
   ///
   /// In en, this message translates to:
@@ -16783,6 +16981,2016 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.'**
   String get widgetGlassHint;
+
+  /// No description provided for @widgetOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get widgetOpacity;
+
+  /// No description provided for @saveToMyFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to My foods'**
+  String get saveToMyFoods;
+
+  /// No description provided for @savedToMyFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to My foods'**
+  String get savedToMyFoods;
+
+  /// No description provided for @feelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get feelTitle;
+
+  /// No description provided for @feelStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get feelStars;
+
+  /// No description provided for @feelStrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort'**
+  String get feelStrain;
+
+  /// No description provided for @strainLevel1.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get strainLevel1;
+
+  /// No description provided for @strainLevel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get strainLevel2;
+
+  /// No description provided for @strainLevel3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get strainLevel3;
+
+  /// No description provided for @strainLevel4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hard'**
+  String get strainLevel4;
+
+  /// No description provided for @strainLevel5.
+  ///
+  /// In en, this message translates to:
+  /// **'All out'**
+  String get strainLevel5;
+
+  /// No description provided for @stickerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another'**
+  String get stickerAdd;
+
+  /// No description provided for @inYourRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'In your routines'**
+  String get inYourRoutines;
+
+  /// No description provided for @progEffortCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Max effort'**
+  String get progEffortCap;
+
+  /// No description provided for @nextTough.
+  ///
+  /// In en, this message translates to:
+  /// **'same weight: last time went past {cap}'**
+  String nextTough(String cap);
+
+  /// No description provided for @colorPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your colour'**
+  String get colorPickTitle;
+
+  /// No description provided for @colorPickUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this colour'**
+  String get colorPickUse;
+
+  /// No description provided for @tplCalisPush.
+  ///
+  /// In en, this message translates to:
+  /// **'5-level bodyweight push progression from negatives to one-arm push-ups'**
+  String get tplCalisPush;
+
+  /// No description provided for @tplCalisPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up plus 5 levels from rows and hangs to strict pull-ups'**
+  String get tplCalisPull;
+
+  /// No description provided for @tplCalisSquat.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up plus 5 levels from deep squats to unassisted pistol squats'**
+  String get tplCalisSquat;
+
+  /// No description provided for @holdToFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to finish'**
+  String get holdToFinish;
+
+  /// No description provided for @arrangeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange'**
+  String get arrangeAction;
+
+  /// No description provided for @arrangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange this routine'**
+  String get arrangeTitle;
+
+  /// No description provided for @arrangeSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread the muscles'**
+  String get arrangeSpread;
+
+  /// No description provided for @arrangeSpreadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorders so the same muscle doesn\'t come twice in a row'**
+  String get arrangeSpreadHint;
+
+  /// No description provided for @arrangePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Make supersets'**
+  String get arrangePair;
+
+  /// No description provided for @arrangePairHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Links back-to-back exercises that share no muscle'**
+  String get arrangePairHint;
+
+  /// No description provided for @arrangeSpreadDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine reordered'**
+  String get arrangeSpreadDone;
+
+  /// No description provided for @arrangePairDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 superset made} other{{n} supersets made}}'**
+  String arrangePairDone(int n);
+
+  /// No description provided for @arrangeNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in good order'**
+  String get arrangeNothing;
+
+  /// No description provided for @wearHeartLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate during workouts'**
+  String get wearHeartLive;
+
+  /// No description provided for @bpReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No readings yet} one{1 reading} other{{n} readings}}'**
+  String bpReadings(int n);
+
+  /// No description provided for @bpNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get bpNormal;
+
+  /// No description provided for @bpElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevated'**
+  String get bpElevated;
+
+  /// No description provided for @bpStage1.
+  ///
+  /// In en, this message translates to:
+  /// **'High · stage 1'**
+  String get bpStage1;
+
+  /// No description provided for @bpStage2.
+  ///
+  /// In en, this message translates to:
+  /// **'High · stage 2'**
+  String get bpStage2;
+
+  /// No description provided for @bpCrisis.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get bpCrisis;
+
+  /// No description provided for @bpInNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal readings'**
+  String get bpInNormal;
+
+  /// No description provided for @bpShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} of {b}'**
+  String bpShare(int a, int b);
+
+  /// No description provided for @bpAvgPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Average pulse'**
+  String get bpAvgPulse;
+
+  /// No description provided for @bpGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories follow the AHA guide: normal is under 120/80.'**
+  String get bpGuide;
+
+  /// No description provided for @bpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your blood pressure and you\'ll see it here: the latest reading, how it changes and every entry.'**
+  String get bpEmpty;
+
+  /// No description provided for @bpDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this reading?'**
+  String get bpDeleteTitle;
+
+  /// No description provided for @historyAsRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a routine'**
+  String get historyAsRoutine;
+
+  /// No description provided for @historyAllWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as warm-up'**
+  String get historyAllWarmup;
+
+  /// No description provided for @historyUnmarkWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo warm-up'**
+  String get historyUnmarkWarmup;
+
+  /// No description provided for @openExerciseSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise settings'**
+  String get openExerciseSettings;
+
+  /// No description provided for @suppOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order supplements'**
+  String get suppOrderTitle;
+
+  /// No description provided for @suppOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag them into the order you take them.'**
+  String get suppOrderHint;
+
+  /// No description provided for @suppOrderByTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by time'**
+  String get suppOrderByTime;
+
+  /// No description provided for @suppHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken every day since {date}?'**
+  String suppHistoryTitle(String date);
+
+  /// No description provided for @suppHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Ticks the 1 day it was due, so your stats start with your history.} other{Ticks the {count} days it was due, so your stats start with your history.}} You can untick any day later.'**
+  String suppHistoryBody(int count);
+
+  /// No description provided for @suppHistoryYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick them'**
+  String get suppHistoryYes;
+
+  /// No description provided for @suppHistoryNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get suppHistoryNo;
+
+  /// No description provided for @suppHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ticked} other{{count} days ticked}}'**
+  String suppHistoryDone(int count);
+
+  /// No description provided for @hcSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get hcSection;
+
+  /// No description provided for @hcFoodWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your meals'**
+  String get hcFoodWrite;
+
+  /// No description provided for @hcFoodWriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.'**
+  String get hcFoodWriteHint;
+
+  /// No description provided for @monthlyAvgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly average'**
+  String get monthlyAvgTitle;
+
+  /// No description provided for @yearlyAvgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly average'**
+  String get yearlyAvgTitle;
+
+  /// No description provided for @weightDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this weigh-in?'**
+  String get weightDeleteTitle;
+
+  /// No description provided for @filterPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a filter to pin it to the bar'**
+  String get filterPinHint;
+
+  /// No description provided for @filterUnpinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpinned from the bar'**
+  String get filterUnpinned;
+
+  /// No description provided for @voicePointStart.
+  ///
+  /// In en, this message translates to:
+  /// **'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.'**
+  String get voicePointStart;
+
+  /// No description provided for @dayStartSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Day starts'**
+  String get dayStartSetting;
+
+  /// No description provided for @dayStartMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get dayStartMidnight;
+
+  /// No description provided for @dayStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.'**
+  String get dayStartHint;
+
+  /// No description provided for @detailTargetPectoralisMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectoralis major'**
+  String get detailTargetPectoralisMajor;
+
+  /// No description provided for @detailTargetPectoralisMajorClavicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectoralis major (clavicular part)'**
+  String get detailTargetPectoralisMajorClavicular;
+
+  /// No description provided for @detailTargetPectoralisMajorSternocostal.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectoralis major (sternocostal part)'**
+  String get detailTargetPectoralisMajorSternocostal;
+
+  /// No description provided for @detailTargetPectoralisMajorAbdominal.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectoralis major (abdominal part)'**
+  String get detailTargetPectoralisMajorAbdominal;
+
+  /// No description provided for @detailTargetPectoralisMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectoralis minor'**
+  String get detailTargetPectoralisMinor;
+
+  /// No description provided for @detailTargetDeltoidAnterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Anterior deltoid'**
+  String get detailTargetDeltoidAnterior;
+
+  /// No description provided for @detailTargetDeltoidLateral.
+  ///
+  /// In en, this message translates to:
+  /// **'Lateral deltoid'**
+  String get detailTargetDeltoidLateral;
+
+  /// No description provided for @detailTargetDeltoidPosterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Posterior deltoid'**
+  String get detailTargetDeltoidPosterior;
+
+  /// No description provided for @detailTargetTrapeziusUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper trapezius'**
+  String get detailTargetTrapeziusUpper;
+
+  /// No description provided for @detailTargetTrapeziusMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle trapezius'**
+  String get detailTargetTrapeziusMiddle;
+
+  /// No description provided for @detailTargetTrapeziusLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower trapezius'**
+  String get detailTargetTrapeziusLower;
+
+  /// No description provided for @detailTargetSerratusAnterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Serratus anterior'**
+  String get detailTargetSerratusAnterior;
+
+  /// No description provided for @detailTargetRhomboids.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhomboids'**
+  String get detailTargetRhomboids;
+
+  /// No description provided for @detailTargetRhomboidMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhomboid major'**
+  String get detailTargetRhomboidMajor;
+
+  /// No description provided for @detailTargetRhomboidMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhomboid minor'**
+  String get detailTargetRhomboidMinor;
+
+  /// No description provided for @detailTargetLevatorScapulae.
+  ///
+  /// In en, this message translates to:
+  /// **'Levator scapulae'**
+  String get detailTargetLevatorScapulae;
+
+  /// No description provided for @detailTargetLatissimusDorsi.
+  ///
+  /// In en, this message translates to:
+  /// **'Latissimus dorsi'**
+  String get detailTargetLatissimusDorsi;
+
+  /// No description provided for @detailTargetTeresMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Teres major'**
+  String get detailTargetTeresMajor;
+
+  /// No description provided for @detailTargetSupraspinatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Supraspinatus'**
+  String get detailTargetSupraspinatus;
+
+  /// No description provided for @detailTargetInfraspinatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Infraspinatus'**
+  String get detailTargetInfraspinatus;
+
+  /// No description provided for @detailTargetTeresMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Teres minor'**
+  String get detailTargetTeresMinor;
+
+  /// No description provided for @detailTargetSubscapularis.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscapularis'**
+  String get detailTargetSubscapularis;
+
+  /// No description provided for @detailTargetBicepsBrachii.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps brachii'**
+  String get detailTargetBicepsBrachii;
+
+  /// No description provided for @detailTargetBicepsBrachiiLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps brachii (long head)'**
+  String get detailTargetBicepsBrachiiLong;
+
+  /// No description provided for @detailTargetBicepsBrachiiShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps brachii (short head)'**
+  String get detailTargetBicepsBrachiiShort;
+
+  /// No description provided for @detailTargetBrachialis.
+  ///
+  /// In en, this message translates to:
+  /// **'Brachialis'**
+  String get detailTargetBrachialis;
+
+  /// No description provided for @detailTargetBrachioradialis.
+  ///
+  /// In en, this message translates to:
+  /// **'Brachioradialis'**
+  String get detailTargetBrachioradialis;
+
+  /// No description provided for @detailTargetTricepsBrachii.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps brachii'**
+  String get detailTargetTricepsBrachii;
+
+  /// No description provided for @detailTargetTricepsBrachiiLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps brachii (long head)'**
+  String get detailTargetTricepsBrachiiLong;
+
+  /// No description provided for @detailTargetTricepsBrachiiLateral.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps brachii (lateral head)'**
+  String get detailTargetTricepsBrachiiLateral;
+
+  /// No description provided for @detailTargetTricepsBrachiiMedial.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps brachii (medial head)'**
+  String get detailTargetTricepsBrachiiMedial;
+
+  /// No description provided for @detailTargetAnconeus.
+  ///
+  /// In en, this message translates to:
+  /// **'Anconeus'**
+  String get detailTargetAnconeus;
+
+  /// No description provided for @detailTargetForearmPronators.
+  ///
+  /// In en, this message translates to:
+  /// **'Forearm pronators'**
+  String get detailTargetForearmPronators;
+
+  /// No description provided for @detailTargetPronatorTeres.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronator teres'**
+  String get detailTargetPronatorTeres;
+
+  /// No description provided for @detailTargetPronatorQuadratus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronator quadratus'**
+  String get detailTargetPronatorQuadratus;
+
+  /// No description provided for @detailTargetForearmSupinators.
+  ///
+  /// In en, this message translates to:
+  /// **'Forearm supinators'**
+  String get detailTargetForearmSupinators;
+
+  /// No description provided for @detailTargetSupinator.
+  ///
+  /// In en, this message translates to:
+  /// **'Supinator'**
+  String get detailTargetSupinator;
+
+  /// No description provided for @detailTargetWristFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrist flexors'**
+  String get detailTargetWristFlexors;
+
+  /// No description provided for @detailTargetFlexorCarpiRadialis.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor carpi radialis'**
+  String get detailTargetFlexorCarpiRadialis;
+
+  /// No description provided for @detailTargetFlexorCarpiUlnaris.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor carpi ulnaris'**
+  String get detailTargetFlexorCarpiUlnaris;
+
+  /// No description provided for @detailTargetPalmarisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Palmaris longus'**
+  String get detailTargetPalmarisLongus;
+
+  /// No description provided for @detailTargetWristExtensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrist extensors'**
+  String get detailTargetWristExtensors;
+
+  /// No description provided for @detailTargetExtensorCarpiRadialisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor carpi radialis longus'**
+  String get detailTargetExtensorCarpiRadialisLongus;
+
+  /// No description provided for @detailTargetExtensorCarpiRadialisBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor carpi radialis brevis'**
+  String get detailTargetExtensorCarpiRadialisBrevis;
+
+  /// No description provided for @detailTargetExtensorCarpiUlnaris.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor carpi ulnaris'**
+  String get detailTargetExtensorCarpiUlnaris;
+
+  /// No description provided for @detailTargetExtrinsicFingerFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Extrinsic finger flexors'**
+  String get detailTargetExtrinsicFingerFlexors;
+
+  /// No description provided for @detailTargetFlexorDigitorumSuperficialis.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor digitorum superficialis'**
+  String get detailTargetFlexorDigitorumSuperficialis;
+
+  /// No description provided for @detailTargetFlexorDigitorumProfundus.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor digitorum profundus'**
+  String get detailTargetFlexorDigitorumProfundus;
+
+  /// No description provided for @detailTargetFlexorPollicisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor pollicis longus'**
+  String get detailTargetFlexorPollicisLongus;
+
+  /// No description provided for @detailTargetExtrinsicFingerExtensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Extrinsic finger extensors'**
+  String get detailTargetExtrinsicFingerExtensors;
+
+  /// No description provided for @detailTargetExtensorDigitorum.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor digitorum'**
+  String get detailTargetExtensorDigitorum;
+
+  /// No description provided for @detailTargetExtensorIndicis.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor indicis'**
+  String get detailTargetExtensorIndicis;
+
+  /// No description provided for @detailTargetExtensorDigitiMinimi.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor digiti minimi'**
+  String get detailTargetExtensorDigitiMinimi;
+
+  /// No description provided for @detailTargetExtensorPollicisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor pollicis longus'**
+  String get detailTargetExtensorPollicisLongus;
+
+  /// No description provided for @detailTargetExtensorPollicisBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor pollicis brevis'**
+  String get detailTargetExtensorPollicisBrevis;
+
+  /// No description provided for @detailTargetThenarMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Thenar muscles'**
+  String get detailTargetThenarMuscles;
+
+  /// No description provided for @detailTargetHypothenarMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypothenar muscles'**
+  String get detailTargetHypothenarMuscles;
+
+  /// No description provided for @detailTargetHandInterossei.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand interossei'**
+  String get detailTargetHandInterossei;
+
+  /// No description provided for @detailTargetHandLumbricals.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand lumbricals'**
+  String get detailTargetHandLumbricals;
+
+  /// No description provided for @detailTargetAdductorPollicis.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor pollicis'**
+  String get detailTargetAdductorPollicis;
+
+  /// No description provided for @detailTargetRectusAbdominis.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectus abdominis'**
+  String get detailTargetRectusAbdominis;
+
+  /// No description provided for @detailTargetAbdominalObliques.
+  ///
+  /// In en, this message translates to:
+  /// **'Abdominal obliques'**
+  String get detailTargetAbdominalObliques;
+
+  /// No description provided for @detailTargetExternalOblique.
+  ///
+  /// In en, this message translates to:
+  /// **'External oblique'**
+  String get detailTargetExternalOblique;
+
+  /// No description provided for @detailTargetInternalOblique.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal oblique'**
+  String get detailTargetInternalOblique;
+
+  /// No description provided for @detailTargetTransversusAbdominis.
+  ///
+  /// In en, this message translates to:
+  /// **'Transversus abdominis'**
+  String get detailTargetTransversusAbdominis;
+
+  /// No description provided for @detailTargetErectorSpinae.
+  ///
+  /// In en, this message translates to:
+  /// **'Erector spinae'**
+  String get detailTargetErectorSpinae;
+
+  /// No description provided for @detailTargetIliocostalis.
+  ///
+  /// In en, this message translates to:
+  /// **'Iliocostalis (erector spinae column)'**
+  String get detailTargetIliocostalis;
+
+  /// No description provided for @detailTargetLongissimus.
+  ///
+  /// In en, this message translates to:
+  /// **'Longissimus (erector spinae column)'**
+  String get detailTargetLongissimus;
+
+  /// No description provided for @detailTargetSpinalis.
+  ///
+  /// In en, this message translates to:
+  /// **'Spinalis (erector spinae column)'**
+  String get detailTargetSpinalis;
+
+  /// No description provided for @detailTargetLumbarMultifidus.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumbar multifidus'**
+  String get detailTargetLumbarMultifidus;
+
+  /// No description provided for @detailTargetSemispinalisThoracis.
+  ///
+  /// In en, this message translates to:
+  /// **'Semispinalis thoracis'**
+  String get detailTargetSemispinalisThoracis;
+
+  /// No description provided for @detailTargetQuadratusLumborum.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratus lumborum'**
+  String get detailTargetQuadratusLumborum;
+
+  /// No description provided for @detailTargetQuadriceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadriceps'**
+  String get detailTargetQuadriceps;
+
+  /// No description provided for @detailTargetVasti.
+  ///
+  /// In en, this message translates to:
+  /// **'Vasti'**
+  String get detailTargetVasti;
+
+  /// No description provided for @detailTargetRectusFemoris.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectus femoris'**
+  String get detailTargetRectusFemoris;
+
+  /// No description provided for @detailTargetVastusLateralis.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastus lateralis'**
+  String get detailTargetVastusLateralis;
+
+  /// No description provided for @detailTargetVastusMedialis.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastus medialis'**
+  String get detailTargetVastusMedialis;
+
+  /// No description provided for @detailTargetVastusIntermedius.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastus intermedius'**
+  String get detailTargetVastusIntermedius;
+
+  /// No description provided for @detailTargetHipExtendingHamstrings.
+  ///
+  /// In en, this message translates to:
+  /// **'Hip-extending hamstrings'**
+  String get detailTargetHipExtendingHamstrings;
+
+  /// No description provided for @detailTargetKneeFlexingHamstrings.
+  ///
+  /// In en, this message translates to:
+  /// **'Knee-flexing hamstrings'**
+  String get detailTargetKneeFlexingHamstrings;
+
+  /// No description provided for @detailTargetBicepsFemorisLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps femoris (long head)'**
+  String get detailTargetBicepsFemorisLong;
+
+  /// No description provided for @detailTargetBicepsFemorisShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps femoris (short head)'**
+  String get detailTargetBicepsFemorisShort;
+
+  /// No description provided for @detailTargetSemitendinosus.
+  ///
+  /// In en, this message translates to:
+  /// **'Semitendinosus'**
+  String get detailTargetSemitendinosus;
+
+  /// No description provided for @detailTargetSemimembranosus.
+  ///
+  /// In en, this message translates to:
+  /// **'Semimembranosus'**
+  String get detailTargetSemimembranosus;
+
+  /// No description provided for @detailTargetGluteusMaximus.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluteus maximus'**
+  String get detailTargetGluteusMaximus;
+
+  /// No description provided for @detailTargetGluteusMedius.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluteus medius'**
+  String get detailTargetGluteusMedius;
+
+  /// No description provided for @detailTargetGluteusMinimus.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluteus minimus'**
+  String get detailTargetGluteusMinimus;
+
+  /// No description provided for @detailTargetGlutealAbductors.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluteal abductors'**
+  String get detailTargetGlutealAbductors;
+
+  /// No description provided for @detailTargetTricepsSurae.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps surae'**
+  String get detailTargetTricepsSurae;
+
+  /// No description provided for @detailTargetGastrocnemiusMedial.
+  ///
+  /// In en, this message translates to:
+  /// **'Gastrocnemius (medial head)'**
+  String get detailTargetGastrocnemiusMedial;
+
+  /// No description provided for @detailTargetGastrocnemiusLateral.
+  ///
+  /// In en, this message translates to:
+  /// **'Gastrocnemius (lateral head)'**
+  String get detailTargetGastrocnemiusLateral;
+
+  /// No description provided for @detailTargetSoleus.
+  ///
+  /// In en, this message translates to:
+  /// **'Soleus'**
+  String get detailTargetSoleus;
+
+  /// No description provided for @detailRegionChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get detailRegionChest;
+
+  /// No description provided for @detailRegionShoulders.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulders and upper back'**
+  String get detailRegionShoulders;
+
+  /// No description provided for @detailRegionArms.
+  ///
+  /// In en, this message translates to:
+  /// **'Arms and hands'**
+  String get detailRegionArms;
+
+  /// No description provided for @detailRegionTrunk.
+  ///
+  /// In en, this message translates to:
+  /// **'Trunk and spine'**
+  String get detailRegionTrunk;
+
+  /// No description provided for @detailRegionLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Glutes and legs'**
+  String get detailRegionLegs;
+
+  /// No description provided for @detailTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed muscle targets'**
+  String get detailTargets;
+
+  /// No description provided for @detailSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed muscle sets'**
+  String get detailSets;
+
+  /// No description provided for @detailEmptySelection.
+  ///
+  /// In en, this message translates to:
+  /// **'No targets selected'**
+  String get detailEmptySelection;
+
+  /// No description provided for @detailSearchTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Search targets'**
+  String get detailSearchTargets;
+
+  /// No description provided for @detailClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get detailClear;
+
+  /// No description provided for @detailReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use catalogue defaults'**
+  String get detailReset;
+
+  /// No description provided for @detailCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom label'**
+  String get detailCreate;
+
+  /// No description provided for @detailLabelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Label name'**
+  String get detailLabelName;
+
+  /// No description provided for @detailDuplicateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This label is already available'**
+  String get detailDuplicateLabel;
+
+  /// No description provided for @detailLabelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a label name'**
+  String get detailLabelRequired;
+
+  /// No description provided for @detailUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable target'**
+  String get detailUnavailable;
+
+  /// No description provided for @detailHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed stats use current exercise tags. Changing tags can update past detailed stats.'**
+  String get detailHistory;
+
+  /// No description provided for @detailExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.'**
+  String get detailExplain;
+
+  /// No description provided for @detailExplicit.
+  ///
+  /// In en, this message translates to:
+  /// **'Explicitly tagged'**
+  String get detailExplicit;
+
+  /// No description provided for @detailGroupOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Group-classified only'**
+  String get detailGroupOnly;
+
+  /// No description provided for @detailUnclassified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclassified'**
+  String get detailUnclassified;
+
+  /// No description provided for @detailAnatomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles and regions'**
+  String get detailAnatomy;
+
+  /// No description provided for @detailGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tags'**
+  String get detailGroups;
+
+  /// No description provided for @detailCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom labels'**
+  String get detailCustom;
+
+  /// No description provided for @detailNoSets.
+  ///
+  /// In en, this message translates to:
+  /// **'No eligible working sets in this period'**
+  String get detailNoSets;
+
+  /// No description provided for @detailNoAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit exercise tags to classify these sets.'**
+  String get detailNoAssigned;
+
+  /// No description provided for @detailShowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Show targets without tagged sets'**
+  String get detailShowZero;
+
+  /// No description provided for @detailZero.
+  ///
+  /// In en, this message translates to:
+  /// **'No sets tagged in this period'**
+  String get detailZero;
+
+  /// No description provided for @detailTargetNeckFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck flexors'**
+  String get detailTargetNeckFlexors;
+
+  /// No description provided for @detailTargetNeckExtensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck extensors'**
+  String get detailTargetNeckExtensors;
+
+  /// No description provided for @detailTargetNeckLateralFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck lateral flexors'**
+  String get detailTargetNeckLateralFlexors;
+
+  /// No description provided for @detailTargetSternocleidomastoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Sternocleidomastoid'**
+  String get detailTargetSternocleidomastoid;
+
+  /// No description provided for @detailTargetScaleneAnterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Anterior scalene'**
+  String get detailTargetScaleneAnterior;
+
+  /// No description provided for @detailTargetScaleneMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle scalene'**
+  String get detailTargetScaleneMiddle;
+
+  /// No description provided for @detailTargetScalenePosterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Posterior scalene'**
+  String get detailTargetScalenePosterior;
+
+  /// No description provided for @detailTargetLongusColli.
+  ///
+  /// In en, this message translates to:
+  /// **'Longus colli'**
+  String get detailTargetLongusColli;
+
+  /// No description provided for @detailTargetLongusCapitis.
+  ///
+  /// In en, this message translates to:
+  /// **'Longus capitis'**
+  String get detailTargetLongusCapitis;
+
+  /// No description provided for @detailTargetSpleniusCapitis.
+  ///
+  /// In en, this message translates to:
+  /// **'Splenius capitis'**
+  String get detailTargetSpleniusCapitis;
+
+  /// No description provided for @detailTargetSpleniusCervicis.
+  ///
+  /// In en, this message translates to:
+  /// **'Splenius cervicis'**
+  String get detailTargetSpleniusCervicis;
+
+  /// No description provided for @detailTargetSemispinalisCapitis.
+  ///
+  /// In en, this message translates to:
+  /// **'Semispinalis capitis'**
+  String get detailTargetSemispinalisCapitis;
+
+  /// No description provided for @detailTargetSemispinalisCervicis.
+  ///
+  /// In en, this message translates to:
+  /// **'Semispinalis cervicis'**
+  String get detailTargetSemispinalisCervicis;
+
+  /// No description provided for @detailTargetCervicalMultifidus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cervical multifidus'**
+  String get detailTargetCervicalMultifidus;
+
+  /// No description provided for @detailTargetHipAdductors.
+  ///
+  /// In en, this message translates to:
+  /// **'Hip adductors'**
+  String get detailTargetHipAdductors;
+
+  /// No description provided for @detailTargetAdductorMagnus.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor magnus'**
+  String get detailTargetAdductorMagnus;
+
+  /// No description provided for @detailTargetAdductorMagnusAdductor.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor magnus (adductor part)'**
+  String get detailTargetAdductorMagnusAdductor;
+
+  /// No description provided for @detailTargetAdductorMagnusIschiocondylar.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor magnus (ischiocondylar part)'**
+  String get detailTargetAdductorMagnusIschiocondylar;
+
+  /// No description provided for @detailTargetAdductorLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor longus'**
+  String get detailTargetAdductorLongus;
+
+  /// No description provided for @detailTargetAdductorBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor brevis'**
+  String get detailTargetAdductorBrevis;
+
+  /// No description provided for @detailTargetGracilis.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracilis'**
+  String get detailTargetGracilis;
+
+  /// No description provided for @detailTargetPectineus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectineus'**
+  String get detailTargetPectineus;
+
+  /// No description provided for @detailTargetHipFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Hip flexors'**
+  String get detailTargetHipFlexors;
+
+  /// No description provided for @detailTargetIliopsoas.
+  ///
+  /// In en, this message translates to:
+  /// **'Iliopsoas'**
+  String get detailTargetIliopsoas;
+
+  /// No description provided for @detailTargetIliacus.
+  ///
+  /// In en, this message translates to:
+  /// **'Iliacus'**
+  String get detailTargetIliacus;
+
+  /// No description provided for @detailTargetPsoasMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Psoas major'**
+  String get detailTargetPsoasMajor;
+
+  /// No description provided for @detailTargetSartorius.
+  ///
+  /// In en, this message translates to:
+  /// **'Sartorius'**
+  String get detailTargetSartorius;
+
+  /// No description provided for @detailTargetTensorFasciaeLatae.
+  ///
+  /// In en, this message translates to:
+  /// **'Tensor fasciae latae'**
+  String get detailTargetTensorFasciaeLatae;
+
+  /// No description provided for @detailTargetDeepHipRotators.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep hip rotators'**
+  String get detailTargetDeepHipRotators;
+
+  /// No description provided for @detailTargetPiriformis.
+  ///
+  /// In en, this message translates to:
+  /// **'Piriformis'**
+  String get detailTargetPiriformis;
+
+  /// No description provided for @detailTargetObturatorInternus.
+  ///
+  /// In en, this message translates to:
+  /// **'Obturator internus'**
+  String get detailTargetObturatorInternus;
+
+  /// No description provided for @detailTargetObturatorExternus.
+  ///
+  /// In en, this message translates to:
+  /// **'Obturator externus'**
+  String get detailTargetObturatorExternus;
+
+  /// No description provided for @detailTargetGemellusSuperior.
+  ///
+  /// In en, this message translates to:
+  /// **'Superior gemellus'**
+  String get detailTargetGemellusSuperior;
+
+  /// No description provided for @detailTargetGemellusInferior.
+  ///
+  /// In en, this message translates to:
+  /// **'Inferior gemellus'**
+  String get detailTargetGemellusInferior;
+
+  /// No description provided for @detailTargetQuadratusFemoris.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratus femoris'**
+  String get detailTargetQuadratusFemoris;
+
+  /// No description provided for @detailTargetAnkleDorsiflexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Ankle dorsiflexors'**
+  String get detailTargetAnkleDorsiflexors;
+
+  /// No description provided for @detailTargetLateralFibularis.
+  ///
+  /// In en, this message translates to:
+  /// **'Lateral fibularis muscles'**
+  String get detailTargetLateralFibularis;
+
+  /// No description provided for @detailTargetTibialisAnterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Tibialis anterior'**
+  String get detailTargetTibialisAnterior;
+
+  /// No description provided for @detailTargetTibialisPosterior.
+  ///
+  /// In en, this message translates to:
+  /// **'Tibialis posterior'**
+  String get detailTargetTibialisPosterior;
+
+  /// No description provided for @detailTargetFibularisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibularis longus'**
+  String get detailTargetFibularisLongus;
+
+  /// No description provided for @detailTargetFibularisBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibularis brevis'**
+  String get detailTargetFibularisBrevis;
+
+  /// No description provided for @detailTargetFibularisTertius.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibularis tertius'**
+  String get detailTargetFibularisTertius;
+
+  /// No description provided for @detailTargetExtrinsicToeFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Extrinsic toe flexors'**
+  String get detailTargetExtrinsicToeFlexors;
+
+  /// No description provided for @detailTargetExtrinsicToeExtensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Extrinsic toe extensors'**
+  String get detailTargetExtrinsicToeExtensors;
+
+  /// No description provided for @detailTargetFlexorHallucisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor hallucis longus'**
+  String get detailTargetFlexorHallucisLongus;
+
+  /// No description provided for @detailTargetFlexorDigitorumLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor digitorum longus'**
+  String get detailTargetFlexorDigitorumLongus;
+
+  /// No description provided for @detailTargetExtensorHallucisLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor hallucis longus'**
+  String get detailTargetExtensorHallucisLongus;
+
+  /// No description provided for @detailTargetExtensorDigitorumLongus.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor digitorum longus'**
+  String get detailTargetExtensorDigitorumLongus;
+
+  /// No description provided for @detailTargetIntrinsicFootMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Intrinsic foot muscles'**
+  String get detailTargetIntrinsicFootMuscles;
+
+  /// No description provided for @detailTargetAbductorHallucis.
+  ///
+  /// In en, this message translates to:
+  /// **'Abductor hallucis'**
+  String get detailTargetAbductorHallucis;
+
+  /// No description provided for @detailTargetFlexorHallucisBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor hallucis brevis'**
+  String get detailTargetFlexorHallucisBrevis;
+
+  /// No description provided for @detailTargetAdductorHallucis.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductor hallucis'**
+  String get detailTargetAdductorHallucis;
+
+  /// No description provided for @detailTargetAbductorDigitiMinimiFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Abductor digiti minimi (foot)'**
+  String get detailTargetAbductorDigitiMinimiFoot;
+
+  /// No description provided for @detailTargetFlexorDigitiMinimiBrevisFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor digiti minimi brevis (foot)'**
+  String get detailTargetFlexorDigitiMinimiBrevisFoot;
+
+  /// No description provided for @detailTargetFlexorDigitorumBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexor digitorum brevis'**
+  String get detailTargetFlexorDigitorumBrevis;
+
+  /// No description provided for @detailTargetQuadratusPlantae.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratus plantae'**
+  String get detailTargetQuadratusPlantae;
+
+  /// No description provided for @detailTargetFootLumbricals.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot lumbricals'**
+  String get detailTargetFootLumbricals;
+
+  /// No description provided for @detailTargetPlantarInterossei.
+  ///
+  /// In en, this message translates to:
+  /// **'Plantar interossei'**
+  String get detailTargetPlantarInterossei;
+
+  /// No description provided for @detailTargetDorsalFootInterossei.
+  ///
+  /// In en, this message translates to:
+  /// **'Dorsal foot interossei'**
+  String get detailTargetDorsalFootInterossei;
+
+  /// No description provided for @detailTargetExtensorDigitorumBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor digitorum brevis'**
+  String get detailTargetExtensorDigitorumBrevis;
+
+  /// No description provided for @detailTargetExtensorHallucisBrevis.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensor hallucis brevis'**
+  String get detailTargetExtensorHallucisBrevis;
+
+  /// No description provided for @detailRegionNeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck'**
+  String get detailRegionNeck;
+
+  /// No description provided for @detailRegionHip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hip'**
+  String get detailRegionHip;
+
+  /// No description provided for @detailRegionFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower leg and foot'**
+  String get detailRegionFoot;
+
+  /// No description provided for @detailNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching targets'**
+  String get detailNoMatches;
+
+  /// No description provided for @detailApplyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add label'**
+  String get detailApplyLabel;
+
+  /// No description provided for @detailCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Classification coverage'**
+  String get detailCoverage;
+
+  /// No description provided for @detailSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected targets'**
+  String get detailSelected;
+
+  /// No description provided for @detailClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get detailClearSearch;
+
+  /// No description provided for @detailTargetGastrocnemius.
+  ///
+  /// In en, this message translates to:
+  /// **'Gastrocnemius'**
+  String get detailTargetGastrocnemius;
+
+  /// No description provided for @detailManageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage custom label'**
+  String get detailManageLabel;
+
+  /// No description provided for @detailDeleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete custom label?'**
+  String get detailDeleteLabel;
+
+  /// No description provided for @detailDeleteLabelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes {name} from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.'**
+  String detailDeleteLabelBody(String name);
+
+  /// No description provided for @detailCustomName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (custom label)'**
+  String detailCustomName(String name);
+
+  /// No description provided for @detailDuplicateName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({index})'**
+  String detailDuplicateName(String name, String index);
+
+  /// No description provided for @restOvertime.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest overtime'**
+  String get restOvertime;
+
+  /// No description provided for @endRest.
+  ///
+  /// In en, this message translates to:
+  /// **'End rest'**
+  String get endRest;
+
+  /// No description provided for @remainingRepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many more reps with good form?'**
+  String get remainingRepsTitle;
+
+  /// No description provided for @remainingRepsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'reps'**
+  String get remainingRepsUnit;
+
+  /// No description provided for @remainingRepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose 0 if your last rep was all you had.'**
+  String get remainingRepsHint;
+
+  /// No description provided for @effortDisplayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For exercises counted in reps, enter how many you had left. This setting chooses how effort scores are displayed.'**
+  String get effortDisplayHint;
+
+  /// No description provided for @frequentExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent'**
+  String get frequentExercises;
+
+  /// No description provided for @frequentExerciseCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{recent} sessions in 90 days · {total} total'**
+  String frequentExerciseCounts(int recent, int total);
+
+  /// No description provided for @noFrequentExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching frequent exercises'**
+  String get noFrequentExercises;
+
+  /// No description provided for @frequentExercisesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises you trained at least twice in the last 90 days appear here.'**
+  String get frequentExercisesHint;
+
+  /// No description provided for @exitFrequentExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Frequent'**
+  String get exitFrequentExercises;
+
+  /// No description provided for @muscleAdductors.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductors'**
+  String get muscleAdductors;
+
+  /// No description provided for @liveAddSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} s'**
+  String liveAddSeconds(int n);
+
+  /// No description provided for @alarmStyleNotificationOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification only'**
+  String get alarmStyleNotificationOnly;
+
+  /// No description provided for @alarmStyleSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the alarm volume, follow your phone’s silent mode, or show a notification without sound.'**
+  String get alarmStyleSoundHint;
+
+  /// No description provided for @ownManagePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage training plan'**
+  String get ownManagePlan;
+
+  /// No description provided for @ownFromTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a plan template'**
+  String get ownFromTemplate;
+
+  /// No description provided for @ownNewRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'New workout routine'**
+  String get ownNewRoutine;
+
+  /// No description provided for @ownWeeklySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly schedule'**
+  String get ownWeeklySchedule;
+
+  /// No description provided for @ownRotationOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation order'**
+  String get ownRotationOrder;
+
+  /// No description provided for @ownSavedWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved weekly plans'**
+  String get ownSavedWeeks;
+
+  /// No description provided for @ownMyRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'My workout routines'**
+  String get ownMyRoutines;
+
+  /// No description provided for @ownPlanTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan templates'**
+  String get ownPlanTemplates;
+
+  /// No description provided for @ownPreviewTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview template'**
+  String get ownPreviewTemplate;
+
+  /// No description provided for @ownTemplateCreates.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates {n, plural, =1{1 workout routine} other{{n} workout routines}}. No workouts are logged.'**
+  String ownTemplateCreates(int n);
+
+  /// No description provided for @ownTemplateSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Also fill my empty weekly schedule'**
+  String get ownTemplateSchedule;
+
+  /// No description provided for @ownTemplateKeepWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Only adds workout routines. Your existing schedule stays unchanged.'**
+  String get ownTemplateKeepWeek;
+
+  /// No description provided for @ownTemplateKeepRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only adds workout routines. Add them to your rotation when you are ready.'**
+  String get ownTemplateKeepRotation;
+
+  /// No description provided for @ownTemplateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Some exercises could not be matched. Nothing will be added until they are available.'**
+  String get ownTemplateMissing;
+
+  /// No description provided for @ownTemplateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add workout routines'**
+  String get ownTemplateAdd;
+
+  /// No description provided for @ownAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get ownAttribution;
+
+  /// No description provided for @ownSourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal version source'**
+  String get ownSourceCode;
+
+  /// No description provided for @ownMaintainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customized and maintained by'**
+  String get ownMaintainer;
+
+  /// No description provided for @ownOriginalAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Original author'**
+  String get ownOriginalAuthor;
+
+  /// No description provided for @ownOriginalSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Original project source'**
+  String get ownOriginalSource;
+
+  /// No description provided for @ownSupportOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the original author'**
+  String get ownSupportOriginal;
+
+  /// No description provided for @ownBackupFolderSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared-folder sync'**
+  String get ownBackupFolderSync;
+
+  /// No description provided for @ownBackupFolderSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge training data from backups in this folder. Set up Syncthing separately.'**
+  String get ownBackupFolderSyncHint;
+
+  /// No description provided for @ownDisplayEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Display effects'**
+  String get ownDisplayEffects;
+
+  /// No description provided for @ownBackgroundBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Background blur'**
+  String get ownBackgroundBlur;
+
+  /// No description provided for @ownNutritionKeepRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning this off keeps your existing records.'**
+  String get ownNutritionKeepRecords;
+
+  /// No description provided for @ownCheckUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get ownCheckUpdates;
+
+  /// No description provided for @ownChangelog.
+  ///
+  /// In en, this message translates to:
+  /// **'Changelog'**
+  String get ownChangelog;
+
+  /// No description provided for @ownChangelogInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed version'**
+  String get ownChangelogInstalled;
+
+  /// No description provided for @ownChangelogBundled.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest in this log'**
+  String get ownChangelogBundled;
+
+  /// No description provided for @ownChangelogMerged.
+  ///
+  /// In en, this message translates to:
+  /// **'Upstream included in this build'**
+  String get ownChangelogMerged;
+
+  /// No description provided for @ownChangelogGitHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest releases on GitHub'**
+  String get ownChangelogGitHub;
+
+  /// No description provided for @ownChangelogUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No offline notes available. View releases on GitHub.'**
+  String get ownChangelogUnavailable;
+
+  /// No description provided for @ownUpdateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get ownUpdateChecking;
+
+  /// No description provided for @ownUpdateCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version.'**
+  String get ownUpdateCurrent;
+
+  /// No description provided for @ownUpdateNoRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'No EnoGym release has been published yet.'**
+  String get ownUpdateNoRelease;
+
+  /// No description provided for @ownUpdateRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Try again later or open the releases page.'**
+  String get ownUpdateRateLimit;
+
+  /// No description provided for @ownUpdateMetadataError.
+  ///
+  /// In en, this message translates to:
+  /// **'The update information is incomplete or does not match EnoGym. Try again later.'**
+  String get ownUpdateMetadataError;
+
+  /// No description provided for @ownUpdateInvalidApk.
+  ///
+  /// In en, this message translates to:
+  /// **'The APK could not be verified. Installation was blocked. Download it again; your existing data is unchanged.'**
+  String get ownUpdateInvalidApk;
+
+  /// No description provided for @ownUpdateUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This update requires the EnoGym Android release edition on a supported arm64 device.'**
+  String get ownUpdateUnsupported;
+
+  /// No description provided for @ownUpdateForeground.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to EnoGym and tap Install update again.'**
+  String get ownUpdateForeground;
+
+  /// No description provided for @ownUpdateInstallerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the system installer. Check system settings or download from the releases page.'**
+  String get ownUpdateInstallerError;
+
+  /// No description provided for @ownUpdatePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow EnoGym to install apps, then return and tap Install update again.'**
+  String get ownUpdatePermission;
+
+  /// No description provided for @ownUpdateTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your current workout before installing. The downloaded APK will be kept.'**
+  String get ownUpdateTraining;
+
+  /// No description provided for @ownUpdateNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect or finish downloading. Check your connection and free space, then retry. Training remains available offline.'**
+  String get ownUpdateNetworkError;
+
+  /// No description provided for @ownUpdateSize.
+  ///
+  /// In en, this message translates to:
+  /// **'APK · {size} MB'**
+  String ownUpdateSize(String size);
+
+  /// No description provided for @ownUpdateProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading · {percent}%'**
+  String ownUpdateProgress(int percent);
+
+  /// No description provided for @ownUpdateVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying the APK…'**
+  String get ownUpdateVerifying;
+
+  /// No description provided for @ownUpdateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Download verified. The app will close during installation; Android keeps your existing data.'**
+  String get ownUpdateReady;
+
+  /// No description provided for @ownUpdatePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Connects to GitHub only to check and download updates. No workout records are uploaded.'**
+  String get ownUpdatePrivacy;
+
+  /// No description provided for @ownUpdateReleases.
+  ///
+  /// In en, this message translates to:
+  /// **'Releases'**
+  String get ownUpdateReleases;
+
+  /// No description provided for @ownUpdateDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download update'**
+  String get ownUpdateDownload;
+
+  /// No description provided for @ownUpdateInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install update'**
+  String get ownUpdateInstall;
+
+  /// No description provided for @ownOfflineTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline training'**
+  String get ownOfflineTraining;
+
+  /// No description provided for @ownOfflineTrainingWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Training stays on your phone, with no account. Only manual update checks and downloads use the internet.'**
+  String get ownOfflineTrainingWhy;
+
+  /// No description provided for @ownLightPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Light palette'**
+  String get ownLightPalette;
+
+  /// No description provided for @ownPaletteSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage white'**
+  String get ownPaletteSage;
+
+  /// No description provided for @ownPaletteOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original warm neutral'**
+  String get ownPaletteOriginal;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -443,12 +443,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get restOverTitle => 'Se acabó el descanso';
 
   @override
-  String get restOvertime => 'Rest overtime';
-
-  @override
-  String get endRest => 'End rest';
-
-  @override
   String get restOverBody => 'A por ello, te espera la siguiente serie.';
 
   @override
@@ -493,6 +487,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get muscleMap => 'MAPA MUSCULAR';
 
   @override
+  String get bodyMap => 'Mapa corporal';
+
+  @override
   String get days7 => '7D';
 
   @override
@@ -528,6 +525,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get muscleMapEmpty => 'Registra una sesión y tu cuerpo se irá encendiendo aquí.';
+
+  @override
+  String get muscleSeeExercises => 'Ejercicios';
 
   @override
   String get muscleMapHint => 'Toca un músculo para ver lo que le ha tocado.';
@@ -1507,6 +1507,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ageLabel => 'EDAD';
 
   @override
+  String get birthDate => 'Fecha de nacimiento';
+
+  @override
   String get heightLabel => 'ALTURA';
 
   @override
@@ -1679,6 +1682,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get actModerate => 'Moderado';
 
   @override
+  String get actSedentaryHint => 'Trabajo sentado y poco o ningún entreno';
+
+  @override
+  String get actLightHint => 'Entrenas 1 o 2 días a la semana';
+
+  @override
+  String get actModerateHint => 'Entrenas de 3 a 5 días a la semana';
+
+  @override
+  String get actActiveHint => 'Entrenas 6 o 7 días a la semana o tienes un trabajo físico';
+
+  @override
+  String activityFromWorkouts(String level) {
+    return 'Tus entrenos dicen: $level';
+  }
+
+  @override
+  String get activityUse => 'Usar';
+
+  @override
   String get muscleChest => 'Pecho';
 
   @override
@@ -1786,9 +1809,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get aboutBlurb => 'Hecha por gente que entrena, para gente que entrena.';
-
-  @override
   String get freeForever => 'Gratis para siempre';
 
   @override
@@ -1830,6 +1850,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get mathInsideWhy =>
       'El volumen, los récords y la racha salen de tus series. Aquí no hay nada decorativo.';
+
+  @override
+  String get aboutToolsTitle => 'Calculadoras';
+
+  @override
+  String get aboutToolsWhy => '1RM, discos, calorías y más, cada una con su fórmula.';
+
+  @override
+  String get aboutContact => 'Contacto y apoyo';
+
+  @override
+  String get writeToMe => 'Escríbeme';
 
   @override
   String get streakCaps => 'RACHA';
@@ -1982,6 +2014,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get keepScreenOn => 'Mantener la pantalla encendida al entrenar';
+
+  @override
+  String get hrStrapSetting => 'Pulsómetro';
+
+  @override
+  String get hrStrapHint => 'Una banda o un reloj que emita tu pulso por Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Conectar';
+
+  @override
+  String get hrStrapForgetTitle => '¿Olvidar este pulsómetro?';
+
+  @override
+  String get hrStrapForgetBody => 'GymMane dejará de leer su pulso en los entrenos.';
+
+  @override
+  String get hrStrapForget => 'Olvidar';
 
   @override
   String get lockWorkout => 'Bloquear la pantalla';
@@ -2259,6 +2309,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get importOtherCsv => 'Cualquier otro CSV con fecha, ejercicio, repeticiones y peso';
 
   @override
+  String get importAppsHint =>
+      'Tus entrenos se suman a lo que ya tienes. No se reemplaza nada y los que ya importaste se saltan.';
+
+  @override
   String get importAskApp => '¿Necesitas otra app? Pídemela';
 
   @override
@@ -2496,6 +2550,159 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardWorkouts365Line => 'Un entreno por cada día del año, registrados uno a uno.';
 
   @override
+  String get awardFood1Name => 'Primer bocado';
+
+  @override
+  String get awardFood1Line => 'Tu primera comida apuntada.';
+
+  @override
+  String get awardFood7Name => 'Una semana en el plato';
+
+  @override
+  String get awardFood7Line => 'Comida apuntada en siete días distintos.';
+
+  @override
+  String get awardWater30Name => 'Bien hidratado';
+
+  @override
+  String get awardWater30Line => 'Agua apuntada en treinta días distintos.';
+
+  @override
+  String get awardFood30Name => 'Costumbre en la cocina';
+
+  @override
+  String get awardFood30Line => 'Comida apuntada en treinta días distintos.';
+
+  @override
+  String get awardFood100Name => 'Guardián del combustible';
+
+  @override
+  String get awardFood100Line => 'Cien días de comidas apuntadas.';
+
+  @override
+  String get awardKm5Name => 'Primeros 5 km';
+
+  @override
+  String get awardKm5Line => 'Cinco kilómetros de cardio en total.';
+
+  @override
+  String get awardKm21Name => 'Media maratón';
+
+  @override
+  String get awardKm21Line => 'Veintiún kilómetros recorridos en total.';
+
+  @override
+  String get awardKm42Name => 'Maratón';
+
+  @override
+  String get awardKm42Line => 'Una maratón entera de distancia, a trozos.';
+
+  @override
+  String get awardKm100Name => 'Los cien';
+
+  @override
+  String get awardKm100Line => 'Cien kilómetros a tus espaldas.';
+
+  @override
+  String get awardKm250Name => 'Largo camino';
+
+  @override
+  String get awardKm250Line => 'Doscientos cincuenta kilómetros recorridos.';
+
+  @override
+  String get awardStreak365Name => 'Un año entero';
+
+  @override
+  String get awardStreak365Line => 'Una racha de 365 días. Muy pocos llegan aquí.';
+
+  @override
+  String get awardWorkouts500Name => 'Quinientos';
+
+  @override
+  String get awardWorkouts500Line => 'Quinientos entrenos registrados.';
+
+  @override
+  String get awardWorkouts1000Name => 'Los mil';
+
+  @override
+  String get awardWorkouts1000Line => 'Mil entrenos. Una vida entrenando.';
+
+  @override
+  String get awardTonnes1000Name => 'Mil toneladas';
+
+  @override
+  String get awardTonnes1000Line => 'Un millón de kilos levantados entre todas tus series.';
+
+  @override
+  String get awardHours500Name => 'Quinientas horas';
+
+  @override
+  String get awardHours500Line => 'Quinientas horas de entreno en el reloj.';
+
+  @override
+  String get awardRecords100Name => 'Cazarrécords';
+
+  @override
+  String get awardRecords100Line => 'Cien récords personales batidos.';
+
+  @override
+  String get awardHeavyDayName => 'Día pesado';
+
+  @override
+  String get awardHeavyDayLine => 'Diez toneladas movidas en un solo entreno.';
+
+  @override
+  String get awardEarlyBirdName => 'Madrugador';
+
+  @override
+  String get awardEarlyBirdLine => 'Veinticinco entrenos empezados antes de las 7.';
+
+  @override
+  String get awardExercises75Name => 'Explorador';
+
+  @override
+  String get awardExercises75Line => 'Setenta y cinco ejercicios distintos entrenados.';
+
+  @override
+  String get awardSets10000Name => 'Diez mil';
+
+  @override
+  String get awardSets10000Line => 'Diez mil series terminadas, una a una.';
+
+  @override
+  String get awardWinterName => 'Edición de invierno';
+
+  @override
+  String get awardWinterLine =>
+      'Cinco entrenos entre el 20 de diciembre y el 6 de enero. Solo mientras dura el invierno.';
+
+  @override
+  String get festiveSetting => 'Navidad';
+
+  @override
+  String get festiveSettingHint => 'Nieve, gorro y luces hasta el 6 de enero';
+
+  @override
+  String get festiveEve => 'Nochebuena';
+
+  @override
+  String get festiveChristmas => 'Navidad';
+
+  @override
+  String get festiveNewYearsEve => 'Nochevieja';
+
+  @override
+  String get festiveNewYear => 'Año Nuevo';
+
+  @override
+  String get festiveKings => 'Reyes';
+
+  @override
+  String yearCardTitle(String year) {
+    return 'Tu $year';
+  }
+
+  @override
   String get awardTonnes10Name => 'Diez toneladas';
 
   @override
@@ -2703,6 +2910,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get alarmStyleQuiet => 'Respetar silencio';
+
+  @override
+  String get alarmStyleVibrate => 'Solo vibrar';
+
+  @override
+  String get alarmStyleHint =>
+      '«Sonar siempre» usa el volumen de alarma, incluso en silencio. «Respetar el modo silencio» usa el de notificaciones y, si el móvil está silenciado, solo vibra.';
 
   @override
   String get suggestedPicks => 'Sugeridos para ti';
@@ -3030,6 +3244,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stickerSaved => 'Guardada en tu galería';
 
   @override
+  String get stickerAnimated => 'Animado';
+
+  @override
+  String get stickerMakingVideo => 'Creando el vídeo…';
+
+  @override
+  String get stickerVideoSaved => 'Vídeo guardado en tu galería';
+
+  @override
+  String get stickerMotionDraw => 'Trazo';
+
+  @override
+  String get stickerMotionComet => 'Cometa';
+
+  @override
   String get stickerWeek => 'Esta semana';
 
   @override
@@ -3094,19 +3323,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rirHint => '0 es no poder con una más; 2, que te sobraban dos.';
-
-  @override
-  String get remainingRepsTitle => 'How many more reps with good form?';
-
-  @override
-  String get remainingRepsUnit => 'reps';
-
-  @override
-  String get remainingRepsHint => 'Choose 0 if your last rep was all you had.';
-
-  @override
-  String get effortDisplayHint =>
-      'For exercises counted in reps, enter how many you had left. This setting chooses how effort scores are displayed.';
 
   @override
   String get addWeekWidget => 'Añadir widget de la semana';
@@ -3892,6 +4108,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get keepScreenOnHint => 'La pantalla no se apaga mientras entrenas';
+
+  @override
+  String get librePodsHrmSetting => 'Pulso de los AirPods con LibrePods';
+
+  @override
+  String get librePodsHrmHint =>
+      'Enciende el pulso de tus AirPods Pro 3 con el entreno, lo muestra en directo y lo apaga al terminar';
+
+  @override
+  String get librePodsHrmMissing => 'LibrePods no está instalado, así que de momento no hace nada';
 
   @override
   String get demoSizeRowHint => 'El dibujo del ejercicio durante el entreno';
@@ -4831,11 +5057,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nutritionAboutBetaTitle => 'Todavía en beta';
 
   @override
+  String get nutritionAboutIdeasTitle => 'Ideas y sugerencias';
+
+  @override
   String get nutritionAboutBeta =>
       'Si echas algo en falta, proponlo en GitHub. Eso sí, ni escáner ni una base de datos más grande: además de tu privacidad, haría la app mucho más pesada. ¿No necesitas Nutrición? Apágala en Ajustes y tus datos se quedan.';
 
   @override
   String get nutritionAboutSuggest => 'Proponer una idea';
+
+  @override
+  String get betaAboutTitle => 'Sobre la beta';
+
+  @override
+  String get betaAboutWhyTitle => 'Por qué están en beta';
+
+  @override
+  String get betaAboutWhy =>
+      'Rutas y Recuperación ya funcionan, pero son jóvenes. Algunas pantallas y detalles aún pueden cambiar mientras se pulen.';
+
+  @override
+  String get betaAboutDataTitle => 'Tus datos están a salvo';
+
+  @override
+  String get betaAboutData =>
+      'Lo que apuntas aquí se guarda como lo demás y entra en tu copia de seguridad. Apagar una beta solo la esconde: tus datos se quedan.';
+
+  @override
+  String get betaAboutNextTitle => 'Lo que viene';
+
+  @override
+  String get betaAboutNext =>
+      'Mejoran con cada versión, en parte gracias a lo que me cuentas. Cuando estén acabadas saldrán de la beta, como hizo Nutrición.';
+
+  @override
+  String get betaAboutIdeas => '¿Algo raro o echas algo en falta? Cuéntamelo en GitHub y va a la lista.';
 
   @override
   String get nutritionAboutOk => 'Entendido';
@@ -5256,6 +5512,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetNutritionOff => 'Activa Nutrición en Ajustes › Beta para usar este widget.';
+
+  @override
+  String get widgetNutritionOffHome => 'Activa Nutrición en Ajustes › Inicio para usar este widget.';
 
   @override
   String get widgetPickShake => 'Elige tu batido';
@@ -6757,6 +7016,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifFastLiveChannelWhy => 'Una cuenta atrás silenciosa mientras ayunas.';
 
   @override
+  String get notifRecoveryChannel => 'Temporizador de recuperación';
+
+  @override
+  String get notifRecoveryChannelWhy => 'Te avisa cuando termina una fase de sauna o de frío';
+
+  @override
+  String get notifRecoveryLiveChannel => 'Recuperación en marcha';
+
+  @override
+  String get notifRecoveryLiveChannelWhy => 'Muestra el temporizador de sauna o de frío en marcha.';
+
+  @override
+  String notifRecoveryGoalAt(String time) {
+    return 'Objetivo a las $time';
+  }
+
+  @override
+  String get notifRecoveryGoal => 'Objetivo cumplido';
+
+  @override
+  String notifRecoveryPhaseNow(String done, String next) {
+    return '$done terminado · ahora $next';
+  }
+
+  @override
   String get notifFastChannel => 'Ayuno';
 
   @override
@@ -7206,6 +7490,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recapTickFresh => 'Nuevo';
+
+  @override
+  String get recapYearWorkoutsKicker => 'Este año entrenaste';
+
+  @override
+  String get recapYearMuscleKicker => 'Tu músculo del año';
+
+  @override
+  String get recapYearShareKicker => 'Tu año, listo para compartir';
+
+  @override
+  String get recapYearLiftKicker => 'Tu ejercicio del año';
+
+  @override
+  String get recapYearFreshKicker => 'Lo probaste por primera vez este año';
+
+  @override
+  String get recapYearFoodStarKicker => 'Tu comida del año';
+
+  @override
+  String recapBestMonth(String month, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n entrenos', one: '1 entreno');
+    return 'Tu mejor mes: $month, con $_temp0';
+  }
 
   @override
   String recapStreak(int n) {
@@ -7989,8 +8297,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoBackupMerged => 'Ya tienes los cambios de tus otros dispositivos';
 
   @override
-  String get autoBackupSyncHint =>
-      'Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros. Al juntar nunca se borra nada.';
+  String get autoBackupShareHint =>
+      'Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros.';
+
+  @override
+  String get autoBackupKeepSync => 'Mantener sincronizados';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Guarda tras cada cambio y mira la carpeta cada pocos minutos';
 
   @override
   String get webPhoneFolder => 'Carpeta compartida';
@@ -8021,242 +8335,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get frequentExercises => 'Frequent';
-
-  @override
-  String frequentExerciseCounts(int recent, int total) {
-    return '$recent sessions in 90 days · $total total';
-  }
-
-  @override
-  String get noFrequentExercises => 'No matching frequent exercises';
-
-  @override
-  String get frequentExercisesHint => 'Exercises you trained at least twice in the last 90 days appear here.';
-
-  @override
-  String get exitFrequentExercises => 'Exit Frequent';
-
-  @override
-  String get muscleAdductors => 'Aductores';
-
-  @override
-  String liveAddSeconds(int n) {
-    return '+$n s';
-  }
-
-  @override
-  String get alarmStyleNotificationOnly => 'Notification only';
-
-  @override
-  String get alarmStyleSoundHint =>
-      'Use the alarm volume, follow your phone’s silent mode, or show a notification without sound.';
-
-  @override
-  String get ownManagePlan => 'Manage training plan';
-
-  @override
-  String get ownFromTemplate => 'Use a plan template';
-
-  @override
-  String get ownNewRoutine => 'New workout routine';
-
-  @override
-  String get ownWeeklySchedule => 'Weekly schedule';
-
-  @override
-  String get ownRotationOrder => 'Rotation order';
-
-  @override
-  String get ownSavedWeeks => 'Saved weekly plans';
-
-  @override
-  String get ownMyRoutines => 'My workout routines';
-
-  @override
-  String get ownPlanTemplates => 'Plan templates';
-
-  @override
-  String get ownPreviewTemplate => 'Preview template';
-
-  @override
-  String ownTemplateCreates(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n workout routines',
-      one: '1 workout routine',
-    );
-    return 'Creates $_temp0. No workouts are logged.';
-  }
-
-  @override
-  String get ownTemplateSchedule => 'Also fill my empty weekly schedule';
-
-  @override
-  String get ownTemplateKeepWeek => 'Only adds workout routines. Your existing schedule stays unchanged.';
-
-  @override
-  String get ownTemplateKeepRotation =>
-      'Only adds workout routines. Add them to your rotation when you are ready.';
-
-  @override
-  String get ownTemplateMissing =>
-      'Some exercises could not be matched. Nothing will be added until they are available.';
-
-  @override
-  String get ownTemplateAdd => 'Add workout routines';
-
-  @override
-  String get ownAttribution => 'Based on GymMane by InlitX';
-
-  @override
-  String get ownSourceCode => 'Personal version source';
-
-  @override
-  String get ownMaintainer => 'Customized and maintained by';
-
-  @override
-  String get ownOriginalAuthor => 'Original author';
-
-  @override
-  String get ownOriginalSource => 'Original project source';
-
-  @override
-  String get ownSupportOriginal => 'Support the original author';
-
-  @override
-  String get ownBackupFolderSync => 'Shared-folder sync';
-
-  @override
-  String get ownBackupFolderSyncHint =>
-      'Merge training data from backups in this folder. Set up Syncthing separately.';
-
-  @override
-  String get ownDisplayEffects => 'Display effects';
-
-  @override
-  String get ownBackgroundBlur => 'Background blur';
-
-  @override
-  String get ownNutritionKeepRecords => 'Turning this off keeps your existing records.';
-
-  @override
-  String get ownCheckUpdates => 'Check for updates';
-
-  @override
-  String get ownChangelog => 'Changelog';
-
-  @override
-  String get ownChangelogInstalled => 'Installed version';
-
-  @override
-  String get ownChangelogBundled => 'Latest in this log';
-
-  @override
-  String get ownChangelogMerged => 'Upstream included in this build';
-
-  @override
-  String get ownChangelogGitHub => 'Latest releases on GitHub';
-
-  @override
-  String get ownChangelogUnavailable => 'No offline notes available. View releases on GitHub.';
-
-  @override
-  String get ownUpdateChecking => 'Checking for updates…';
-
-  @override
-  String get ownUpdateCurrent => 'You have the latest version.';
-
-  @override
-  String get ownUpdateNoRelease => 'No EnoGym release has been published yet.';
-
-  @override
-  String get ownUpdateRateLimit => 'Too many requests. Try again later or open the releases page.';
-
-  @override
-  String get ownUpdateMetadataError =>
-      'The update information is incomplete or does not match EnoGym. Try again later.';
-
-  @override
-  String get ownUpdateInvalidApk =>
-      'The APK could not be verified. Installation was blocked. Download it again; your existing data is unchanged.';
-
-  @override
-  String get ownUpdateUnsupported =>
-      'This update requires the EnoGym Android release edition on a supported arm64 device.';
-
-  @override
-  String get ownUpdateForeground => 'Return to EnoGym and tap Install update again.';
-
-  @override
-  String get ownUpdateInstallerError =>
-      'Could not open the system installer. Check system settings or download from the releases page.';
-
-  @override
-  String get ownUpdatePermission => 'Allow EnoGym to install apps, then return and tap Install update again.';
-
-  @override
-  String get ownUpdateTraining =>
-      'Finish your current workout before installing. The downloaded APK will be kept.';
-
-  @override
-  String get ownUpdateNetworkError =>
-      'Could not connect or finish downloading. Check your connection and free space, then retry. Training remains available offline.';
-
-  @override
-  String ownUpdateSize(String size) {
-    return 'APK · $size MB';
-  }
-
-  @override
-  String ownUpdateProgress(int percent) {
-    return 'Downloading · $percent%';
-  }
-
-  @override
-  String get ownUpdateVerifying => 'Verifying the APK…';
-
-  @override
-  String get ownUpdateReady =>
-      'Download verified. The app will close during installation; Android keeps your existing data.';
-
-  @override
-  String get ownUpdatePrivacy =>
-      'Connects to GitHub only to check and download updates. No workout records are uploaded.';
-
-  @override
-  String get ownUpdateReleases => 'Releases';
-
-  @override
-  String get ownUpdateDownload => 'Download update';
-
-  @override
-  String get ownUpdateInstall => 'Install update';
-
-  @override
-  String get ownOfflineTraining => 'Offline training';
-
-  @override
-  String get ownOfflineTrainingWhy =>
-      'Training stays on your phone, with no account. Only manual update checks and downloads use the internet.';
-
-  @override
   String get duplicateExercise => 'Duplicar';
 
   @override
   String exerciseCopyName(String name) {
     return '$name (copia)';
   }
-
-  @override
-  String get ownLightPalette => 'Light palette';
-
-  @override
-  String get ownPaletteSage => 'Sage white';
-
-  @override
-  String get ownPaletteOriginal => 'Original warm neutral';
 
   @override
   String get foodAiRow => 'Rellenar con una IA';
@@ -9508,10 +9592,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aiSetting => 'Funciones con IA';
 
   @override
-  String get aiSettingHint =>
-      'Muestra las opciones de pedirle una rutina o una comida a tu propio asistente. EnoGym nunca habla con una IA: tú copias y pegas.';
-
-  @override
   String get importPasteHintNoAi => 'Pega aquí una rutina: una compartida desde EnoGym, JSON o CSV.';
 
   @override
@@ -9559,6 +9639,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routesBetaHint => 'Carreras, bici y rutas desde archivos GPX o FIT';
 
   @override
+  String get routesEmpty =>
+      'Importa una carrera, salida en bici o ruta de Strava, Garmin, Komoot o tu reloj (GPX o FIT) y aparecerá aquí con su mapa, parciales y marcas.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rutas', one: '1 ruta');
+    return '$_temp0 este mes · $distance';
+  }
+
+  @override
   String get routeBestsCaps => 'MARCAS';
 
   @override
@@ -9578,4 +9668,1089 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get widgetGlassHint =>
       'Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado.';
+
+  @override
+  String get widgetOpacity => 'Opacidad';
+
+  @override
+  String get saveToMyFoods => 'Guardar en Mis alimentos';
+
+  @override
+  String get savedToMyFoods => 'Guardado en Mis alimentos';
+
+  @override
+  String get feelTitle => '¿Qué tal fue?';
+
+  @override
+  String get feelStars => 'Valoración';
+
+  @override
+  String get feelStrain => 'Agotamiento';
+
+  @override
+  String get strainLevel1 => 'Suave';
+
+  @override
+  String get strainLevel2 => 'Cómodo';
+
+  @override
+  String get strainLevel3 => 'Exigente';
+
+  @override
+  String get strainLevel4 => 'Duro';
+
+  @override
+  String get strainLevel5 => 'Al límite';
+
+  @override
+  String get stickerAdd => 'Añadir otra';
+
+  @override
+  String get inYourRoutines => 'En tus rutinas';
+
+  @override
+  String get progEffortCap => 'Tope de esfuerzo';
+
+  @override
+  String nextTough(String cap) {
+    return 'mismo peso: la última vez pasaste de $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Tu color';
+
+  @override
+  String get colorPickUse => 'Usar este color';
+
+  @override
+  String get tplCalisPush => 'Progresión de 5 niveles desde flexiones negativas hasta flexiones a un brazo';
+
+  @override
+  String get tplCalisPull => 'Calentamiento y 5 niveles desde remos y cuelgues hasta dominadas estrictas';
+
+  @override
+  String get tplCalisSquat => 'Calentamiento y 5 niveles desde sentadillas profundas hasta sentadilla pistol';
+
+  @override
+  String get holdToFinish => 'Mantén para terminar';
+
+  @override
+  String get arrangeAction => 'Ordenar';
+
+  @override
+  String get arrangeTitle => 'Ordenar esta rutina';
+
+  @override
+  String get arrangeSpread => 'Repartir los músculos';
+
+  @override
+  String get arrangeSpreadHint => 'Cambia el orden para no repetir el mismo músculo seguido';
+
+  @override
+  String get arrangePair => 'Crear superseries';
+
+  @override
+  String get arrangePairHint => 'Une ejercicios seguidos que no comparten músculo';
+
+  @override
+  String get arrangeSpreadDone => 'Rutina reordenada';
+
+  @override
+  String arrangePairDone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n superseries creadas',
+      one: '1 superserie creada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get arrangeNothing => 'Ya estaba bien ordenada';
+
+  @override
+  String get wearHeartLive => 'Pulso durante el entreno';
+
+  @override
+  String bpReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lecturas',
+      one: '1 lectura',
+      zero: 'Sin lecturas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bpNormal => 'Normal';
+
+  @override
+  String get bpElevated => 'Elevada';
+
+  @override
+  String get bpStage1 => 'Alta · grado 1';
+
+  @override
+  String get bpStage2 => 'Alta · grado 2';
+
+  @override
+  String get bpCrisis => 'Muy alta';
+
+  @override
+  String get bpInNormal => 'Lecturas normales';
+
+  @override
+  String bpShare(int a, int b) {
+    return '$a de $b';
+  }
+
+  @override
+  String get bpAvgPulse => 'Pulso medio';
+
+  @override
+  String get bpGuide => 'Las categorías siguen la guía de la AHA: normal es menos de 120/80.';
+
+  @override
+  String get bpEmpty => 'Anota tu tensión y la verás aquí: la última lectura, cómo cambia y cada medida.';
+
+  @override
+  String get bpDeleteTitle => '¿Borrar esta lectura?';
+
+  @override
+  String get historyAsRoutine => 'Guardar como rutina';
+
+  @override
+  String get historyAllWarmup => 'Marcar todo como calentamiento';
+
+  @override
+  String get historyUnmarkWarmup => 'Quitar calentamiento';
+
+  @override
+  String get openExerciseSettings => 'Ajustes del ejercicio';
+
+  @override
+  String get suppOrderTitle => 'Ordenar suplementos';
+
+  @override
+  String get suppOrderHint => 'Arrástralos en el orden en que los tomas.';
+
+  @override
+  String get suppOrderByTime => 'Ordenar por hora';
+
+  @override
+  String suppHistoryTitle(String date) {
+    return '¿Tomado cada día desde el $date?';
+  }
+
+  @override
+  String suppHistoryBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Marca los $count días que le tocaban, para que tus estadísticas empiecen con tu historial.',
+      one: 'Marca el día que le tocaba, para que tus estadísticas empiecen con tu historial.',
+    );
+    return '$_temp0 Luego puedes desmarcar cualquier día.';
+  }
+
+  @override
+  String get suppHistoryYes => 'Marcarlos';
+
+  @override
+  String get suppHistoryNo => 'Empezar de cero';
+
+  @override
+  String suppHistoryDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días marcados',
+      one: '1 día marcado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hcSection => 'Health Connect';
+
+  @override
+  String get hcFoodWrite => 'Guardar tus comidas';
+
+  @override
+  String get hcFoodWriteHint =>
+      'Cada comida que apuntas va a Health Connect con sus calorías y nutrientes, para que otras apps también la cuenten. Manda también los últimos 30 días.';
+
+  @override
+  String get monthlyAvgTitle => 'Media por mes';
+
+  @override
+  String get yearlyAvgTitle => 'Media por año';
+
+  @override
+  String get weightDeleteTitle => '¿Borrar este pesaje?';
+
+  @override
+  String get filterPinHint => 'Mantén pulsado un filtro para fijarlo en la barra';
+
+  @override
+  String get filterUnpinned => 'Quitado de la barra';
+
+  @override
+  String get voicePointStart =>
+      'Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento.';
+
+  @override
+  String get dayStartSetting => 'El día empieza';
+
+  @override
+  String get dayStartMidnight => 'Medianoche';
+
+  @override
+  String get dayStartHint =>
+      'Lo que apuntes antes de esta hora (entrenos, comidas, agua) cuenta para el día anterior. Útil si te acuestas tarde.';
+
+  @override
+  String get detailTargetPectoralisMajor => 'Pectoralis major';
+
+  @override
+  String get detailTargetPectoralisMajorClavicular => 'Pectoralis major (clavicular part)';
+
+  @override
+  String get detailTargetPectoralisMajorSternocostal => 'Pectoralis major (sternocostal part)';
+
+  @override
+  String get detailTargetPectoralisMajorAbdominal => 'Pectoralis major (abdominal part)';
+
+  @override
+  String get detailTargetPectoralisMinor => 'Pectoralis minor';
+
+  @override
+  String get detailTargetDeltoidAnterior => 'Anterior deltoid';
+
+  @override
+  String get detailTargetDeltoidLateral => 'Lateral deltoid';
+
+  @override
+  String get detailTargetDeltoidPosterior => 'Posterior deltoid';
+
+  @override
+  String get detailTargetTrapeziusUpper => 'Upper trapezius';
+
+  @override
+  String get detailTargetTrapeziusMiddle => 'Middle trapezius';
+
+  @override
+  String get detailTargetTrapeziusLower => 'Lower trapezius';
+
+  @override
+  String get detailTargetSerratusAnterior => 'Serratus anterior';
+
+  @override
+  String get detailTargetRhomboids => 'Rhomboids';
+
+  @override
+  String get detailTargetRhomboidMajor => 'Rhomboid major';
+
+  @override
+  String get detailTargetRhomboidMinor => 'Rhomboid minor';
+
+  @override
+  String get detailTargetLevatorScapulae => 'Levator scapulae';
+
+  @override
+  String get detailTargetLatissimusDorsi => 'Latissimus dorsi';
+
+  @override
+  String get detailTargetTeresMajor => 'Teres major';
+
+  @override
+  String get detailTargetSupraspinatus => 'Supraspinatus';
+
+  @override
+  String get detailTargetInfraspinatus => 'Infraspinatus';
+
+  @override
+  String get detailTargetTeresMinor => 'Teres minor';
+
+  @override
+  String get detailTargetSubscapularis => 'Subscapularis';
+
+  @override
+  String get detailTargetBicepsBrachii => 'Biceps brachii';
+
+  @override
+  String get detailTargetBicepsBrachiiLong => 'Biceps brachii (long head)';
+
+  @override
+  String get detailTargetBicepsBrachiiShort => 'Biceps brachii (short head)';
+
+  @override
+  String get detailTargetBrachialis => 'Brachialis';
+
+  @override
+  String get detailTargetBrachioradialis => 'Brachioradialis';
+
+  @override
+  String get detailTargetTricepsBrachii => 'Triceps brachii';
+
+  @override
+  String get detailTargetTricepsBrachiiLong => 'Triceps brachii (long head)';
+
+  @override
+  String get detailTargetTricepsBrachiiLateral => 'Triceps brachii (lateral head)';
+
+  @override
+  String get detailTargetTricepsBrachiiMedial => 'Triceps brachii (medial head)';
+
+  @override
+  String get detailTargetAnconeus => 'Anconeus';
+
+  @override
+  String get detailTargetForearmPronators => 'Forearm pronators';
+
+  @override
+  String get detailTargetPronatorTeres => 'Pronator teres';
+
+  @override
+  String get detailTargetPronatorQuadratus => 'Pronator quadratus';
+
+  @override
+  String get detailTargetForearmSupinators => 'Forearm supinators';
+
+  @override
+  String get detailTargetSupinator => 'Supinator';
+
+  @override
+  String get detailTargetWristFlexors => 'Wrist flexors';
+
+  @override
+  String get detailTargetFlexorCarpiRadialis => 'Flexor carpi radialis';
+
+  @override
+  String get detailTargetFlexorCarpiUlnaris => 'Flexor carpi ulnaris';
+
+  @override
+  String get detailTargetPalmarisLongus => 'Palmaris longus';
+
+  @override
+  String get detailTargetWristExtensors => 'Wrist extensors';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisLongus => 'Extensor carpi radialis longus';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisBrevis => 'Extensor carpi radialis brevis';
+
+  @override
+  String get detailTargetExtensorCarpiUlnaris => 'Extensor carpi ulnaris';
+
+  @override
+  String get detailTargetExtrinsicFingerFlexors => 'Extrinsic finger flexors';
+
+  @override
+  String get detailTargetFlexorDigitorumSuperficialis => 'Flexor digitorum superficialis';
+
+  @override
+  String get detailTargetFlexorDigitorumProfundus => 'Flexor digitorum profundus';
+
+  @override
+  String get detailTargetFlexorPollicisLongus => 'Flexor pollicis longus';
+
+  @override
+  String get detailTargetExtrinsicFingerExtensors => 'Extrinsic finger extensors';
+
+  @override
+  String get detailTargetExtensorDigitorum => 'Extensor digitorum';
+
+  @override
+  String get detailTargetExtensorIndicis => 'Extensor indicis';
+
+  @override
+  String get detailTargetExtensorDigitiMinimi => 'Extensor digiti minimi';
+
+  @override
+  String get detailTargetExtensorPollicisLongus => 'Extensor pollicis longus';
+
+  @override
+  String get detailTargetExtensorPollicisBrevis => 'Extensor pollicis brevis';
+
+  @override
+  String get detailTargetThenarMuscles => 'Thenar muscles';
+
+  @override
+  String get detailTargetHypothenarMuscles => 'Hypothenar muscles';
+
+  @override
+  String get detailTargetHandInterossei => 'Hand interossei';
+
+  @override
+  String get detailTargetHandLumbricals => 'Hand lumbricals';
+
+  @override
+  String get detailTargetAdductorPollicis => 'Adductor pollicis';
+
+  @override
+  String get detailTargetRectusAbdominis => 'Rectus abdominis';
+
+  @override
+  String get detailTargetAbdominalObliques => 'Abdominal obliques';
+
+  @override
+  String get detailTargetExternalOblique => 'External oblique';
+
+  @override
+  String get detailTargetInternalOblique => 'Internal oblique';
+
+  @override
+  String get detailTargetTransversusAbdominis => 'Transversus abdominis';
+
+  @override
+  String get detailTargetErectorSpinae => 'Erector spinae';
+
+  @override
+  String get detailTargetIliocostalis => 'Iliocostalis (erector spinae column)';
+
+  @override
+  String get detailTargetLongissimus => 'Longissimus (erector spinae column)';
+
+  @override
+  String get detailTargetSpinalis => 'Spinalis (erector spinae column)';
+
+  @override
+  String get detailTargetLumbarMultifidus => 'Lumbar multifidus';
+
+  @override
+  String get detailTargetSemispinalisThoracis => 'Semispinalis thoracis';
+
+  @override
+  String get detailTargetQuadratusLumborum => 'Quadratus lumborum';
+
+  @override
+  String get detailTargetQuadriceps => 'Quadriceps';
+
+  @override
+  String get detailTargetVasti => 'Vasti';
+
+  @override
+  String get detailTargetRectusFemoris => 'Rectus femoris';
+
+  @override
+  String get detailTargetVastusLateralis => 'Vastus lateralis';
+
+  @override
+  String get detailTargetVastusMedialis => 'Vastus medialis';
+
+  @override
+  String get detailTargetVastusIntermedius => 'Vastus intermedius';
+
+  @override
+  String get detailTargetHipExtendingHamstrings => 'Hip-extending hamstrings';
+
+  @override
+  String get detailTargetKneeFlexingHamstrings => 'Knee-flexing hamstrings';
+
+  @override
+  String get detailTargetBicepsFemorisLong => 'Biceps femoris (long head)';
+
+  @override
+  String get detailTargetBicepsFemorisShort => 'Biceps femoris (short head)';
+
+  @override
+  String get detailTargetSemitendinosus => 'Semitendinosus';
+
+  @override
+  String get detailTargetSemimembranosus => 'Semimembranosus';
+
+  @override
+  String get detailTargetGluteusMaximus => 'Gluteus maximus';
+
+  @override
+  String get detailTargetGluteusMedius => 'Gluteus medius';
+
+  @override
+  String get detailTargetGluteusMinimus => 'Gluteus minimus';
+
+  @override
+  String get detailTargetGlutealAbductors => 'Gluteal abductors';
+
+  @override
+  String get detailTargetTricepsSurae => 'Triceps surae';
+
+  @override
+  String get detailTargetGastrocnemiusMedial => 'Gastrocnemius (medial head)';
+
+  @override
+  String get detailTargetGastrocnemiusLateral => 'Gastrocnemius (lateral head)';
+
+  @override
+  String get detailTargetSoleus => 'Soleus';
+
+  @override
+  String get detailRegionChest => 'Chest';
+
+  @override
+  String get detailRegionShoulders => 'Shoulders and upper back';
+
+  @override
+  String get detailRegionArms => 'Arms and hands';
+
+  @override
+  String get detailRegionTrunk => 'Trunk and spine';
+
+  @override
+  String get detailRegionLegs => 'Glutes and legs';
+
+  @override
+  String get detailTargets => 'Detailed muscle targets';
+
+  @override
+  String get detailSets => 'Detailed muscle sets';
+
+  @override
+  String get detailEmptySelection => 'No targets selected';
+
+  @override
+  String get detailSearchTargets => 'Search targets';
+
+  @override
+  String get detailClear => 'Clear selection';
+
+  @override
+  String get detailReset => 'Use catalogue defaults';
+
+  @override
+  String get detailCreate => 'Add custom label';
+
+  @override
+  String get detailLabelName => 'Label name';
+
+  @override
+  String get detailDuplicateLabel => 'This label is already available';
+
+  @override
+  String get detailLabelRequired => 'Enter a label name';
+
+  @override
+  String get detailUnavailable => 'Unavailable target';
+
+  @override
+  String get detailHistory =>
+      'Detailed stats use current exercise tags. Changing tags can update past detailed stats.';
+
+  @override
+  String get detailExplain =>
+      'Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.';
+
+  @override
+  String get detailExplicit => 'Explicitly tagged';
+
+  @override
+  String get detailGroupOnly => 'Group-classified only';
+
+  @override
+  String get detailUnclassified => 'Unclassified';
+
+  @override
+  String get detailAnatomy => 'Muscles and regions';
+
+  @override
+  String get detailGroups => 'Group tags';
+
+  @override
+  String get detailCustom => 'Custom labels';
+
+  @override
+  String get detailNoSets => 'No eligible working sets in this period';
+
+  @override
+  String get detailNoAssigned => 'Edit exercise tags to classify these sets.';
+
+  @override
+  String get detailShowZero => 'Show targets without tagged sets';
+
+  @override
+  String get detailZero => 'No sets tagged in this period';
+
+  @override
+  String get detailTargetNeckFlexors => 'Neck flexors';
+
+  @override
+  String get detailTargetNeckExtensors => 'Neck extensors';
+
+  @override
+  String get detailTargetNeckLateralFlexors => 'Neck lateral flexors';
+
+  @override
+  String get detailTargetSternocleidomastoid => 'Sternocleidomastoid';
+
+  @override
+  String get detailTargetScaleneAnterior => 'Anterior scalene';
+
+  @override
+  String get detailTargetScaleneMiddle => 'Middle scalene';
+
+  @override
+  String get detailTargetScalenePosterior => 'Posterior scalene';
+
+  @override
+  String get detailTargetLongusColli => 'Longus colli';
+
+  @override
+  String get detailTargetLongusCapitis => 'Longus capitis';
+
+  @override
+  String get detailTargetSpleniusCapitis => 'Splenius capitis';
+
+  @override
+  String get detailTargetSpleniusCervicis => 'Splenius cervicis';
+
+  @override
+  String get detailTargetSemispinalisCapitis => 'Semispinalis capitis';
+
+  @override
+  String get detailTargetSemispinalisCervicis => 'Semispinalis cervicis';
+
+  @override
+  String get detailTargetCervicalMultifidus => 'Cervical multifidus';
+
+  @override
+  String get detailTargetHipAdductors => 'Hip adductors';
+
+  @override
+  String get detailTargetAdductorMagnus => 'Adductor magnus';
+
+  @override
+  String get detailTargetAdductorMagnusAdductor => 'Adductor magnus (adductor part)';
+
+  @override
+  String get detailTargetAdductorMagnusIschiocondylar => 'Adductor magnus (ischiocondylar part)';
+
+  @override
+  String get detailTargetAdductorLongus => 'Adductor longus';
+
+  @override
+  String get detailTargetAdductorBrevis => 'Adductor brevis';
+
+  @override
+  String get detailTargetGracilis => 'Gracilis';
+
+  @override
+  String get detailTargetPectineus => 'Pectineus';
+
+  @override
+  String get detailTargetHipFlexors => 'Hip flexors';
+
+  @override
+  String get detailTargetIliopsoas => 'Iliopsoas';
+
+  @override
+  String get detailTargetIliacus => 'Iliacus';
+
+  @override
+  String get detailTargetPsoasMajor => 'Psoas major';
+
+  @override
+  String get detailTargetSartorius => 'Sartorius';
+
+  @override
+  String get detailTargetTensorFasciaeLatae => 'Tensor fasciae latae';
+
+  @override
+  String get detailTargetDeepHipRotators => 'Deep hip rotators';
+
+  @override
+  String get detailTargetPiriformis => 'Piriformis';
+
+  @override
+  String get detailTargetObturatorInternus => 'Obturator internus';
+
+  @override
+  String get detailTargetObturatorExternus => 'Obturator externus';
+
+  @override
+  String get detailTargetGemellusSuperior => 'Superior gemellus';
+
+  @override
+  String get detailTargetGemellusInferior => 'Inferior gemellus';
+
+  @override
+  String get detailTargetQuadratusFemoris => 'Quadratus femoris';
+
+  @override
+  String get detailTargetAnkleDorsiflexors => 'Ankle dorsiflexors';
+
+  @override
+  String get detailTargetLateralFibularis => 'Lateral fibularis muscles';
+
+  @override
+  String get detailTargetTibialisAnterior => 'Tibialis anterior';
+
+  @override
+  String get detailTargetTibialisPosterior => 'Tibialis posterior';
+
+  @override
+  String get detailTargetFibularisLongus => 'Fibularis longus';
+
+  @override
+  String get detailTargetFibularisBrevis => 'Fibularis brevis';
+
+  @override
+  String get detailTargetFibularisTertius => 'Fibularis tertius';
+
+  @override
+  String get detailTargetExtrinsicToeFlexors => 'Extrinsic toe flexors';
+
+  @override
+  String get detailTargetExtrinsicToeExtensors => 'Extrinsic toe extensors';
+
+  @override
+  String get detailTargetFlexorHallucisLongus => 'Flexor hallucis longus';
+
+  @override
+  String get detailTargetFlexorDigitorumLongus => 'Flexor digitorum longus';
+
+  @override
+  String get detailTargetExtensorHallucisLongus => 'Extensor hallucis longus';
+
+  @override
+  String get detailTargetExtensorDigitorumLongus => 'Extensor digitorum longus';
+
+  @override
+  String get detailTargetIntrinsicFootMuscles => 'Intrinsic foot muscles';
+
+  @override
+  String get detailTargetAbductorHallucis => 'Abductor hallucis';
+
+  @override
+  String get detailTargetFlexorHallucisBrevis => 'Flexor hallucis brevis';
+
+  @override
+  String get detailTargetAdductorHallucis => 'Adductor hallucis';
+
+  @override
+  String get detailTargetAbductorDigitiMinimiFoot => 'Abductor digiti minimi (foot)';
+
+  @override
+  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Flexor digiti minimi brevis (foot)';
+
+  @override
+  String get detailTargetFlexorDigitorumBrevis => 'Flexor digitorum brevis';
+
+  @override
+  String get detailTargetQuadratusPlantae => 'Quadratus plantae';
+
+  @override
+  String get detailTargetFootLumbricals => 'Foot lumbricals';
+
+  @override
+  String get detailTargetPlantarInterossei => 'Plantar interossei';
+
+  @override
+  String get detailTargetDorsalFootInterossei => 'Dorsal foot interossei';
+
+  @override
+  String get detailTargetExtensorDigitorumBrevis => 'Extensor digitorum brevis';
+
+  @override
+  String get detailTargetExtensorHallucisBrevis => 'Extensor hallucis brevis';
+
+  @override
+  String get detailRegionNeck => 'Neck';
+
+  @override
+  String get detailRegionHip => 'Hip';
+
+  @override
+  String get detailRegionFoot => 'Lower leg and foot';
+
+  @override
+  String get detailNoMatches => 'No matching targets';
+
+  @override
+  String get detailApplyLabel => 'Add label';
+
+  @override
+  String get detailCoverage => 'Classification coverage';
+
+  @override
+  String get detailSelected => 'Selected targets';
+
+  @override
+  String get detailClearSearch => 'Clear search';
+
+  @override
+  String get detailTargetGastrocnemius => 'Gastrocnemius';
+
+  @override
+  String get detailManageLabel => 'Manage custom label';
+
+  @override
+  String get detailDeleteLabel => 'Delete custom label?';
+
+  @override
+  String detailDeleteLabelBody(String name) {
+    return 'This removes $name from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.';
+  }
+
+  @override
+  String detailCustomName(String name) {
+    return '$name (custom label)';
+  }
+
+  @override
+  String detailDuplicateName(String name, String index) {
+    return '$name ($index)';
+  }
+
+  @override
+  String get restOvertime => 'Rest overtime';
+
+  @override
+  String get endRest => 'End rest';
+
+  @override
+  String get remainingRepsTitle => 'How many more reps with good form?';
+
+  @override
+  String get remainingRepsUnit => 'reps';
+
+  @override
+  String get remainingRepsHint => 'Choose 0 if your last rep was all you had.';
+
+  @override
+  String get effortDisplayHint =>
+      'For exercises counted in reps, enter how many you had left. This setting chooses how effort scores are displayed.';
+
+  @override
+  String get frequentExercises => 'Frequent';
+
+  @override
+  String frequentExerciseCounts(int recent, int total) {
+    return '$recent sessions in 90 days · $total total';
+  }
+
+  @override
+  String get noFrequentExercises => 'No matching frequent exercises';
+
+  @override
+  String get frequentExercisesHint => 'Exercises you trained at least twice in the last 90 days appear here.';
+
+  @override
+  String get exitFrequentExercises => 'Exit Frequent';
+
+  @override
+  String get muscleAdductors => 'Aductores';
+
+  @override
+  String liveAddSeconds(int n) {
+    return '+$n s';
+  }
+
+  @override
+  String get alarmStyleNotificationOnly => 'Notification only';
+
+  @override
+  String get alarmStyleSoundHint =>
+      'Use the alarm volume, follow your phone’s silent mode, or show a notification without sound.';
+
+  @override
+  String get ownManagePlan => 'Manage training plan';
+
+  @override
+  String get ownFromTemplate => 'Use a plan template';
+
+  @override
+  String get ownNewRoutine => 'New workout routine';
+
+  @override
+  String get ownWeeklySchedule => 'Weekly schedule';
+
+  @override
+  String get ownRotationOrder => 'Rotation order';
+
+  @override
+  String get ownSavedWeeks => 'Saved weekly plans';
+
+  @override
+  String get ownMyRoutines => 'My workout routines';
+
+  @override
+  String get ownPlanTemplates => 'Plan templates';
+
+  @override
+  String get ownPreviewTemplate => 'Preview template';
+
+  @override
+  String ownTemplateCreates(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n workout routines',
+      one: '1 workout routine',
+    );
+    return 'Creates $_temp0. No workouts are logged.';
+  }
+
+  @override
+  String get ownTemplateSchedule => 'Also fill my empty weekly schedule';
+
+  @override
+  String get ownTemplateKeepWeek => 'Only adds workout routines. Your existing schedule stays unchanged.';
+
+  @override
+  String get ownTemplateKeepRotation =>
+      'Only adds workout routines. Add them to your rotation when you are ready.';
+
+  @override
+  String get ownTemplateMissing =>
+      'Some exercises could not be matched. Nothing will be added until they are available.';
+
+  @override
+  String get ownTemplateAdd => 'Add workout routines';
+
+  @override
+  String get ownAttribution => 'Based on GymMane by InlitX';
+
+  @override
+  String get ownSourceCode => 'Personal version source';
+
+  @override
+  String get ownMaintainer => 'Customized and maintained by';
+
+  @override
+  String get ownOriginalAuthor => 'Original author';
+
+  @override
+  String get ownOriginalSource => 'Original project source';
+
+  @override
+  String get ownSupportOriginal => 'Support the original author';
+
+  @override
+  String get ownBackupFolderSync => 'Shared-folder sync';
+
+  @override
+  String get ownBackupFolderSyncHint =>
+      'Merge training data from backups in this folder. Set up Syncthing separately.';
+
+  @override
+  String get ownDisplayEffects => 'Display effects';
+
+  @override
+  String get ownBackgroundBlur => 'Background blur';
+
+  @override
+  String get ownNutritionKeepRecords => 'Turning this off keeps your existing records.';
+
+  @override
+  String get ownCheckUpdates => 'Check for updates';
+
+  @override
+  String get ownChangelog => 'Changelog';
+
+  @override
+  String get ownChangelogInstalled => 'Installed version';
+
+  @override
+  String get ownChangelogBundled => 'Latest in this log';
+
+  @override
+  String get ownChangelogMerged => 'Upstream included in this build';
+
+  @override
+  String get ownChangelogGitHub => 'Latest releases on GitHub';
+
+  @override
+  String get ownChangelogUnavailable => 'No offline notes available. View releases on GitHub.';
+
+  @override
+  String get ownUpdateChecking => 'Checking for updates…';
+
+  @override
+  String get ownUpdateCurrent => 'You have the latest version.';
+
+  @override
+  String get ownUpdateNoRelease => 'No EnoGym release has been published yet.';
+
+  @override
+  String get ownUpdateRateLimit => 'Too many requests. Try again later or open the releases page.';
+
+  @override
+  String get ownUpdateMetadataError =>
+      'The update information is incomplete or does not match EnoGym. Try again later.';
+
+  @override
+  String get ownUpdateInvalidApk =>
+      'The APK could not be verified. Installation was blocked. Download it again; your existing data is unchanged.';
+
+  @override
+  String get ownUpdateUnsupported =>
+      'This update requires the EnoGym Android release edition on a supported arm64 device.';
+
+  @override
+  String get ownUpdateForeground => 'Return to EnoGym and tap Install update again.';
+
+  @override
+  String get ownUpdateInstallerError =>
+      'Could not open the system installer. Check system settings or download from the releases page.';
+
+  @override
+  String get ownUpdatePermission => 'Allow EnoGym to install apps, then return and tap Install update again.';
+
+  @override
+  String get ownUpdateTraining =>
+      'Finish your current workout before installing. The downloaded APK will be kept.';
+
+  @override
+  String get ownUpdateNetworkError =>
+      'Could not connect or finish downloading. Check your connection and free space, then retry. Training remains available offline.';
+
+  @override
+  String ownUpdateSize(String size) {
+    return 'APK · $size MB';
+  }
+
+  @override
+  String ownUpdateProgress(int percent) {
+    return 'Downloading · $percent%';
+  }
+
+  @override
+  String get ownUpdateVerifying => 'Verifying the APK…';
+
+  @override
+  String get ownUpdateReady =>
+      'Download verified. The app will close during installation; Android keeps your existing data.';
+
+  @override
+  String get ownUpdatePrivacy =>
+      'Connects to GitHub only to check and download updates. No workout records are uploaded.';
+
+  @override
+  String get ownUpdateReleases => 'Releases';
+
+  @override
+  String get ownUpdateDownload => 'Download update';
+
+  @override
+  String get ownUpdateInstall => 'Install update';
+
+  @override
+  String get ownOfflineTraining => 'Offline training';
+
+  @override
+  String get ownOfflineTrainingWhy =>
+      'Training stays on your phone, with no account. Only manual update checks and downloads use the internet.';
+
+  @override
+  String get ownLightPalette => 'Light palette';
+
+  @override
+  String get ownPaletteSage => 'Sage white';
+
+  @override
+  String get ownPaletteOriginal => 'Original warm neutral';
 }

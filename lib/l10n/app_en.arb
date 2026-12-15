@@ -1,18 +1,37 @@
 {
   "@@locale": "en",
   "languageName": "English",
-  "@languageName": { "description": "This language, written in itself. Shown in the language picker." },
+  "@languageName": {
+    "description": "This language, written in itself. Shown in the language picker."
+  },
   "vsLastMonthLabel": "{pct}% vs last month",
-  "@vsLastMonthLabel": { "placeholders": { "pct": { "type": "String" } } },
+  "@vsLastMonthLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "levelStreakLabel": "Level {level} · {streak}",
-  "@levelStreakLabel": { "placeholders": { "level": { "type": "int" }, "streak": { "type": "String" } } },
+  "@levelStreakLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
   "save": "SAVE",
   "cancel": "Cancel",
   "cancelCaps": "CANCEL",
   "deleteCaps": "DELETE",
   "done": "DONE",
   "set": "Set",
-  "@set": {"description": "Button that confirms a number you picked, like your weight or height. The verb, not a workout set."},
+  "@set": {
+    "description": "Button that confirms a number you picked, like your weight or height. The verb, not a workout set."
+  },
   "home": "HOME",
   "progress": "PROGRESS",
   "exercises": "EXERCISES",
@@ -31,7 +50,13 @@
   "tools": "TOOLS",
   "firstSessionHint": "Pick your muscles and log your first session",
   "exerciseCount": "{n, plural, one{{n} exercise} other{{n} exercises}}",
-  "@exerciseCount": { "placeholders": { "n": { "type": "int" } } },
+  "@exerciseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "pushDay": "PUSH DAY",
   "pullDay": "PULL DAY",
   "legDay": "LEG DAY",
@@ -48,13 +73,25 @@
   "nothingForFocus": "Nothing for this focus yet",
   "goBackPick": "Go back and pick a muscle with exercises in your library.",
   "pickedHint": "We picked a session for you. Tap to add or drop any of the {n}.",
-  "@pickedHint": { "placeholders": { "n": { "type": "int" } } },
+  "@pickedHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "pickAnExercise": "PICK AN EXERCISE",
   "searchAllExercises": "Search any exercise…",
   "noExercisesMatch": "No exercises match",
   "createItInstead": "Create it as your own instead",
   "startCount": "START · {n, plural, one{{n} EXERCISE} other{{n} EXERCISES}}",
-  "@startCount": { "placeholders": { "n": { "type": "int" } } },
+  "@startCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "inProgress": "IN PROGRESS",
   "paused": "PAUSED",
   "last": "LAST",
@@ -104,37 +141,88 @@
   "supportHintCoffee": "Supports development. Free and with no ads",
   "bodyweightNoteHint": "Add a note: how you feel, what you are trying… (optional)",
   "exerciseUnitSwitch": "Use {unit} for this exercise",
-  "@exerciseUnitSwitch": {"placeholders": {"unit": {"type": "String"}}},
+  "@exerciseUnitSwitch": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "setCol": "#",
   "repsCol": "REPS",
   "weightCol": "WEIGHT ({unit})",
-  "@weightCol": { "placeholders": { "unit": { "type": "String" } } },
+  "@weightCol": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "repsTitle": "REPS",
   "weightTitle": "WEIGHT ({unit})",
-  "@weightTitle": { "placeholders": { "unit": { "type": "String" } } },
+  "@weightTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "sessionComplete": "WORKOUT LOGGED",
   "finishHeadlinePr": "New personal record",
   "finishHeadlineGoal": "Weekly goal reached",
   "finishHeadlineStreak": "Streak alive",
   "finishHeadlineDefault": "Another one in the bank",
   "finishBodyPr": "You lifted more than ever on {prs, plural, one{an exercise} other{{prs} exercises}}. It is in your records now.",
-  "@finishBodyPr": { "placeholders": { "prs": { "type": "int" } } },
+  "@finishBodyPr": {
+    "placeholders": {
+      "prs": {
+        "type": "int"
+      }
+    }
+  },
   "finishBodyGoal": "You hit the sessions you set out to do this week.",
   "finishBodyStreak": "{streak} days in a row. The hard part is not stopping.",
-  "@finishBodyStreak": { "placeholders": { "streak": { "type": "int" } } },
+  "@finishBodyStreak": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
   "finishBodyDefault": "Logged and counted. Consistency is what moves the numbers.",
   "vsLastTime": "VS LAST TIME",
   "firstTime": "First time logged",
   "prCount": "{n, plural, one{{n} new record} other{{n} new records}}",
-  "@prCount": { "placeholders": { "n": { "type": "int" } } },
+  "@prCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "duration": "DURATION",
   "setsCaps": "SETS",
   "exerciseXofY": "EXERCISE {i} OF {n}",
-  "@exerciseXofY": { "placeholders": { "i": { "type": "int" }, "n": { "type": "int" } } },
+  "@exerciseXofY": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "decrease": "Decrease",
   "increase": "Increase",
   "markSet": "Mark set {n} as done",
-  "@markSet": { "placeholders": { "n": { "type": "int" } } },
+  "@markSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "pauseWorkout": "Pause workout",
   "resumeWorkout": "Resume workout",
   "discardTitle": "Discard workout?",
@@ -146,21 +234,32 @@
   "notifAlertChannel": "Rest timer (alert)",
   "notifAlertChannelWhy": "Shows a banner the moment your rest is over",
   "restOverTitle": "Rest over",
-  "restOvertime": "Rest overtime",
-  "endRest": "End rest",
   "restOverBody": "Back to it, next set is waiting.",
   "allTimeSessions": "SESSIONS",
   "allTimeTime": "TIME",
   "allTimeSets": "SETS",
   "consistency": "CONSISTENCY",
   "sessionsLogged": "{n, plural, one{{n} session logged} other{{n} sessions logged}}",
-  "@sessionsLogged": { "placeholders": { "n": { "type": "int" } } },
+  "@sessionsLogged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "streakDays": "{n}-day streak",
-  "@streakDays": { "placeholders": { "n": { "type": "int" } } },
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "bodyweight": "BODYWEIGHT",
   "logBodyweight": "LOG BODYWEIGHT",
   "trackWeight": "Track your weight over time",
   "muscleMap": "MUSCLE MAP",
+  "bodyMap": "Body Map",
   "days7": "7D",
   "days30": "30D",
   "days90": "90D",
@@ -168,34 +267,77 @@
   "daysAll": "All",
   "weeklyAvgTitle": "Weekly average",
   "weekOfDate": "Week of {date}",
-  "@weekOfDate": {"placeholders": {"date": {"type": "String"}}},
+  "@weekOfDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "weightChangeRange": "{change} in this period",
-  "@weightChangeRange": {"placeholders": {"change": {"type": "String"}}},
+  "@weightChangeRange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "heatLow": "Untouched",
   "heatHigh": "Full volume",
   "muscleMapEmpty": "Log a session and your body starts lighting up here.",
+  "muscleSeeExercises": "Exercises",
   "muscleMapHint": "Tap a muscle to see what it got.",
   "muscleMapBehind": "Falling behind: {names}",
-  "@muscleMapBehind": { "placeholders": { "names": { "type": "String" } } },
+  "@muscleMapBehind": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "ofTarget": "{pct}% of target",
-  "@ofTarget": { "placeholders": { "pct": { "type": "int" } } },
+  "@ofTarget": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "muscleSplit": "MUSCLE SPLIT",
   "personalRecords": "PERSONAL RECORDS",
   "strength1rm": "STRENGTH · EST. 1RM",
   "strengthEmpty": "Log an exercise twice and its strength curve shows up here.",
   "oneRmEst": "1RM est. {w}",
-  "@oneRmEst": { "placeholders": { "w": { "type": "String" } } },
+  "@oneRmEst": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
   "restDayShort": "Rest day",
   "restDay": "Rest day, nothing logged.",
   "delete": "Delete",
   "deleteEntry": "Delete this entry?",
   "deleteEntryBody": "\"{name}\" will be removed from this day, and from your records and charts.",
-  "@deleteEntryBody": { "placeholders": { "name": { "type": "String" } } },
+  "@deleteEntryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "bodyweightHistory": "HISTORY",
   "exercisesCaps": "EXERCISES",
   "timeCaps": "TIME",
   "libraryCount": "{n, plural, one{{n} exercise in your library} other{{n} exercises in your library}}",
-  "@libraryCount": { "placeholders": { "n": { "type": "int" } } },
+  "@libraryCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "searchExercises": "Search exercises",
   "muscleFilter": "MUSCLE",
   "levelFilter": "LEVEL",
@@ -245,7 +387,16 @@
   "notes": "NOTES",
   "notePlaceholder": "Cues, setup, how it felt…",
   "notHere": "No {gear} at {place}",
-  "@notHere": { "placeholders": { "gear": { "type": "String" }, "place": { "type": "String" } } },
+  "@notHere": {
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "notHereWhy": "Swap it for something you can actually load today.",
   "altHere": "WHAT YOU CAN DO HERE",
   "places": "MY PLACES",
@@ -255,7 +406,13 @@
   "placeNamePlaceholder": "Home, gym, the park…",
   "placeGearLabel": "WHAT IS THERE",
   "placeExercises": "{n} exercises here",
-  "@placeExercises": { "placeholders": { "n": { "type": "int" } } },
+  "@placeExercises": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "placeEmptyTitle": "Train wherever you are",
   "placeEmptyBody": "A place is a list of the kit you have there. Pick one to start and edit it later.",
   "placeDeleteTitle": "Delete place",
@@ -266,10 +423,22 @@
   "placeFilterLabel": "PLACE",
   "noGearOnly": "No kit",
   "placeActive": "Training at {name}",
-  "@placeActive": { "placeholders": { "name": { "type": "String" } } },
+  "@placeActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "journal": "JOURNAL",
   "noteCount": "{n, plural, =0{No notes} one{1 note} other{{n} notes}}",
-  "@noteCount": { "placeholders": { "n": { "type": "int" } } },
+  "@noteCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "noteKindNote": "Note",
   "noteKindPlan": "Plan",
   "noteKindDone": "Win",
@@ -300,11 +469,23 @@
   "notePrevMonth": "Previous month",
   "noteNextMonth": "Next month",
   "noteMonthCount": "{n, plural, =0{No notes this month} one{1 note this month} other{{n} notes this month}}",
-  "@noteMonthCount": { "placeholders": { "n": { "type": "int" } } },
+  "@noteMonthCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "measures": "MEASUREMENTS",
   "measuresHint": "Neck to calf: watch your body change, not just the bar.",
   "measureCount": "{n, plural, =0{Nothing logged} one{1 reading} other{{n} readings}}",
-  "@measureCount": { "placeholders": { "n": { "type": "int" } } },
+  "@measureCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "measureNoneYet": "Not logged yet",
   "measureHistory": "HISTORY",
   "measureNeck": "Neck",
@@ -323,28 +504,64 @@
   "timelineHint": "Same pose, same spot, same light. In a year you will not believe it.",
   "timelineEmptyTitle": "Your first photo starts the clock",
   "photoCount": "{n, plural, =0{No photos} one{1 photo} other{{n} photos}}",
-  "@photoCount": { "placeholders": { "n": { "type": "int" } } },
+  "@photoCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "poseFront": "Front",
   "poseSide": "Side",
   "poseBack": "Back",
   "photoEvery": "REMIND ME",
   "photoEveryDays": "Every {n} days",
-  "@photoEveryDays": { "placeholders": { "n": { "type": "int" } } },
+  "@photoEveryDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "photoEveryOff": "Never",
   "timelineEvery": "GROUP EVERY",
   "custom": "Custom",
   "photoNextIn": "{n, plural, one{Next photo tomorrow} other{Next photo in {n} days}}",
-  "@photoNextIn": { "placeholders": { "n": { "type": "int" } } },
+  "@photoNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "photoDueNow": "Photo due: grab it today",
   "addTodayPhotos": "ADD TODAY'S PHOTOS",
   "posePhoto": "{pose} photo",
-  "@posePhoto": { "placeholders": { "pose": { "type": "String" } } },
+  "@posePhoto": {
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
   "compare": "COMPARE",
   "compareNeedTwo": "Your next photo will show the before and after here.",
   "dayNumber": "Day {n}",
-  "@dayNumber": { "placeholders": { "n": { "type": "int" } } },
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "daysApart": "{n, plural, =0{Same day} one{1 day apart} other{{n} days apart}}",
-  "@daysApart": { "placeholders": { "n": { "type": "int" } } },
+  "@daysApart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "deleteEntryTitle": "Delete this day",
   "deleteDayBody": "Its photos go with it, for good.",
   "timelinePhotos": "Photos",
@@ -353,13 +570,34 @@
   "timelineBodyHint": "Built from your own sets, nothing to upload.",
   "timelineWindow": "{from} – {to}",
   "sessionCount": "{n, plural, =0{No sessions} one{1 session} other{{n} sessions}}",
-  "@sessionCount": { "placeholders": { "n": { "type": "int" } } },
-  "@timelineWindow": { "placeholders": { "from": { "type": "String" }, "to": { "type": "String" } } },
+  "@sessionCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timelineWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "notifPhotoChannel": "Progress photos",
   "notifPhotoChannelWhy": "A nudge when your next progress photo is due.",
   "notifPhotoTitle": "Time for your progress photo",
   "notifPhotoBody": "{n} days since the last one. Same pose, same light.",
-  "@notifPhotoBody": { "placeholders": { "n": { "type": "int" } } },
+  "@notifPhotoBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "share": "SHARE",
   "sharePick": "What do you want to show?",
   "shareStreak": "Streak and consistency",
@@ -381,16 +619,34 @@
   "setTypeFailure": "To failure",
   "addWarmup": "WARM-UP",
   "platesPerSide": "Per side: {plates}",
-  "@platesPerSide": { "placeholders": { "plates": { "type": "String" } } },
+  "@platesPerSide": {
+    "placeholders": {
+      "plates": {
+        "type": "String"
+      }
+    }
+  },
   "howTo": "HOW TO",
   "similar": "SIMILAR",
   "primaryLabel": "PRIMARY",
   "secondaryLabel": "SECONDARY",
   "none": "None",
   "setCount": "{n, plural, one{{n} set} other{{n} sets}}",
-  "@setCount": { "placeholders": { "n": { "type": "int" } } },
+  "@setCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "volumeSuffix": "{v} volume",
-  "@volumeSuffix": { "placeholders": { "v": { "type": "String" } } },
+  "@volumeSuffix": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyPlan": "WEEKLY PLAN",
   "yourRoutines": "YOUR ROUTINES",
   "noRoutines": "No routines yet. Create one and add your exercises.",
@@ -401,17 +657,41 @@
   "addExercises": "Add exercises",
   "deleteRoutine": "Delete this routine?",
   "exercisesWithCount": "EXERCISES · {n}",
-  "@exercisesWithCount": { "placeholders": { "n": { "type": "int" } } },
+  "@exercisesWithCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "setDay": "SET {day}",
-  "@setDay": { "placeholders": { "day": { "type": "String" } } },
+  "@setDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "newRoutineName": "New routine",
   "dragToReorder": "Drag the dotted handle to reorder, this is the order you train in.",
   "reorderHandle": "Reorder {name}",
-  "@reorderHandle": { "placeholders": { "name": { "type": "String" } } },
+  "@reorderHandle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "removeFromRoutine": "Remove from routine",
   "dropExercise": "Drop this exercise?",
   "dropExerciseBody": "\"{name}\" leaves this workout. Nothing logged is lost.",
-  "@dropExerciseBody": { "placeholders": { "name": { "type": "String" } } },
+  "@dropExerciseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "drop": "Drop",
   "resetData": "Delete all my data",
   "resetTitle": "Delete everything?",
@@ -448,7 +728,13 @@
   "alarmTooLong": "That sound is longer than 15 seconds",
   "alarmInvalid": "Couldn't read that audio file",
   "alarmChanged": "Alarm sound set to \"{name}\"",
-  "@alarmChanged": { "placeholders": { "name": { "type": "String" } } },
+  "@alarmChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "alarmChangedDefault": "Back to the default sound",
   "addActivityWidget": "Add activity widget",
   "addStatsWidget": "Add stats widget",
@@ -467,13 +753,25 @@
   "importUnknownFormat": "That file needs date, exercise, reps and weight columns",
   "importZipNoWeights": "That zip has no weight file in it",
   "importWeights": "{n, plural, one{Imported {n} weigh-in} other{Imported {n} weigh-ins}}",
-  "@importWeights": { "placeholders": { "n": { "type": "int" } } },
+  "@importWeights": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "importReadFailed": "Couldn't read that file",
   "importUnitTitle": "Which unit is that file in?",
   "importUnitBody": "This export doesn't say which unit the weights are in.",
   "importNothing": "Nothing new to import",
   "importDone": "{n, plural, one{Imported {n} session} other{Imported {n} sessions}}",
-  "@importDone": { "placeholders": { "n": { "type": "int" } } },
+  "@importDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "aboutGymmane": "About EnoGym",
   "yourProfile": "YOUR PROFILE",
   "autofills": "Autofills the calculators",
@@ -486,6 +784,7 @@
   "male": "Male",
   "female": "Female",
   "ageLabel": "AGE",
+  "birthDate": "Date of birth",
   "heightLabel": "HEIGHT",
   "weightLabel": "WEIGHT",
   "weeklyGoal": "WEEKLY GOAL",
@@ -498,7 +797,13 @@
   "backupFailed": "Couldn't read that backup",
   "nothingToExport": "Nothing to export yet: log a session first",
   "calculatorsCount": "{n} calculators for your training",
-  "@calculatorsCount": { "placeholders": { "n": { "type": "int" } } },
+  "@calculatorsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "result": "RESULT",
   "weightLifted": "WEIGHT LIFTED",
   "repsPerformed": "REPS PERFORMED",
@@ -512,7 +817,13 @@
   "perSide": "PER SIDE",
   "justTheBar": "Just the bar.",
   "perSideCount": "× {n} per side",
-  "@perSideCount": { "placeholders": { "n": { "type": "int" } } },
+  "@perSideCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "toolNameRm": "1RM",
   "toolNameBmi": "BMI",
   "toolNameCal": "Calories",
@@ -544,6 +855,19 @@
   "actLight": "Light",
   "actActive": "Active",
   "actModerate": "Moderate",
+  "actSedentaryHint": "Desk job and little or no training",
+  "actLightHint": "You train 1 or 2 days a week",
+  "actModerateHint": "You train 3 to 5 days a week",
+  "actActiveHint": "You train 6 or 7 days a week or have a physical job",
+  "activityFromWorkouts": "Your workouts say: {level}",
+  "activityUse": "Use",
+  "@activityFromWorkouts": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "muscleChest": "Chest",
   "muscleBack": "Back",
   "muscleLowerBack": "Lower back",
@@ -579,8 +903,13 @@
   "diffIntermediate": "Intermediate",
   "about": "ABOUT",
   "version": "Version {v}",
-  "@version": { "placeholders": { "v": { "type": "String" } } },
-  "aboutBlurb": "Built by lifters, for lifters.",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
   "freeForever": "Free forever",
   "freeForeverWhy": "No subscription, no ads, nothing locked behind a paywall.",
   "fullyOffline": "Fully offline",
@@ -589,21 +918,46 @@
   "yoursToTakeWhy": "Export it to CSV whenever you like, and delete it all in one tap.",
   "whatsInside": "WHAT'S INSIDE",
   "exercisesInside": "{n} exercises",
-  "@exercisesInside": { "placeholders": { "n": { "type": "int" } } },
+  "@exercisesInside": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "exercisesInsideWhy": "Every one with an animation and step-by-step instructions.",
   "calculatorsInside": "10 calculators",
   "calculatorsInsideWhy": "1RM, plates, BMI, calories, body fat, FFMI, warm-up, RPE load, and DOTS and Wilks strength scores, all with published formulas.",
   "mathInside": "Honest maths",
   "mathInsideWhy": "Volume, records and streaks come from your own sets. Nothing here is decoration.",
+  "aboutToolsTitle": "Calculators",
+  "aboutToolsWhy": "1RM, plates, calories and more, each with its formula.",
+  "aboutContact": "Contact and support",
+  "writeToMe": "Write to me",
   "streakCaps": "STREAK",
   "daysUnit": "{n, plural, one{day} other{days}}",
-  "@daysUnit": { "placeholders": { "n": { "type": "int" } } },
+  "@daysUnit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "reset": "RESET",
   "welcomeKicker": "WELCOME TO",
   "welcomeBlurb": "Everything stays on your phone. No account, no internet, nothing to pay.",
   "welcomeStart": "GET STARTED",
   "onbStep": "STEP {i} OF {n}",
-  "@onbStep": { "placeholders": { "i": { "type": "int" }, "n": { "type": "int" } } },
+  "@onbStep": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "onbNameTitle": "What should we call you?",
   "onbNameHint": "Your name",
   "onbPhotoAdd": "Add a photo",
@@ -617,7 +971,13 @@
   "onbGoalTitle": "How often do you train?",
   "onbGoalWhy": "Sets your weekly goal ring. Be honest, not ambitious.",
   "perWeek": "{n, plural, one{{n} session a week} other{{n} sessions a week}}",
-  "@perWeek": { "placeholders": { "n": { "type": "int" } } },
+  "@perWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "onbUnitsTitle": "Kilos or pounds?",
   "next": "NEXT",
   "back": "BACK",
@@ -640,27 +1000,60 @@
   "eachSideHint": "The timer runs once per side and the rest starts after both.",
   "useDefaultArt": "Back to the default art",
   "daysShort": "{n}d",
-  "@daysShort": { "placeholders": { "n": { "type": "int" } } },
+  "@daysShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "focusCard": "Today’s focus",
   "autoAdvance": "Move on automatically",
   "keepScreenOn": "Keep the screen on while training",
+  "hrStrapSetting": "Heart rate monitor",
+  "hrStrapHint": "A strap or watch that broadcasts your heart rate over Bluetooth",
+  "hrStrapConnect": "Connect",
+  "hrStrapForgetTitle": "Forget this monitor?",
+  "hrStrapForgetBody": "GymMane will stop reading its heart rate during workouts.",
+  "hrStrapForget": "Forget",
   "lockWorkout": "Lock the screen",
   "unlockWorkout": "Unlock",
   "holdToUnlock": "Hold to unlock",
   "liveChannel": "Ongoing workout",
   "liveChannelWhy": "Shows the current exercise, set and rest timer while you train",
   "liveSet": "Set {n} of {total}",
-  "@liveSet": { "placeholders": { "n": { "type": "int" }, "total": { "type": "int" } } },
+  "@liveSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "liveResting": "Resting",
   "liveAllDone": "All sets done",
   "autoAdvanceHint": "Moves on after the last set",
   "placePlates": "Plates and bar",
   "platesAll": "Everything available",
   "platesOwned": "{n, plural, one{{n} size} other{{n} sizes}}",
-  "@platesOwned": { "placeholders": { "n": { "type": "int" } } },
+  "@platesOwned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "platePairs": "PAIRS",
   "plateAchievable": "Closest you can load: {w}",
-  "@plateAchievable": { "placeholders": { "w": { "type": "String" } } },
+  "@plateAchievable": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
   "autoWarmup": "Start with warm-up sets",
   "autoWarmupHint": "Adds the ramp-up sets when the workout opens.",
   "trainReminder": "Training reminder",
@@ -698,16 +1091,34 @@
   "reminderSmartHint": "It uses the days and the time you actually train, and stays quiet on a day you already trained.",
   "reminderSmartEmpty": "Log a few more sessions and it will learn your days.",
   "habitFocus": "what you usually train on {day}",
-  "@habitFocus": { "placeholders": { "day": { "type": "String" } } },
+  "@habitFocus": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "duplicateRoutine": "Duplicate routine",
   "copySuffix": "{name} (copy)",
-  "@copySuffix": { "placeholders": { "name": { "type": "String" } } },
+  "@copySuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "saveAsRoutine": "SAVE AS A ROUTINE",
   "savedAsRoutine": "Saved as a routine",
   "templates": "Ready-made plans",
   "templatesHint": "Classic programmes, built from your own library. You can change anything afterwards.",
   "templateAdded": "{n, plural, one{{n} routine added} other{{n} routines added}}",
-  "@templateAdded": { "placeholders": { "n": { "type": "int" } } },
+  "@templateAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "tplFullbody": "Three full-body days a week. The one to start with.",
   "tplPpl": "Push, pull and legs. Three or six days a week.",
   "tplArnold": "Chest and back, shoulders and arms, legs. The classic six-day split.",
@@ -716,7 +1127,13 @@
   "tplStartingstrength": "Squat every session, two alternating workouts.",
   "tplHome": "Nothing but a bar to hang from and the floor.",
   "dayCount": "{n, plural, one{{n} day} other{{n} days}}",
-  "@dayCount": { "placeholders": { "n": { "type": "int" } } },
+  "@dayCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "logRpe": "Log effort (RPE)",
   "rpeHint": "10 is nothing left in the tank, 8 is two reps to spare.",
   "superset": "Superset",
@@ -726,13 +1143,19 @@
   "jumpSet": "Jump set",
   "jumpSetHint": "Rest after each chained exercise too, then move on to the next one.",
   "jumpSetLink": "Make it a jump set",
-
   "aiRoutine": "Routine with AI",
   "aiIntro": "EnoGym never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.",
   "aiMissing": "{n, plural, one{1 name was not in your library} other{{n} names were not in your library}}",
-  "@aiMissing": { "placeholders": { "n": { "type": "int" } } },
+  "@aiMissing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "importApps": "Which apps it reads",
   "importOtherCsv": "Any other CSV with date, exercise, reps and weight",
+  "importAppsHint": "Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.",
   "importAskApp": "Need another app? Ask for it",
   "awardFirstStepName": "First step",
   "awardFirstStepLine": "Welcome to EnoGym. This one is on the house.",
@@ -812,34 +1235,169 @@
   "awardWorkouts10Line": "The first ten are the ones that decide it.",
   "awardWorkouts365Name": "Three hundred and sixty-five",
   "awardWorkouts365Line": "A workout for every day of a year, logged one by one.",
+  "awardFood1Name": "First bite",
+  "awardFood1Line": "Your first meal logged.",
+  "awardFood7Name": "A week on the plate",
+  "awardFood7Line": "Food logged on seven different days.",
+  "awardWater30Name": "Well watered",
+  "awardWater30Line": "Water logged on thirty different days.",
+  "awardFood30Name": "Kitchen habit",
+  "awardFood30Line": "Food logged on thirty different days.",
+  "awardFood100Name": "Fuel keeper",
+  "awardFood100Line": "A hundred days of meals logged.",
+  "awardKm5Name": "First 5K",
+  "awardKm5Line": "Five kilometres of cardio in total.",
+  "awardKm21Name": "Half marathon",
+  "awardKm21Line": "Twenty-one kilometres covered in total.",
+  "awardKm42Name": "Marathon",
+  "awardKm42Line": "A full marathon of distance, piece by piece.",
+  "awardKm100Name": "The hundred",
+  "awardKm100Line": "A hundred kilometres behind you.",
+  "awardKm250Name": "Long road",
+  "awardKm250Line": "Two hundred and fifty kilometres covered.",
+  "awardStreak365Name": "A whole year",
+  "awardStreak365Line": "A streak of 365 days. Few ever get here.",
+  "awardWorkouts500Name": "Five hundred",
+  "awardWorkouts500Line": "Five hundred workouts logged.",
+  "awardWorkouts1000Name": "The thousand",
+  "awardWorkouts1000Line": "A thousand workouts. A life of training.",
+  "awardTonnes1000Name": "A thousand tonnes",
+  "awardTonnes1000Line": "A million kilos lifted across your sets.",
+  "awardHours500Name": "Five hundred hours",
+  "awardHours500Line": "Five hundred hours of training on the clock.",
+  "awardRecords100Name": "Record hunter",
+  "awardRecords100Line": "A hundred personal records broken.",
+  "awardHeavyDayName": "Heavy day",
+  "awardHeavyDayLine": "Ten tonnes moved in a single workout.",
+  "awardEarlyBirdName": "Early bird",
+  "awardEarlyBirdLine": "Twenty-five workouts started before 7 am.",
+  "awardExercises75Name": "Explorer",
+  "awardExercises75Line": "Seventy-five different exercises trained.",
+  "awardSets10000Name": "Ten thousand",
+  "awardSets10000Line": "Ten thousand sets finished, one at a time.",
+  "awardWinterName": "Winter edition",
+  "awardWinterLine": "Five workouts between 20 December and 6 January. Only while winter lasts.",
+  "festiveSetting": "Christmas",
+  "festiveSettingHint": "Snow, a hat and lights until 6 January",
+  "festiveEve": "Christmas Eve",
+  "festiveChristmas": "Christmas Day",
+  "festiveNewYearsEve": "New Year's Eve",
+  "festiveNewYear": "New Year's Day",
+  "festiveKings": "Epiphany",
+  "yearCardTitle": "Your {year}",
+  "@yearCardTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "awardTonnes10Name": "Ten tonnes",
   "awardTonnes10Line": "Ten thousand kilos have gone through your hands.",
   "awardHours100Name": "One hundred hours",
   "awardHours100Line": "A hundred hours under the bar, stopwatch in hand.",
   "awardWonOn": "Earned on {date}",
-  "@awardWonOn": {"placeholders": {"date": {"type": "String"}}},
+  "@awardWonOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "badgeName": "{id, select, gold{Gold} blue{Blue} green{Green} other{Badge}}",
-  "@badgeName": {"placeholders": {"id": {"type": "String"}}},
+  "@badgeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "memberSince": "Since {date}",
-  "@memberSince": {"placeholders": {"date": {"type": "String"}}},
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "levelShort": "Level {n}",
   "levelToNext": "{n, plural, one{1 workout to level {next}} other{{n} workouts to level {next}}}",
-  "@levelToNext": { "placeholders": { "n": { "type": "int" }, "next": { "type": "int" } } },
-  "@levelShort": {"placeholders": {"n": {"type": "int"}}},
+  "@levelToNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "@levelShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "heightCm": "{n} cm",
-  "@heightCm": {"placeholders": {"n": {"type": "int"}}},
+  "@heightCm": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "heatToneName": "{id, select, ember{Ember} green{Green} blue{Blue} mono{Grey} other{Colour}}",
-  "@heatToneName": {"placeholders": {"id": {"type": "String"}}},
+  "@heatToneName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "setsThisWeek": "{n} sets",
-  "@setsThisWeek": {"placeholders": {"n": {"type": "int"}}},
+  "@setsThisWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "weekOfGoal": "{n} of {goal} this week",
-  "@weekOfGoal": {"placeholders": {"n": {"type": "int"}, "goal": {"type": "int"}}},
+  "@weekOfGoal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
   "momentCount": "{n} photos",
-  "@momentCount": {"placeholders": {"n": {"type": "int"}}},
+  "@momentCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "photosSelected": "{n} selected",
   "deletePhotosTitle": "Delete {n} photos?",
-  "@photosSelected": {"placeholders": {"n": {"type": "int"}}},
-  "@deletePhotosTitle": {"placeholders": {"n": {"type": "int"}}},
+  "@photosSelected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@deletePhotosTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "momentsEmptyHint": "Snap the gym, the whiteboard, a plate setup. Anything you want to remember. They stay on the phone and only you see them.",
   "awardStreak100Line": "A hundred days in a row. That is not motivation any more, that is who you are.",
   "coverLabel": "COVER",
@@ -862,7 +1420,16 @@
   "workoutOverview": "This workout",
   "allExercisesShort": "All",
   "setsDoneOf": "{done}/{total} sets",
-  "@setsDoneOf": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@setsDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nowLabel": "Now",
   "deleteWorkout": "Delete workout",
   "deleteWorkoutBody": "This workout and all its sets will be removed from your history.",
@@ -879,6 +1446,8 @@
   "alarmStyleTitle": "When rest ends",
   "alarmStyleLoud": "Always ring",
   "alarmStyleQuiet": "Follow silent mode",
+  "alarmStyleVibrate": "Vibrate only",
+  "alarmStyleHint": "Always ring uses the alarm volume, even on silent. Follow silent mode uses the notification volume and just vibrates when your phone is muted.",
   "suggestedPicks": "Suggested for you",
   "moreOptions": "More options",
   "suggestInWorkouts": "Suggest in quick workouts",
@@ -887,17 +1456,35 @@
   "onbPlaceWhy": "Pick every place you train. We'll only suggest what you can do in each one.",
   "onbPlaceGear": "What do you have there?",
   "distanceCol": "DISTANCE ({unit})",
-  "@distanceCol": {"placeholders": {"unit": {"type": "String"}}},
+  "@distanceCol": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "timeCol": "TIME",
   "timePerSideCol": "TIME / SIDE",
   "timeMinutesTitle": "Time (minutes)",
   "timeSecondsTitle": "Time (seconds)",
   "distanceTitle": "Distance ({unit})",
-  "@distanceTitle": {"placeholders": {"unit": {"type": "String"}}},
+  "@distanceTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "holdLabel": "Hold",
   "stopLabel": "Stop",
   "startHold": "Start · {time}",
-  "@startHold": {"placeholders": {"time": {"type": "String"}}},
+  "@startHold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "exerciseTypeLabel": "Log by",
   "typeReps": "Reps & weight",
   "typeTime": "Time",
@@ -929,17 +1516,35 @@
   "shareWeek": "Share my week",
   "shareWeekHint": "All your routines and the day each one is on.",
   "shareMessage": "{name}: open the file with EnoGym to add it.",
-  "@shareMessage": {"placeholders": {"name": {"type": "String"}}},
+  "@shareMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "importRoutines": "Import routines",
   "importPasteHint": "Paste a routine here: one shared from EnoGym, an AI answer, JSON or CSV.",
   "pasteAction": "Paste",
   "routineCount": "{n, plural, one{1 routine} other{{n} routines}}",
-  "@routineCount": {"placeholders": {"n": {"type": "int"}}},
+  "@routineCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "useTheirSchedule": "Also use its weekly schedule",
   "useTheirScheduleHint": "The days it brings replace what you have planned on them.",
   "addToMyRoutines": "Add to my routines",
   "routinesAdded": "{n, plural, one{1 routine added} other{{n} routines added}}",
-  "@routinesAdded": {"placeholders": {"n": {"type": "int"}}},
+  "@routinesAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "nothingToImport": "Nothing here EnoGym can import",
   "aiStepCopy": "Copy the request. It carries your exercise list and the format EnoGym reads.",
   "aiStepAsk": "Paste it into any AI and say what you want: days per week, goal, how many weeks.",
@@ -952,17 +1557,41 @@
   "shareAsFile": "Share as a file",
   "recoveryTab": "Recovery",
   "recoveryOverall": "Body {pct}% recovered",
-  "@recoveryOverall": {"placeholders": {"pct": {"type": "int"}}},
+  "@recoveryOverall": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryAllFresh": "Everything is recovered. Good day to train anything.",
   "recoveryStill": "Still recovering: {muscles}",
-  "@recoveryStill": {"placeholders": {"muscles": {"type": "String"}}},
+  "@recoveryStill": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
   "recoveryTired": "Fatigued",
   "recoveryFresh": "Fresh",
   "recoveryHint": "Tap a muscle to see how recovered it is. Recent sets weigh more, and harder ones (by RPE) more still.",
   "recoveryPct": "{pct}% recovered",
-  "@recoveryPct": {"placeholders": {"pct": {"type": "int"}}},
+  "@recoveryPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "readyInHours": "ready in ~{h} h",
-  "@readyInHours": {"placeholders": {"h": {"type": "int"}}},
+  "@readyInHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
   "tplAbcd": "Four days: chest and triceps, back and biceps, legs, shoulders and abs.",
   "tplAbcde": "Five days, one muscle group each: chest, back, legs, shoulders, arms.",
   "elapsedCaps": "ELAPSED",
@@ -976,7 +1605,13 @@
   "liveResume": "Resume",
   "liveNext": "Next",
   "liveUpNext": "Up next: {name}",
-  "@liveUpNext": {"placeholders": {"name": {"type": "String"}}},
+  "@liveUpNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "stickerOpen": "Share on a photo",
   "stickerNoPhoto": "No photo",
   "stickerWorkout": "Workout",
@@ -984,10 +1619,21 @@
   "stickerDate": "Date",
   "stickerHint": "Drag to move it, pinch to resize or turn it",
   "stickerSaved": "Saved to your gallery",
+  "stickerAnimated": "Animated",
+  "stickerMakingVideo": "Making the video…",
+  "stickerVideoSaved": "Video saved to your gallery",
+  "stickerMotionDraw": "Trace",
+  "stickerMotionComet": "Comet",
   "stickerWeek": "This week",
   "getReady": "Get ready",
   "sideOfTwo": "Side {n} of 2",
-  "@sideOfTwo": {"placeholders": {"n": {"type": "String"}}},
+  "@sideOfTwo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "switchSides": "Switch sides",
   "stickerGallery": "Gallery",
   "stickerCamera": "Camera",
@@ -999,21 +1645,29 @@
   "radarEmpty": "Train a few days to see your balance",
   "radarBalanced": "Good balance so far",
   "radarFocus": "Needs more: {list}",
-  "@radarFocus": {"placeholders": {"list": {"type": "String"}}},
+  "@radarFocus": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "countdownReady": "Get ready",
   "countdownSkip": "Tap to start now",
   "countdownSetting": "Countdown before starting",
   "effortSetting": "Log effort per set",
   "effortHint": "RPE: 10 means nothing left, 8 means two reps to spare. RIR counts the reps you had left. When a set has it, the estimated 1RM uses the RPE chart.",
   "rirHint": "0 is nothing left in the tank, 2 is two reps to spare.",
-  "remainingRepsTitle": "How many more reps with good form?",
-  "remainingRepsUnit": "reps",
-  "remainingRepsHint": "Choose 0 if your last rep was all you had.",
-  "effortDisplayHint": "For exercises counted in reps, enter how many you had left. This setting chooses how effort scores are displayed.",
   "addWeekWidget": "Add week widget",
   "gamificationSetting": "Medals and levels",
   "repCount": "{n, plural, one{{n} rep} other{{n} reps}}",
-  "@repCount": {"placeholders": {"n": {"type": "int"}}},
+  "@repCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "prBestSet": "Best set",
   "weekStartSetting": "Week starts on",
   "streakByGoalSetting": "Streak by weekly goal",
@@ -1021,12 +1675,24 @@
   "saveToRoutine": "SAVE CHANGES TO ROUTINE",
   "routineUpdated": "Routine updated",
   "saveChangesTitle": "Save changes to {name}?",
-  "@saveChangesTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@saveChangesTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "saveChangesBody": "Next time you start it, the routine will have these changes.",
   "routineOrderChanged": "New exercise order",
   "mineOnly": "Created by you",
   "createNamed": "Not here? Create “{name}”",
-  "@createNamed": {"placeholders": {"name": {"type": "String"}}},
+  "@createNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "orStartWith": "Or start with",
   "warmupFocus": "Warm-up",
   "warmupFocusHint": "Mobility and activation, with or without kit",
@@ -1041,9 +1707,21 @@
   "stepsSettingHint": "Today's steps on Home",
   "stepsToday": "Steps today",
   "stepsOfGoal": "of {goal}",
-  "@stepsOfGoal": { "placeholders": { "goal": { "type": "String" } } },
+  "@stepsOfGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "stepsTodayCount": "{count} steps today",
-  "@stepsTodayCount": { "placeholders": { "count": { "type": "String" } } },
+  "@stepsTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "stepsGoal": "Daily step goal",
   "stepsNoAccess": "No access to your steps",
   "stepsGrant": "Tap to allow it in Health Connect",
@@ -1054,7 +1732,13 @@
   "routineDoneToday": "Done for today · nice work",
   "trainAgain": "Train again",
   "lastDoneAgo": "{n, plural, =0{Done today} one{Done yesterday} other{{n} days ago}}",
-  "@lastDoneAgo": {"placeholders": {"n": {"type": "int"}}},
+  "@lastDoneAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "archivedFilter": "Archived",
   "archiveExercise": "Archive exercise",
   "restoreExercise": "Restore",
@@ -1072,7 +1756,16 @@
   "multiPlanSetting": "Several routines a day",
   "multiPlanHint": "Tap every routine for this day. They go in the order you add them.",
   "routineOfDay": "{n} of {total} today",
-  "@routineOfDay": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@routineOfDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nextToday": "Next today",
   "planAboutMe": "About me:",
   "planBody": "{sex}, {age} years old, {height} tall, {weight}.",
@@ -1081,13 +1774,46 @@
   "planHistory": "{n, plural, one{1 workout logged in the last 30 days.} other{{n} workouts logged in the last 30 days.}}",
   "planBestLifts": "Best recent sets",
   "planAskFirst": "If you don’t know my goal (strength, muscle, fat loss or general fitness) or how long each session can last, ask me first in one short message. Once you have it, answer with JSON only.",
-  "@planBody": {"placeholders": {"sex": {"type": "String"}, "age": {"type": "int"}, "height": {"type": "String"}, "weight": {"type": "String"}}},
-  "@planDays": {"placeholders": {"n": {"type": "int"}}},
-  "@planHistory": {"placeholders": {"n": {"type": "int"}}},
+  "@planBody": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      },
+      "height": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@planDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planHistory": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "backToTop": "Back to top",
   "deleteExerciseTitle": "Delete this exercise?",
   "deleteExerciseBody": "\"{name}\" will be removed from your library and routines. Your past sets are kept.",
-  "@deleteExerciseBody": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteExerciseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "exportForStravaHint": "Upload it in a browser at strava.com/upload/select (the Strava app can't import files). It shows up as a Weight Training with your sets.",
   "manualStartTime": "Start time",
   "manualDuration": "Duration",
@@ -1106,34 +1832,88 @@
   "groupUngroup": "Remove group, keep routines",
   "groupDeleteAll": "Delete group and routines",
   "groupDeleteTitle": "Delete “{name}”?",
-  "@groupDeleteTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@groupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "groupDeleteBody": "{count} will be deleted. Your workout history is kept.",
-  "@groupDeleteBody": {"placeholders": {"count": {"type": "String"}}},
+  "@groupDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "tplRr": "The r/bodyweightfitness classic: full body three days a week. Move up a step when it gets easy.",
   "levelUpKicker": "NEXT STEP",
   "levelUpBody": "3×{reps} on {name} two workouts in a row. Ready for the next step?",
-  "@levelUpBody": {"placeholders": {"reps": {"type": "int"}, "name": {"type": "String"}}},
+  "@levelUpBody": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "levelUpSwap": "Swap it in {routine}",
-  "@levelUpSwap": {"placeholders": {"routine": {"type": "String"}}},
+  "@levelUpSwap": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "levelUpSee": "See how it's done",
   "levelUpLater": "Not now",
   "levelUpStay": "Keep this one",
   "levelUpSwapped": "{name} is now in {routine}",
-  "@levelUpSwapped": {"placeholders": {"name": {"type": "String"}, "routine": {"type": "String"}}},
+  "@levelUpSwapped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "levelUpStayed": "No more step-up tips for this one",
   "levelHintsSetting": "Suggest the next step",
   "heatmapLabelsSetting": "Days and months on the activity map",
   "rmPercent": "PERCENTAGE",
   "rmAtPercent": "{pct} of your max",
-  "@rmAtPercent": {"placeholders": {"pct": {"type": "String"}}},
+  "@rmAtPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "copyWorkout": "Copy as text",
   "goalSet": "Set a goal",
   "goalTargetReps": "TARGET REPS",
   "goalToGo": "{value} to go",
-  "@goalToGo": {"placeholders": {"value": {"type": "String"}}},
+  "@goalToGo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "goalReached": "Goal reached",
   "goalDaysLeft": "{n, plural, one{1 day left} other{{n} days left}}",
-  "@goalDaysLeft": {"placeholders": {"n": {"type": "int"}}},
+  "@goalDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "goalOverdue": "Past the date",
   "goalDeadline": "DEADLINE",
   "goalNoDeadline": "No deadline",
@@ -1142,10 +1922,22 @@
   "aliasesLabel": "Also called (optional)",
   "aliasesHint": "Other names, separated by commas",
   "alsoCalled": "Also: {names}",
-  "@alsoCalled": {"placeholders": {"names": {"type": "String"}}},
+  "@alsoCalled": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "addToRoutine": "Add to routine",
   "inRoutines": "{n, plural, =0{Not in any routine yet} one{In 1 routine} other{In {n} routines}}",
-  "@inRoutines": {"placeholders": {"n": {"type": "int"}}},
+  "@inRoutines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alreadyInRoutine": "Already in it",
   "restInRoutine": "Rest in this routine",
   "restInRoutineHint": "Same as the exercise",
@@ -1153,10 +1945,22 @@
   "swapExercise": "Swap exercise",
   "swapShort": "Swap",
   "swapHint": "Instead of {name}, only for today. When you finish, you can keep it in the routine.",
-  "@swapHint": {"placeholders": {"name": {"type": "String"}}},
+  "@swapHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "swapKeepsDone": "The sets you already did stay logged; the new one picks up the rest.",
   "swapSameMuscle": "Same muscle · {muscle}",
-  "@swapSameMuscle": {"placeholders": {"muscle": {"type": "String"}}},
+  "@swapSameMuscle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
   "swapDoneBefore": "Done before",
   "multiPlanSettingHint": "More than one routine on the same weekday",
   "levelHintsHint": "Suggests the harder version",
@@ -1213,7 +2017,13 @@
   "nfcRetry": "Try again",
   "raceTitle": "Against your last session",
   "raceSince": "Compared with {date}",
-  "@raceSince": {"placeholders": {"date": {"type": "String"}}},
+  "@raceSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "raceAhead": "You're ahead",
   "raceBehind": "Still catching up",
   "raceEven": "Neck and neck",
@@ -1224,7 +2034,16 @@
   "placeTapToUse": "tap to train here",
   "intervalDays": "days",
   "goalDaysShort": "{done}/{target} days",
-  "@goalDaysShort": {"placeholders": {"done": {"type": "int"}, "target": {"type": "int"}}},
+  "@goalDaysShort": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "toolNameRpe": "RPE load",
   "toolTitleRpe": "Load by RPE",
   "toolDescRpe": "Weight for the effort you want",
@@ -1232,18 +2051,39 @@
   "toolTitleDots": "Strength level (DOTS)",
   "toolDescDots": "Your strength for your bodyweight",
   "rpeResultHint": "For {reps} reps at RPE {rpe}",
-  "@rpeResultHint": {"placeholders": {"reps": {"type": "int"}, "rpe": {"type": "String"}}},
+  "@rpeResultHint": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "rpe": {
+        "type": "String"
+      }
+    }
+  },
   "rpeYourSet": "A set you just did",
   "rpeGoal": "What you want to do",
   "rpeOneRmLine": "Estimated 1RM: {value}",
-  "@rpeOneRmLine": {"placeholders": {"value": {"type": "String"}}},
+  "@rpeOneRmLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "rpeExplain": "RPE 10 means you couldn’t do one more; 8 means you had two left.",
   "dotsBestLifts": "Your best lifts",
   "dotsSquat": "SQUAT",
   "dotsBench": "BENCH PRESS",
   "dotsDeadlift": "DEADLIFT",
   "dotsTotalLine": "Total: {value}",
-  "@dotsTotalLine": {"placeholders": {"value": {"type": "String"}}},
+  "@dotsTotalLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "dotsExplain": "Compares your strength with anyone’s, whatever they weigh. Use your best single rep, or your estimated 1RM.",
   "dotsLevel0": "Beginner",
   "dotsLevel1": "Intermediate",
@@ -1259,7 +2099,13 @@
   "toolDescFfmi": "How much muscle for your height",
   "ffmiBodyFat": "BODY FAT",
   "ffmiLeanLine": "Lean mass: {value}",
-  "@ffmiLeanLine": {"placeholders": {"value": {"type": "String"}}},
+  "@ffmiLeanLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "ffmiExplain": "Like BMI, but without the fat: it only counts your lean mass. Adjusted to your height so tall and short people compare fairly.",
   "ffmiLevel0": "Below average",
   "ffmiLevel1": "Average",
@@ -1271,6 +2117,9 @@
   "effortRowHint": "Log RPE or RIR on each set",
   "countdownHint": "3, 2, 1 before the first set",
   "keepScreenOnHint": "The screen stays on while you train",
+  "librePodsHrmSetting": "Control AirPods heart rate with LibrePods",
+  "librePodsHrmHint": "Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end",
+  "librePodsHrmMissing": "LibrePods isn't installed, so this does nothing yet",
   "demoSizeRowHint": "The exercise drawing during the workout",
   "demoLoopRowHint": "Whether the animation repeats or stops",
   "trainReminderRowHint": "A nudge on the days you train",
@@ -1282,15 +2131,39 @@
   "prBestWorkout": "Best workout",
   "mergeExercise": "Merge",
   "mergeExerciseInto": "Merge {name} into…",
-  "@mergeExerciseInto": {"placeholders": {"name": {"type": "String"}}},
+  "@mergeExerciseInto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mergeExerciseTitle": "Merge exercises?",
   "mergeExerciseBody": "All the history of \"{from}\" moves to \"{to}\". \"{from}\" stays in your library. This can't be undone.",
-  "@mergeExerciseBody": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@mergeExerciseBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "mergedToast": "History merged",
   "nutrition": "Nutrition",
   "nutritionHomeEmpty": "Water, protein and calories",
   "nutritionHomeDetail": "{energy} · {protein} g protein",
-  "@nutritionHomeDetail": {"placeholders": {"energy": {"type": "String"}, "protein": {"type": "int"}}},
+  "@nutritionHomeDetail": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
   "nutritionToday": "Today",
   "nutritionYesterday": "Yesterday",
   "nutritionGoals": "Daily goals",
@@ -1305,7 +2178,13 @@
   "addSupplement": "New supplement",
   "supplementNameHint": "Creatine, vitamin D…",
   "removeSupplementTitle": "Remove {name}?",
-  "@removeSupplementTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@removeSupplementTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "removeSupplementBody": "The days you marked it as taken go with it.",
   "suppCreatine": "Creatine",
   "suppVitaminD": "Vitamin D",
@@ -1326,7 +2205,13 @@
   "cutoutTry": "Cut out",
   "cutoutKeep": "Whole photo",
   "deleteFoodTitle": "Delete {name}?",
-  "@deleteFoodTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteFoodTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "deleteFoodBody": "It leaves your foods. What you already logged stays.",
   "mealBreakfast": "Breakfast",
   "mealLunch": "Lunch",
@@ -1334,23 +2219,47 @@
   "mealSnacks": "Snacks",
   "nothingLogged": "Nothing logged yet.",
   "addToMeal": "Add to {meal}",
-  "@addToMeal": {"placeholders": {"meal": {"type": "String"}}},
+  "@addToMeal": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "quickAdd": "Quick add",
   "quickAddHint": "Just the numbers, without saving a food.",
   "quickAddName": "What was it? (optional)",
   "logFood": "Add",
   "loggedToast": "Added to {meal}",
-  "@loggedToast": {"placeholders": {"meal": {"type": "String"}}},
+  "@loggedToast": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "entryRemoved": "Removed",
   "goalsFromProfile": "Calculate from my profile",
   "goalsFromProfileHint": "Calories from your profile, 1.8 g of protein and 35 ml of water per kg of bodyweight.",
   "kcalEaten": "Eaten",
   "kcalRemaining": "Remaining",
   "waterTapHint": "Tap the glass: + {amount}",
-  "@waterTapHint": {"placeholders": {"amount": {"type": "String"}}},
+  "@waterTapHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "shakeEmpty": "Tap to pick your shake",
   "shakeTapHint": "Tap: + {name}",
-  "@shakeTapHint": {"placeholders": {"name": {"type": "String"}}},
+  "@shakeTapHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "shakePick": "Your shake",
   "shakePickHint": "Tap the shaker and it gets logged in one go.",
   "proteinLetter": "P",
@@ -1360,10 +2269,22 @@
   "addBurnedHint": "Your goal already counts your usual activity. Turn this on only if you set yourself as sedentary: it adds what each workout burns on top of resting.",
   "amountLabel": "Amount",
   "amountIn": "Amount ({unit})",
-  "@amountIn": {"placeholders": {"unit": {"type": "String"}}},
+  "@amountIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "bodyweightLabel": "Bodyweight",
   "copiedMealToast": "{count, plural, one{1 food copied} other{{count} foods copied}}",
-  "@copiedMealToast": {"placeholders": {"count": {"type": "int"}}},
+  "@copiedMealToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteSavedMealBody": "What you already logged stays as it is.",
   "fiberLabel": "Fiber",
   "sugarLabel": "Sugar",
@@ -1373,28 +2294,91 @@
   "mealOptions": "Meal options",
   "moreNutrients": "Fiber, sugar and sodium",
   "ofGoal": "of {goal} {unit}",
-  "@ofGoal": {"placeholders": {"goal": {"type": "int"}, "unit": {"type": "String"}}},
+  "@ofGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "per100": "per 100 {unit}",
-  "@per100": {"placeholders": {"unit": {"type": "String"}}},
+  "@per100": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "perServingShort": "per serving",
   "foodCategory": "CATEGORY",
   "portionUnit": "{count, plural, one{1 piece} other{{count} pieces}}",
-  "@portionUnit": {"placeholders": {"count": {"type": "int"}}},
+  "@portionUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "portionSlice": "{count, plural, one{1 slice} other{{count} slices}}",
-  "@portionSlice": {"placeholders": {"count": {"type": "int"}}},
+  "@portionSlice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "portionScoop": "{count, plural, one{1 scoop} other{{count} scoops}}",
-  "@portionScoop": {"placeholders": {"count": {"type": "int"}}},
+  "@portionScoop": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "portionTbsp": "{count, plural, one{1 tbsp} other{{count} tbsp}}",
-  "@portionTbsp": {"placeholders": {"count": {"type": "int"}}},
+  "@portionTbsp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "portionTsp": "{count, plural, one{1 tsp} other{{count} tsp}}",
-  "@portionTsp": {"placeholders": {"count": {"type": "int"}}},
+  "@portionTsp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "portionCup": "{count, plural, one{1 cup} other{{count} cups}}",
-  "@portionCup": {"placeholders": {"count": {"type": "int"}}},
+  "@portionCup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "portionGlass": "{count, plural, one{1 glass} other{{count} glasses}}",
-  "@portionGlass": {"placeholders": {"count": {"type": "int"}}},
+  "@portionGlass": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "recentFoods": "Recent",
   "recipeItems": "{count, plural, one{1 food} other{{count} foods}}",
-  "@recipeItems": {"placeholders": {"count": {"type": "int"}}},
+  "@recipeItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "renameLabel": "Rename",
   "repeatFrom": "Repeat from",
   "repeatNone": "Nothing logged for this meal on other days yet.",
@@ -1409,7 +2393,13 @@
   "searchFoodsHint": "Search foods",
   "searchFoodsEmpty": "Search over 500 foods with photos, or add your own.",
   "searchFoodsNone": "Nothing found for \"{query}\". Create it as your own food.",
-  "@searchFoodsNone": {"placeholders": {"query": {"type": "String"}}},
+  "@searchFoodsNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "servingWeight": "GRAMS",
   "weekAverage": "This week",
   "weekAvgEnergy": "Daily average",
@@ -1417,24 +2407,69 @@
   "weekEnergyOnTarget": "Calories on target",
   "weekProteinOnTarget": "Protein on target",
   "weekProteinAvg": "{grams} g protein a day",
-  "@weekProteinAvg": {"placeholders": {"grams": {"type": "int"}}},
+  "@weekProteinAvg": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
   "weekDaysOnTarget": "{met} of {days} days on target",
-  "@weekDaysOnTarget": {"placeholders": {"met": {"type": "int"}, "days": {"type": "int"}}},
+  "@weekDaysOnTarget": {
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "weekLoggedDays": "{count, plural, one{1 day logged} other{{count} days logged}}",
-  "@weekLoggedDays": {"placeholders": {"count": {"type": "int"}}},
+  "@weekLoggedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "weekNoData": "Nothing logged yet",
   "weekOnTargetHint": "On target: calories within 10% of the goal and at least 90% of the protein.",
   "weightGoalLabel": "Goal weight",
   "weightGoalTitle": "Goal weight ({unit})",
-  "@weightGoalTitle": {"placeholders": {"unit": {"type": "String"}}},
+  "@weightGoalTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "weightGoalLine": "Goal {weight}",
-  "@weightGoalLine": {"placeholders": {"weight": {"type": "String"}}},
+  "@weightGoalLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "weightGoalNone": "Hold to set a goal",
   "weightGoalReached": "Goal reached",
   "weightToLose": "{weight} to lose",
-  "@weightToLose": {"placeholders": {"weight": {"type": "String"}}},
+  "@weightToLose": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "weightToGain": "{weight} to gain",
-  "@weightToGain": {"placeholders": {"weight": {"type": "String"}}},
+  "@weightToGain": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "aminoHis": "histidine",
   "aminoIle": "isoleucine",
   "aminoLeu": "leucine",
@@ -1453,15 +2488,36 @@
   "qualityNoDataHint": "Log foods from the database to see your amino acids.",
   "qualityAllCovered": "All nine essential amino acids are covered.",
   "qualityLimiting": "Short on {amino}. Pair it with foods rich in it.",
-  "@qualityLimiting": {"placeholders": {"amino": {"type": "String"}}},
+  "@qualityLimiting": {
+    "placeholders": {
+      "amino": {
+        "type": "String"
+      }
+    }
+  },
   "qualityCoverage": "Based on {pct}% of your protein: your own foods have no amino acid data.",
-  "@qualityCoverage": {"placeholders": {"pct": {"type": "int"}}},
+  "@qualityCoverage": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "fatTypes": "Fat types",
   "fatSaturated": "Saturated",
   "fatMono": "Mono",
   "fatPoly": "Poly",
   "satLimitLine": "Saturated {grams} g of {limit} g max (10% of calories)",
-  "@satLimitLine": {"placeholders": {"grams": {"type": "String"}, "limit": {"type": "int"}}},
+  "@satLimitLine": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "sugarSodium": "Sugar and sodium",
   "shakeCard": "Protein shake",
   "mealOther": "Meal",
@@ -1486,14 +2542,35 @@
   "prepAddIngredient": "Add ingredient",
   "prepCookedWeight": "COOKED WEIGHT",
   "prepCookedHint": "Weigh the pot once cooked for exact numbers. Empty uses the raw total ({grams} g).",
-  "@prepCookedHint": {"placeholders": {"grams": {"type": "String"}}},
+  "@prepCookedHint": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
   "prepNeedWeight": "Add the cooked weight: some ingredients have no grams.",
   "prepLeftOf": "{left} left of {total}",
-  "@prepLeftOf": {"placeholders": {"left": {"type": "String"}, "total": {"type": "String"}}},
+  "@prepLeftOf": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "prepOfWhatsLeft": "% of what is left",
   "prepAll": "All",
   "prepLogAmount": "Log {grams}",
-  "@prepLogAmount": {"placeholders": {"grams": {"type": "String"}}},
+  "@prepLogAmount": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
   "prepWeighLeft": "Weigh what is left",
   "prepFinished": "This batch is finished.",
   "approxValues": "Approximate",
@@ -1501,15 +2578,36 @@
   "editValuesHint": "Only changes this entry. To fix the food for next time, edit it from My foods.",
   "editLibraryHint": "Saved as your own food, with the same photo",
   "per100Line": "{energy} per 100 {unit}",
-  "@per100Line": {"placeholders": {"energy": {"type": "String"}, "unit": {"type": "String"}}},
+  "@per100Line": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "rawLabel": "Raw",
   "cookedLabel": "Cooked",
   "rawHint": "Weight before cooking",
   "cookedHint": "Weight once cooked (×{factor} the raw weight)",
-  "@cookedHint": {"placeholders": {"factor": {"type": "String"}}},
+  "@cookedHint": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
   "servingsUnit": "servings",
   "logAmount": "Log · {energy}",
-  "@logAmount": {"placeholders": {"energy": {"type": "String"}}},
+  "@logAmount": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
   "catFruit": "Fruit",
   "catVeg": "Veggies",
   "catMeat": "Meat",
@@ -1533,14 +2631,32 @@
   "energySplit": "Where the calories come from",
   "typicalServing": "Typical serving",
   "cookedYieldLine": "Weighs {factor}× its raw weight",
-  "@cookedYieldLine": {"placeholders": {"factor": {"type": "String"}}},
+  "@cookedYieldLine": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
   "readyDishes": "Dishes",
   "weightLastLine": "Last weigh-in {weight}",
-  "@weightLastLine": {"placeholders": {"weight": {"type": "String"}}},
+  "@weightLastLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "proteinAnimalShort": "Animal",
   "proteinPlantShort": "Plant",
   "kcalFromMacros": "These macros add up to about {value}",
-  "@kcalFromMacros": {"placeholders": {"value": {"type": "String"}}},
+  "@kcalFromMacros": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "useValue": "Use",
   "suppRowHint": "Tap to mark · hold for details",
   "suppPhoto": "Photo",
@@ -1548,22 +2664,46 @@
   "suppDoseHint": "5 g, 2 capsules…",
   "suppRemind": "Remind me",
   "mealPlanDefault": "Plan {n}",
-  "@mealPlanDefault": {"placeholders": {"n": {"type": "int"}}},
+  "@mealPlanDefault": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "mealPlansTitle": "Meal plans",
   "mealPlanNew": "New plan",
   "fromPlan": "From {name}",
-  "@fromPlan": {"placeholders": {"name": {"type": "String"}}},
+  "@fromPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "logPlan": "Log",
   "planFromDay": "Copy this day",
   "planNewHint": "Plan your days like your routines, then log a whole meal with one tap.",
   "planLogDay": "Log the empty meals",
   "planLogged": "{n, plural, one{1 food logged} other{{n} foods logged}}",
-  "@planLogged": {"placeholders": {"n": {"type": "int"}}},
+  "@planLogged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "planNoPlan": "No plan",
   "planWeekHint": "Tap a day to give it a plan.",
   "planDuplicate": "Duplicate",
   "planDeleteTitle": "Delete {name}?",
-  "@planDeleteTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@planDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planDeleteBody": "Your logged days stay as they are.",
   "sectionBeta": "Beta",
   "nutritionBeta": "Nutrition",
@@ -1577,13 +2717,28 @@
   "nutritionAboutLocalTitle": "Everything on your phone",
   "nutritionAboutLocal": "More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of EnoGym.",
   "nutritionAboutBetaTitle": "Still in beta",
+  "nutritionAboutIdeasTitle": "Ideas and suggestions",
   "nutritionAboutBeta": "If you miss something, suggest it on GitHub. Just not scanning or a bigger food database: besides your privacy, it would make the app much heavier. Don't need Nutrition? Turn it off in Settings and your data stays.",
   "nutritionAboutSuggest": "Suggest an idea",
+  "betaAboutTitle": "About the beta",
+  "betaAboutWhyTitle": "Why they are in beta",
+  "betaAboutWhy": "Routes and Recovery already work, but they are young. Some screens and details may still change while they get polished.",
+  "betaAboutDataTitle": "Your data is safe",
+  "betaAboutData": "What you log here is saved like the rest and goes into your backup. Turning a beta off only hides it: your data stays.",
+  "betaAboutNextTitle": "What comes next",
+  "betaAboutNext": "They get better with each version, partly thanks to what you tell me. When they feel finished they leave beta, just like Nutrition did.",
+  "betaAboutIdeas": "Found something odd or miss a feature? Tell me on GitHub and it goes on the list.",
   "nutritionAboutOk": "Got it",
   "planShare": "Share",
   "planImport": "Import a plan",
   "planImported": "{n, plural, one{1 plan imported} other{{n} plans imported}}",
-  "@planImported": {"placeholders": {"n": {"type": "int"}}},
+  "@planImported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "planImportNone": "That file has no meal plans.",
   "planMoveUp": "Move up",
   "planMoveDown": "Move down",
@@ -1594,23 +2749,53 @@
   "cutoutReset": "Back to automatic",
   "cutoutByHand": "Cut out by hand",
   "notifSuppTitleFor": "Time to take: {names}",
-  "@notifSuppTitleFor": {"placeholders": {"names": {"type": "String"}}},
+  "@notifSuppTitleFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "notifSuppTap": "Tick it off in EnoGym once you've taken it.",
   "suppNoneToday": "Nothing to take today.",
   "suppOtherDays": "Other days",
   "suppEveryN": "{n, plural, one{Every day} other{Every {n} days}}",
-  "@suppEveryN": {"placeholders": {"n": {"type": "int"}}},
+  "@suppEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppDaily": "Every day",
   "suppFromDate": "from {date}",
-  "@suppFromDate": {"placeholders": {"date": {"type": "String"}}},
+  "@suppFromDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "suppUntilDate": "until {date}",
-  "@suppUntilDate": {"placeholders": {"date": {"type": "String"}}},
+  "@suppUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "suppSomeDays": "Some days",
   "suppEveryShort": "Every X days",
   "suppWhen": "When",
   "suppEveryLead": "Every",
   "suppEveryTail": "{n, plural, one{day} other{days}}",
-  "@suppEveryTail": {"placeholders": {"n": {"type": "int"}}},
+  "@suppEveryTail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppStarts": "Starts",
   "suppEnds": "Ends",
   "suppTomorrow": "Tomorrow",
@@ -1620,7 +2805,13 @@
   "suppOneMonth": "In 1 month",
   "planPickHint": "Pick the plan for this day, or make a new one.",
   "planSetForDay": "Plan set for {day}",
-  "@planSetForDay": {"placeholders": {"day": {"type": "String"}}},
+  "@planSetForDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "planSaved": "Plan saved",
   "planDiscardTitle": "Discard changes?",
   "planDiscardBody": "What you changed won't be saved.",
@@ -1645,7 +2836,16 @@
   "dishNeedsItems": "Add at least one ingredient",
   "suppHistory": "Last 14 days",
   "suppTakenOf": "{n} of {total} taken",
-  "@suppTakenOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@suppTakenOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "suppNoReminder": "No reminder",
   "suppMarkTaken": "Mark as taken",
   "suppUnmark": "Unmark",
@@ -1654,16 +2854,34 @@
   "mealClear": "Clear meal",
   "mealCleared": "Meal cleared",
   "movedMealToast": "{count, plural, one{1 food moved} other{{count} foods moved}}",
-  "@movedMealToast": {"placeholders": {"count": {"type": "int"}}},
+  "@movedMealToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "repeatWholeDay": "Repeat the whole day",
   "createFoodNamed": "Create “{name}”",
-  "@createFoodNamed": {"placeholders": {"name": {"type": "String"}}},
+  "@createFoodNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "entryDay": "Day",
   "movedToDay": "Moved",
   "favFoodsHint": "Tap ☆ on a food",
   "favFoodsEmpty": "Tap the star on any food to keep it here, one tap away.",
   "savedMealsCount": "{count, plural, one{1 meal} other{{count} meals}}",
-  "@savedMealsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@savedMealsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "savedMealsEmpty": "Save a meal from its ••• menu, or build your own dish.",
   "sugarLimitLabel": "Sugar limit",
   "sodiumLimitLabel": "Sodium limit",
@@ -1679,7 +2897,16 @@
   "rotationHint": "Next up is whatever follows your last workout, whatever the day.",
   "rotationEmpty": "Add your routines in the order you’ll do them: A, B, C…",
   "rotationProgress": "{done} of {total} done this round",
-  "@rotationProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@rotationProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "rotationNext": "Next",
   "rotationAdd": "Add routines",
   "rotationPickHint": "They go in the order you tap them.",
@@ -1688,7 +2915,16 @@
   "rotationMakeNext": "Make it the next one",
   "rotationRemove": "Remove from rotation",
   "rotationPlace": "{n} of {total} in the rotation",
-  "@rotationPlace": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@rotationPlace": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "moveToDay": "Move to another day",
   "moveToDayHint": "Just this once; your weekly plan stays the same.",
   "movedToast": "Workout moved",
@@ -1698,10 +2934,22 @@
   "untrainedRecent": "Recent",
   "untrainedLong": "Long ago",
   "untrainedWaiting": "Waiting the longest: {list}",
-  "@untrainedWaiting": {"placeholders": {"list": {"type": "String"}}},
+  "@untrainedWaiting": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "untrainedAllRecent": "Every muscle got work this week. Nice.",
   "trainedAgo": "{n, plural, =0{Trained today} =1{Trained yesterday} other{{n} days ago}}",
-  "@trainedAgo": {"placeholders": {"n": {"type": "int"}}},
+  "@trainedAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "neverTrained": "Not trained yet",
   "layoutSetting": "Workout layout",
   "layoutCards": "Cards",
@@ -1714,6 +2962,7 @@
   "moveUp": "Move up",
   "moveDown": "Move down",
   "widgetNutritionOff": "Turn on Nutrition in Settings › Beta to use this widget.",
+  "widgetNutritionOffHome": "Turn on Nutrition in Settings › Home to use this widget.",
   "widgetPickShake": "Pick your shake",
   "heatRangeSetting": "Activity calendar",
   "heatRangeWeeks": "12 weeks",
@@ -1733,14 +2982,26 @@
   "pdfStatDays": "DAYS / WEEK",
   "pdfStatMinutes": "MIN / WORKOUT",
   "pdfMinutes": "≈ {n} min",
-  "@pdfMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "@pdfMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "workoutNotesTitle": "Exercise notes",
   "workoutNoteEvery": "Every time",
   "workoutNoteNext": "Next time",
   "workoutNoteEveryHint": "Shows each time you do this exercise. Good for seat or pulley settings.",
   "workoutNoteNextHint": "Shows the next time only, then goes away.",
   "workoutNoteFromLast": "From last time · {date}",
-  "@workoutNoteFromLast": {"placeholders": {"date": {"type": "String"}}},
+  "@workoutNoteFromLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "workoutNoteHint": "Seat in hole 2, pulley at 19…",
   "notePinWorkout": "Show during workouts",
   "assistedSetting": "Assisted machine",
@@ -1749,18 +3010,42 @@
   "trainAgainLabel": "Haven’t trained yet? Remind me again",
   "trainAgainOff": "No",
   "trainAgainAfter": "+{n} h",
-  "@trainAgainAfter": {"placeholders": {"n": {"type": "int"}}},
+  "@trainAgainAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "trainAgainHint": "Just once, and only if you haven’t logged a workout that day.",
   "notifTrainAgainBody": "There’s still time to train today.",
   "nextDeload": "lighter: {n} workouts in a row without every rep",
-  "@nextDeload": {"placeholders": {"n": {"type": "int"}}},
+  "@nextDeload": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "historyTitle": "History",
   "historyWorkouts": "{n, plural, one{1 WORKOUT} other{{n} WORKOUTS}}",
-  "@historyWorkouts": {"placeholders": {"n": {"type": "int"}}},
+  "@historyWorkouts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "historyEmpty": "No workouts this month",
   "historyEmptyHint": "Swipe sideways or use the arrows to see other months.",
   "historyMore": "+{n} more",
-  "@historyMore": {"placeholders": {"n": {"type": "int"}}},
+  "@historyMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "stopwatch": "Stopwatch",
   "proteinSource": "Protein source",
   "proteinMixedShort": "Mixed",
@@ -1774,7 +3059,13 @@
   "kcalNeedsData": "Add distance and time to estimate the calories",
   "kcalHowEstimated": "Estimated from distance, time, incline and your weight (ACSM formula).",
   "kcalOwnTitle": "Active calories",
-  "@kcalTotalRest": {"placeholders": {"value": {"type": "String"}}},
+  "@kcalTotalRest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "planMine": "My plan",
   "planNew": "New plan",
   "planSaveWeek": "Save this week",
@@ -1801,7 +3092,13 @@
   "progSets": "Sets",
   "progDeload": "Lighter after",
   "progFails": "{n, plural, =1{1 miss} other{{n} misses}}",
-  "@progFails": {"placeholders": {"n": {"type": "int"}}},
+  "@progFails": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "progDeloadPct": "Lighten by",
   "progApply": "Fill in the next workout",
   "progApplyHint": "Off, it only shows as a suggestion.",
@@ -1809,15 +3106,48 @@
   "nextAddSet": "one more set",
   "nextAmrap": "last set: as many as you can",
   "fillDay": "Fill your day · {amount}",
-  "@fillDay": {"placeholders": {"amount": {"type": "String"}}},
+  "@fillDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "leftAfterKcal": "You'll have {kcal} left",
-  "@leftAfterKcal": {"placeholders": {"kcal": {"type": "String"}}},
+  "@leftAfterKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
   "leftAfterBoth": "You'll have {kcal} and {grams} g protein left",
-  "@leftAfterBoth": {"placeholders": {"kcal": {"type": "String"}, "grams": {"type": "String"}}},
+  "@leftAfterBoth": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
   "leftAfterOver": "{kcal} over your goal",
-  "@leftAfterOver": {"placeholders": {"kcal": {"type": "String"}}},
+  "@leftAfterOver": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
   "perDayUnit": "{unit} a day",
-  "@perDayUnit": {"placeholders": {"unit": {"type": "String"}}},
+  "@perDayUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "byZone": "By area",
   "importAlreadyHave": "You already have these routines. You can add them again as a copy.",
   "importAsCopy": "Add as a copy",
@@ -1829,7 +3159,13 @@
   "setTypeCluster": "Cluster",
   "setTypeClusterInfo": "One set split into small blocks with 15–30 seconds between them. Log the total reps.",
   "timesBodyweight": "{value}× your bodyweight",
-  "@timesBodyweight": {"placeholders": {"value": {"type": "String"}}},
+  "@timesBodyweight": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "archiveRoutine": "Archive routine",
   "routineArchived": "Routine archived",
   "archivedRoutines": "Archived",
@@ -1845,7 +3181,13 @@
   "autoBackupKeep": "Copies to keep",
   "autoBackupNow": "Back up now",
   "autoBackupLast": "Last backup {when}",
-  "@autoBackupLast": {"placeholders": {"when": {"type": "String"}}},
+  "@autoBackupLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "autoBackupNever": "No backup yet",
   "autoBackupLost": "Couldn't save the last backup. Choose the folder again.",
   "autoBackupSaved": "Backup saved",
@@ -1855,7 +3197,13 @@
   "rotationRestToday": "Today",
   "rotationSkipRest": "Skip this rest day",
   "rotationRestUpNext": "Next: {name}",
-  "@rotationRestUpNext": {"placeholders": {"name": {"type": "String"}}},
+  "@rotationRestUpNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "trainAnyway": "Train anyway",
   "healthTitle": "Health",
   "healthSetting": "Health data",
@@ -1899,7 +3247,16 @@
   "ladderBuiltIn": "Starts from the app's progression. Add, remove or reorder steps and it becomes this routine's own.",
   "ladderNone": "None yet. Tap to build one.",
   "ladderStep": "Step {n} of {total}",
-  "@ladderStep": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@ladderStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "ladderAdd": "Add step",
   "ladderInRoutine": "In the routine",
   "ladderClear": "Use the app's progression",
@@ -1942,7 +3299,13 @@
   "estOneRm": "est. 1RM",
   "newInWorkout": "New in this workout",
   "newInWorkoutHint": "Add it to {routine} with the sets you just did. The rest of the routine stays as it is.",
-  "@newInWorkoutHint": {"placeholders": {"routine": {"type": "String"}}},
+  "@newInWorkoutHint": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "addedToRoutine": "Added",
   "addShort": "Add",
   "allTimeLifted": "LIFTED",
@@ -1951,13 +3314,31 @@
   "recoveryStateMid": "Recovering",
   "recoveryStateReady": "Ready",
   "recoveringIn": "Recovering in {time}",
-  "@recoveringIn": {"placeholders": {"time": {"type": "String"}}},
+  "@recoveringIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "readyIn": "Ready in {time}",
-  "@readyIn": {"placeholders": {"time": {"type": "String"}}},
+  "@readyIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "recoveryReadyNow": "Ready to train it again",
   "restAfterThisSet": "Rest after this set",
   "restUsual": "Usual: {time}",
-  "@restUsual": {"placeholders": {"time": {"type": "String"}}},
+  "@restUsual": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "restJustToday": "Only for this set, today",
   "restUseUsual": "Back to the usual rest",
   "restChange": "Change",
@@ -1970,7 +3351,16 @@
   "balanceWhy": "How it works",
   "balanceGood": "Your main lifts are in balance",
   "balanceBehind": "{lift} is lagging: about {gap} to catch up",
-  "@balanceBehind": {"placeholders": {"lift": {"type": "String"}, "gap": {"type": "String"}}},
+  "@balanceBehind": {
+    "placeholders": {
+      "lift": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "String"
+      }
+    }
+  },
   "balanceHint": "Compares your estimated 1RMs from the last 4 months against classic proportions: squat 100%, deadlift 120%, bench 75%, row 52%, overhead press 45%. A lift far below the rest is usually a weak spot worth more work.",
   "balanceEven": "In balance",
   "balanceBehindShort": "Behind",
@@ -1978,7 +3368,13 @@
   "holdProgress": "Progress by time",
   "holdProgressHint": "Adds seconds when you hold every set",
   "holdProgressOn": "+{s} s each time you hold every set",
-  "@holdProgressOn": {"placeholders": {"s": {"type": "int"}}},
+  "@holdProgressOn": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
   "paceTitle": "Weekly rate",
   "paceOn": "On pace",
   "paceTooFast": "Faster than the range you set",
@@ -2010,7 +3406,13 @@
   "stackEditWeight": "Weight on the pin",
   "stackClear": "Remove the stack",
   "stackCount": "{n} weights",
-  "@stackCount": {"placeholders": {"n": {"type": "int"}}},
+  "@stackCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "healthLinksTitle": "With your workouts",
   "healthLinkHeart": "Heart rate from your watch",
   "healthLinkHeartHint": "Average and peak heart rate of each workout, from whatever watch recorded it",
@@ -2019,14 +3421,35 @@
   "healthLinkDenied": "Health Connect did not give permission",
   "healthOpenSettings": "Open",
   "hrMaxShort": "max {bpm}",
-  "@hrMaxShort": {"placeholders": {"bpm": {"type": "int"}}},
+  "@hrMaxShort": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
   "setNote": "Note for this set",
   "setNoteHint": "Grip, pain, a cue that worked…",
   "setNoteLast": "Last time: {note}",
-  "@setNoteLast": {"placeholders": {"note": {"type": "String"}}},
+  "@setNoteLast": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "lastTimeNotes": "Last time",
   "setNoteLine": "Set {n} · {note}",
-  "@setNoteLine": {"placeholders": {"n": {"type": "int"}, "note": {"type": "String"}}},
+  "@setNoteLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "newMeasure": "New measurement",
   "newMeasureHint": "Anything you want to follow: wrist, resting pulse, body water…",
   "measureKindLength": "Length",
@@ -2038,18 +3461,36 @@
   "measureNameHint": "Wrist, resting pulse…",
   "measureRename": "Rename",
   "measureDeleteTitle": "Delete {name}?",
-  "@measureDeleteTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@measureDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "measureDeleteBody": "Every value you logged for it goes too.",
   "measureDelete": "Delete this measurement",
   "measureEvery": "Remind me to measure",
   "measureNextIn": "{n, plural, =0{Today} one{Tomorrow} other{In {n} days}}",
-  "@measureNextIn": {"placeholders": {"n": {"type": "int"}}},
+  "@measureNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "measureDueNow": "Time to measure",
   "notifMeasureChannel": "Body measurements",
   "notifMeasureChannelWhy": "A nudge when it is time to measure again.",
   "notifMeasureTitle": "Time to measure",
   "notifMeasureBody": "{n} days since the last time. Same spot, same time of day.",
-  "@notifMeasureBody": {"placeholders": {"n": {"type": "int"}}},
+  "@notifMeasureBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "healthLinkWrite": "Save your workouts",
   "healthLinkWriteHint": "Each finished workout goes to Health Connect with its time and type, so other apps count it too. Also sends the last 30 days.",
   "healthWorkoutTitle": "Workout",
@@ -2066,23 +3507,62 @@
   "circuitAdd": "Add exercise",
   "circuitEmpty": "Add the exercises in the order you'll do them. One can go twice, like a side plank for each side.",
   "circuitSummary": "{steps, plural, one{1 exercise} other{{steps} exercises}} · {rounds, plural, one{1 round} other{{rounds} rounds}} · {time}",
-  "@circuitSummary": {"placeholders": {"steps": {"type": "int"}, "rounds": {"type": "int"}, "time": {"type": "String"}}},
+  "@circuitSummary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "circuitStart": "Start",
   "circuitGetReady": "Get ready",
   "circuitRoundOf": "Round {n} of {total}",
-  "@circuitRoundOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@circuitRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "circuitNext": "Next: {name}",
-  "@circuitNext": {"placeholders": {"name": {"type": "String"}}},
+  "@circuitNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "circuitFinishLine": "Last one, then done",
   "circuitDone": "Circuit done",
   "circuitDoneBody": "{time} · saved to your history",
-  "@circuitDoneBody": {"placeholders": {"time": {"type": "String"}}},
+  "@circuitDoneBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "circuitStopTitle": "Stop the circuit?",
   "circuitStopBody": "What you've done so far is saved to your history.",
   "circuitStop": "Stop",
   "circuitKeepGoing": "Keep going",
   "circuitDeleteTitle": "Delete {name}?",
-  "@circuitDeleteTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@circuitDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "circuitDeleteBody": "Workouts you already did with it stay in your history.",
   "circuitPickExercise": "Pick an exercise",
   "circuitNoSteps": "Add at least one exercise",
@@ -2091,12 +3571,30 @@
   "foodGroupNew": "New category",
   "foodGroupHint": "Ready meals, frozen…",
   "foodGroupCount": "{n, plural, =0{No foods yet} one{1 food} other{{n} foods}}",
-  "@foodGroupCount": {"placeholders": {"n": {"type": "int"}}},
+  "@foodGroupCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "foodGroupDeleteTitle": "Delete {name}?",
-  "@foodGroupDeleteTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@foodGroupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "foodGroupDeleteBody": "Your foods stay, just without this category.",
   "onbHello": "Hi, {name}",
-  "@onbHello": {"placeholders": {"name": {"type": "String"}}},
+  "@onbHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "onbPlaceHero": "exercises you can do",
   "settingsRests": "Rest",
   "settingsDuring": "While you train",
@@ -2118,14 +3616,38 @@
   "readinessWaiting": "Keep rating your workouts",
   "readinessWaitingHint": "After a few good and bad days you'll see how they change your lifts.",
   "readinessSleepLess": "On short-sleep days you lift {n}% less",
-  "@readinessSleepLess": {"placeholders": {"n": {"type": "int"}}},
+  "@readinessSleepLess": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "readinessSleepMore": "Funny: on short-sleep days you lift {n}% more",
-  "@readinessSleepMore": {"placeholders": {"n": {"type": "int"}}},
+  "@readinessSleepMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "readinessSleepNone": "Sleep barely changes your lifts",
   "readinessEnergyLess": "On low-energy days you lift {n}% less",
-  "@readinessEnergyLess": {"placeholders": {"n": {"type": "int"}}},
+  "@readinessEnergyLess": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "readinessEnergyMore": "On low-energy days you still lift {n}% more",
-  "@readinessEnergyMore": {"placeholders": {"n": {"type": "int"}}},
+  "@readinessEnergyMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "readinessEnergyNone": "Your energy barely changes your lifts",
   "readinessHint": "Compares each estimated 1RM with your best of the previous 90 days.",
   "readinessLast30": "Average of the last 30 days",
@@ -2133,7 +3655,13 @@
   "clearWorkouts": "Delete workouts only",
   "clearWorkoutsNone": "There are no workouts to delete",
   "clearWorkoutsTitle": "{n, plural, one{Delete 1 workout?} other{Delete {n} workouts?}}",
-  "@clearWorkoutsTitle": {"placeholders": {"n": {"type": "int"}}},
+  "@clearWorkoutsTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "clearWorkoutsBody": "Your history, records and medals go. Routines, exercises, photos, measurements, nutrition and settings stay. Export a backup first if you might want them back.",
   "clearWorkoutsConfirm": "Delete workouts",
   "clearWorkoutsDone": "Workouts deleted",
@@ -2144,7 +3672,13 @@
   "reportEmpty": "Nothing logged between these dates.",
   "reportKicker": "TRAINING REPORT",
   "reportDays": "{n, plural, one{1 day} other{{n} days}}",
-  "@reportDays": {"placeholders": {"n": {"type": "int"}}},
+  "@reportDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "reportWorkouts": "WORKOUTS",
   "reportPerWeek": "PER WEEK",
   "reportHours": "HOURS",
@@ -2158,13 +3692,43 @@
   "reportMuscles": "Sets per muscle",
   "reportBody": "Body and recovery",
   "reportFood": "{n, plural, one{Nutrition · average of 1 day} other{Nutrition · average of {n} days}}",
-  "@reportFood": {"placeholders": {"n": {"type": "int"}}},
+  "@reportFood": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "reportRecordsLine": "{n, plural, one{1 new record} other{{n} new records}}",
-  "@reportRecordsLine": {"placeholders": {"n": {"type": "int"}}},
+  "@reportRecordsLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "reportLiftsLine": "{n, plural, one{1 exercise} other{{n} exercises}}",
-  "@reportLiftsLine": {"placeholders": {"n": {"type": "int"}}},
+  "@reportLiftsLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "reportFoodLine": "{kcal} and {protein} g protein a day · {days} days logged",
-  "@reportFoodLine": {"placeholders": {"kcal": {"type": "String"}, "protein": {"type": "int"}, "days": {"type": "int"}}},
+  "@reportFoodLine": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "reportSharePdf": "Share PDF",
   "reportShareCsv": "Export CSV",
   "reportChooseCsv": "Choose which CSV files to share.",
@@ -2172,33 +3736,99 @@
   "reportSessionDetails": "Workout session details",
   "reportShareCsvBoth": "Export CSV (workouts and nutrition)",
   "fastMinutes": "{n} min",
-  "@fastMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "@fastMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "fastHours": "{n} h",
-  "@fastHours": {"placeholders": {"n": {"type": "int"}}},
+  "@fastHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "fastHoursMinutes": "{h} h {m} min",
-  "@fastHoursMinutes": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "@fastHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
   "fastTracker": "Intermittent fasting",
   "fastTitle": "Fasting {fast}:{eat}",
-  "@fastTitle": {"placeholders": {"fast": {"type": "int"}, "eat": {"type": "int"}}},
+  "@fastTitle": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "eat": {
+        "type": "int"
+      }
+    }
+  },
   "fastOptions": "Fasting options",
   "fastWindowOpen": "Eating window open",
   "fastLeft": "Left",
   "fastDoneLabel": "Goal reached",
   "fastIdle": "Start it after your last meal",
   "fastLast": "Last fast: {time}",
-  "@fastLast": {"placeholders": {"time": {"type": "String"}}},
+  "@fastLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "fastStreak": "{n} in a row",
-  "@fastStreak": {"placeholders": {"n": {"type": "int"}}},
+  "@fastStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "fastReached": "{time} past your goal",
-  "@fastReached": {"placeholders": {"time": {"type": "String"}}},
+  "@fastReached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "fastEndsAt": "Ends at {time}",
-  "@fastEndsAt": {"placeholders": {"time": {"type": "String"}}},
+  "@fastEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "fastSince": "Since {time}",
-  "@fastSince": {"placeholders": {"time": {"type": "String"}}},
+  "@fastSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "fastStartedAt": "When did you start fasting?",
   "fastStart": "Start fast",
   "fastFromMeal": "From {time}",
-  "@fastFromMeal": {"placeholders": {"time": {"type": "String"}}},
+  "@fastFromMeal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "fastEnd": "End fast",
   "fastCancel": "Cancel this fast",
   "fastPlan": "Fasting plan",
@@ -2210,14 +3840,50 @@
   "fastHistory": "Recent fasts",
   "notifFastLiveChannel": "Fasting in progress",
   "notifFastLiveChannelWhy": "A quiet countdown while you fast.",
+  "notifRecoveryChannel": "Recovery timer",
+  "notifRecoveryChannelWhy": "Tells you when a sauna or cold plunge phase is over",
+  "notifRecoveryLiveChannel": "Recovery in progress",
+  "notifRecoveryLiveChannelWhy": "Shows the running sauna or cold plunge timer.",
+  "notifRecoveryGoalAt": "Goal at {time}",
+  "@notifRecoveryGoalAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRecoveryGoal": "Goal reached",
+  "notifRecoveryPhaseNow": "{done} over · {next} now",
+  "@notifRecoveryPhaseNow": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
   "notifFastChannel": "Fasting",
   "notifFastChannelWhy": "Tells you when your fast is done.",
   "notifFastLiveTitle": "Fasting",
   "notifFastLiveBody": "Your eating window opens at {time}",
-  "@notifFastLiveBody": {"placeholders": {"time": {"type": "String"}}},
+  "@notifFastLiveBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "notifFastDoneTitle": "Fast done",
   "notifFastDoneBody": "{n} hours. Your eating window is open.",
-  "@notifFastDoneBody": {"placeholders": {"n": {"type": "int"}}},
+  "@notifFastDoneBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "newExerciseHint": "Only the name is required. The rest helps, but you can add it later.",
   "supportThanksTitle": "Thanks for being here 🤍",
   "supportThanksBody": "GymMane is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can't, no worries: a star on GitHub does too ⭐",
@@ -2229,14 +3895,26 @@
   "perfBalancedHint": "Blur and animations without draining the battery.",
   "perfMax": "Maximum",
   "perfMaxHint": "Finer blur and the screen at {hz} Hz. For high-end phones.",
-  "@perfMaxHint": {"placeholders": {"hz": {"type": "int"}}},
+  "@perfMaxHint": {
+    "placeholders": {
+      "hz": {
+        "type": "int"
+      }
+    }
+  },
   "perfMaxHintNoHz": "Finer blur everywhere. For high-end phones.",
   "perfCustom": "Custom",
   "perfTweak": "Fine-tuning",
   "perfFine": "Fine blur",
   "perfFineHint": "Softer edges and a sharper backdrop behind sheets",
   "perfHz": "Screen at {hz} Hz",
-  "@perfHz": {"placeholders": {"hz": {"type": "int"}}},
+  "@perfHz": {
+    "placeholders": {
+      "hz": {
+        "type": "int"
+      }
+    }
+  },
   "perfHzHint": "Everything scrolls smoother, at a little more battery",
   "lowEndLiteBody": "Saver mode (no blur, calmer motion) will run smoother on it. You can change it in Settings → General → Performance.",
   "lowEndLiteOn": "Turn on Saver",
@@ -2249,7 +3927,13 @@
   "altsTitle": "Backups",
   "altsHint": "In case the machine is taken",
   "altsPickHint": "Pick up to {count}. If the machine is taken, swap in one tap.",
-  "@altsPickHint": {"placeholders": {"count": {"type": "int"}}},
+  "@altsPickHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "placeDumbbells": "Dumbbells",
   "dumbbellsHint": "The weight of one dumbbell. Progression and the + and − buttons will only land on these here.",
   "dumbbellOther": "Another weight",
@@ -2259,100 +3943,316 @@
   "tuneRight": "Right",
   "tuneMore": "Too much",
   "tuneNext": "Next time: {sets} of {name}",
-  "@tuneNext": {"placeholders": {"sets": {"type": "String"}, "name": {"type": "String"}}},
+  "@tuneNext": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "tuneSame": "Stays the same next time",
   "tuneSetting": "Tune sets per muscle",
   "tuneSettingHint": "After a routine, rate each muscle and the sets adjust",
   "insightLoad": "{pct} % more sets than your usual week. Watch your recovery.",
-  "@insightLoad": {"placeholders": {"pct": {"type": "int"}}},
+  "@insightLoad": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "insightMuscle": "{muscle}: {days} days untouched.",
-  "@insightMuscle": {"placeholders": {"muscle": {"type": "String"}, "days": {"type": "int"}}},
+  "@insightMuscle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "insightPushHeavy": "You push more than you pull: {a} sets against {b} in four weeks.",
-  "@insightPushHeavy": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
+  "@insightPushHeavy": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
   "insightPullHeavy": "You pull more than you push: {a} sets against {b} in four weeks.",
-  "@insightPullHeavy": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
+  "@insightPullHeavy": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
   "insightStronger": "{name}: {pct} % stronger than last month.",
-  "@insightStronger": {"placeholders": {"name": {"type": "String"}, "pct": {"type": "int"}}},
+  "@insightStronger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "recapPull": "Keep pulling to see your {month}",
-  "@recapPull": {"placeholders": {"month": {"type": "String"}}},
+  "@recapPull": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "recapRelease": "Let go",
   "recapHi": "Hi, {name}",
-  "@recapHi": {"placeholders": {"name": {"type": "String"}}},
+  "@recapHi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "recapReady": "Shall we see what you did in {month}?",
-  "@recapReady": {"placeholders": {"month": {"type": "String"}}},
+  "@recapReady": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "recapGo": "Let's go",
   "recapEmpty": "No workouts in {month} yet. Your first one opens this up.",
-  "@recapEmpty": {"placeholders": {"month": {"type": "String"}}},
+  "@recapEmpty": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "recapClose": "Close",
   "recapShare": "Share",
   "recapWorkoutsKicker": "This month you trained",
   "recapWorkouts": "{n, plural, =1{workout} other{workouts}}",
-  "@recapWorkouts": {"placeholders": {"n": {"type": "int"}}},
+  "@recapWorkouts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapDays": "{n, plural, =1{On one day} other{On {n} different days}}",
-  "@recapDays": {"placeholders": {"n": {"type": "int"}}},
+  "@recapDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapTimeKicker": "Time under the bar",
   "recapLongest": "Longest session: {time}, on {date}",
-  "@recapLongest": {"placeholders": {"time": {"type": "String"}, "date": {"type": "String"}}},
+  "@recapLongest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "recapVolumeKicker": "You moved",
   "recapCars": "{n, plural, =1{Like lifting a car} other{Like lifting {count} cars}}",
-  "@recapCars": {"placeholders": {"n": {"type": "int"}, "count": {"type": "String"}}},
+  "@recapCars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "recapTop": "Most of it: {name}, {volume}",
-  "@recapTop": {"placeholders": {"name": {"type": "String"}, "volume": {"type": "String"}}},
+  "@recapTop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
   "recapMuscleKicker": "Muscle of the month",
   "recapRecordsKicker": "New records",
   "recapNoRecords": "No records this time, but {n} sets went in the bank.",
-  "@recapNoRecords": {"placeholders": {"n": {"type": "int"}}},
+  "@recapNoRecords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapHabitKicker": "Your moment",
   "recapHabitStart": "You usually start at {time}",
-  "@recapHabitStart": {"placeholders": {"time": {"type": "String"}}},
+  "@recapHabitStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "recapShareKicker": "Your month, ready to share",
   "recapTickWorkouts": "Workouts",
   "recapTickTime": "Time",
   "recapTickVolume": "Load",
   "recapTickRecords": "Records",
   "recapAvg": "{n} min per workout on average",
-  "@recapAvg": {"placeholders": {"n": {"type": "int"}}},
+  "@recapAvg": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapLiftKicker": "Exercise of the month",
   "recapBest": "Best",
   "recapTimes": "Days",
   "recapDaysLabel": "Days",
   "recapAvgLabel": "Average",
   "recapCalendarLine": "{workouts} workouts on {days} days",
-  "@recapCalendarLine": {"placeholders": {"workouts": {"type": "int"}, "days": {"type": "int"}}},
+  "@recapCalendarLine": {
+    "placeholders": {
+      "workouts": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "recapFavLabel": "Your day",
   "recapWatermark": "free gym log",
   "recapTickSteps": "Steps",
   "recapTickFood": "Food",
   "recapCardioKicker": "Cardio",
   "recapCardioTime": "{minutes} min across {n, plural, =1{one workout} other{{n} workouts}}",
-  "@recapCardioTime": {"placeholders": {"minutes": {"type": "int"}, "n": {"type": "int"}}},
+  "@recapCardioTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapCardioCount": "{n, plural, =1{One cardio workout} other{{n} cardio workouts}}",
-  "@recapCardioCount": {"placeholders": {"n": {"type": "int"}}},
+  "@recapCardioCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapCardioTop": "Your go-to: {name}",
-  "@recapCardioTop": {"placeholders": {"name": {"type": "String"}}},
+  "@recapCardioTop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "recapStepsKicker": "You walked",
   "recapStepsWord": "steps",
   "recapStepsAvg": "{value} a day on average",
-  "@recapStepsAvg": {"placeholders": {"value": {"type": "String"}}},
+  "@recapStepsAvg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "recapStepsBest": "Best day: {value}, {date}",
-  "@recapStepsBest": {"placeholders": {"value": {"type": "String"}, "date": {"type": "String"}}},
+  "@recapStepsBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "recapFoodKicker": "On your plate",
   "recapLiftRest": "Right behind it",
   "recapSameAs": "Same as in {month}",
-  "@recapSameAs": {"placeholders": {"month": {"type": "String"}}},
+  "@recapSameAs": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "recapMoreThan": "{value} more than in {month}",
-  "@recapMoreThan": {"placeholders": {"value": {"type": "String"}, "month": {"type": "String"}}},
+  "@recapMoreThan": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "recapLessThan": "{value} less than in {month}",
-  "@recapLessThan": {"placeholders": {"value": {"type": "String"}, "month": {"type": "String"}}},
+  "@recapLessThan": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "recapTickMedals": "Medals",
   "recapTickSleep": "Sleep",
   "recapMedalsKicker": "Medals you won",
   "recapMedalsMore": "{n, plural, =1{And one more} other{And {n} more}}",
-  "@recapMedalsMore": {"placeholders": {"n": {"type": "int"}}},
+  "@recapMedalsMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapSleepKicker": "You slept",
   "recapSleepAvg": "a night on average",
   "recapSleepBest": "Best night: {value}, {date}",
-  "@recapSleepBest": {"placeholders": {"value": {"type": "String"}, "date": {"type": "String"}}},
+  "@recapSleepBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "recapCardSummary": "Summary",
   "recapCardCalendar": "Calendar",
   "recapCardLift": "Exercise",
@@ -2360,23 +4260,82 @@
   "recapTickPeak": "Session",
   "recapFreshKicker": "First time this month",
   "recapFresh": "{n, plural, =1{new exercise} other{new exercises}}",
-  "@recapFresh": {"placeholders": {"n": {"type": "int"}}},
+  "@recapFresh": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapTickFresh": "New",
+  "recapYearWorkoutsKicker": "This year you trained",
+  "recapYearMuscleKicker": "Muscle of the year",
+  "recapYearShareKicker": "Your year, ready to share",
+  "recapYearLiftKicker": "Exercise of the year",
+  "recapYearFreshKicker": "First time this year",
+  "recapYearFoodStarKicker": "Your food of the year",
+  "recapBestMonth": "Best month: {month}, with {n, plural, =1{1 workout} other{{n} workouts}}",
+  "@recapBestMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapStreak": "{n} days in a row, your longest streak",
-  "@recapStreak": {"placeholders": {"n": {"type": "int"}}},
+  "@recapStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapYearAgo": "A year ago: {n, plural, =1{1 workout} other{{n} workouts}}",
-  "@recapYearAgo": {"placeholders": {"n": {"type": "int"}}},
+  "@recapYearAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapForgot": "Left out this month: {muscle}",
-  "@recapForgot": {"placeholders": {"muscle": {"type": "String"}}},
+  "@recapForgot": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
   "recapFoodProtein": "protein a day · goal {goal} g",
-  "@recapFoodProtein": {"placeholders": {"goal": {"type": "int"}}},
+  "@recapFoodProtein": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
   "recapFoodStarDays": "{n, plural, =1{On your plate 1 day} other{On your plate {n} days}}",
-  "@recapFoodStarDays": {"placeholders": {"n": {"type": "int"}}},
+  "@recapFoodStarDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapFoodProteinLabel": "Protein · g/day",
   "recapFoodGoalDays": "Goal met",
   "recapFoodWaterLabel": "Water/day",
   "recapFoodTimes": "{n, plural, =1{1 day} other{{n} days}}",
-  "@recapFoodTimes": {"placeholders": {"n": {"type": "int"}}},
+  "@recapFoodTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recapFoodStarKicker": "Your food of the month",
   "onbSpeedTitle": "Make it run smooth",
   "onbSpeedWhy": "Your phone seems to be working hard. Turn these off and everything will flow better: try them and watch the preview.",
@@ -2418,24 +4377,66 @@
   "voiceSettingHint": "Says your next set and counts down the end of the rest, with the phone voice",
   "voiceHello": "Voice on",
   "voiceRest": "Rest {time}.",
-  "@voiceRest": {"placeholders": {"time": {"type": "String"}}},
+  "@voiceRest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "voiceNext": "Next: {name}, {load}.",
-  "@voiceNext": {"placeholders": {"name": {"type": "String"}, "load": {"type": "String"}}},
+  "@voiceNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "load": {
+        "type": "String"
+      }
+    }
+  },
   "voiceLoad": "{reps} reps at {weight}",
-  "@voiceLoad": {"placeholders": {"reps": {"type": "int"}, "weight": {"type": "String"}}},
+  "@voiceLoad": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "voiceReps": "{reps} reps",
-  "@voiceReps": {"placeholders": {"reps": {"type": "int"}}},
+  "@voiceReps": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
   "voiceGo": "Let's go!",
   "deloadSetting": "Deload week",
   "deloadOff": "Never",
   "deloadEvery": "Every {weeks} weeks",
-  "@deloadEvery": {"placeholders": {"weeks": {"type": "int"}}},
+  "@deloadEvery": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
   "deloadHint": "Every few weeks, an easier one to recover: half the sets and 10 % less weight. That week does not count for progression.",
   "deloadRowHint": "An easy week every few weeks",
   "deloadNow": "Deload week",
   "deloadNowHint": "Today, half the sets and 10 % less weight",
   "deloadIn": "{weeks, plural, =0{This week} =1{Next week} other{In {weeks} weeks}}",
-  "@deloadIn": {"placeholders": {"weeks": {"type": "int"}}},
+  "@deloadIn": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
   "deloadSkip": "Train as usual",
   "voiceSheetTitle": "How the voice works",
   "voicePointRest": "When you tick a set, it tells you the rest time and what comes next.",
@@ -2446,28 +4447,82 @@
   "voiceNoLang": "Your language's voice is missing. Download it in your phone's voice settings.",
   "voiceOpenSettings": "Voice settings",
   "voiceMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
-  "@voiceMinutes": { "placeholders": { "count": { "type": "int" } } },
+  "@voiceMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "voiceSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
-  "@voiceSeconds": { "placeholders": { "count": { "type": "int" } } },
+  "@voiceSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "voiceAnd": "and",
   "repRecordsTitle": "Best weight by reps",
   "suppUnitCapsule": "{n, plural, one{capsule} other{capsules}}",
-  "@suppUnitCapsule": {"placeholders": {"n": {"type": "int"}}},
+  "@suppUnitCapsule": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppUnitPill": "{n, plural, one{pill} other{pills}}",
-  "@suppUnitPill": {"placeholders": {"n": {"type": "int"}}},
+  "@suppUnitPill": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppUnitScoop": "{n, plural, one{scoop} other{scoops}}",
-  "@suppUnitScoop": {"placeholders": {"n": {"type": "int"}}},
+  "@suppUnitScoop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppUnitDrop": "{n, plural, one{drop} other{drops}}",
-  "@suppUnitDrop": {"placeholders": {"n": {"type": "int"}}},
+  "@suppUnitDrop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppUnitServing": "{n, plural, one{serving} other{servings}}",
-  "@suppUnitServing": {"placeholders": {"n": {"type": "int"}}},
+  "@suppUnitServing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppUnitIu": "IU",
   "suppLeft": "Left",
   "suppLeftHint": "Optional",
   "suppLeftFor": "{n, plural, one{Left for 1 day} other{Left for {n} days}}",
-  "@suppLeftFor": {"placeholders": {"n": {"type": "int"}}},
+  "@suppLeftFor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppForDays": "{n, plural, one{1 day} other{{n} days}}",
-  "@suppForDays": {"placeholders": {"n": {"type": "int"}}},
+  "@suppForDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "suppRanOut": "Ran out",
   "lightSession": "Light session",
   "lightSessionHint": "Saved in your history and stats, but it won't change your next targets.",
@@ -2479,7 +4534,16 @@
   "repsLeftTitle": "LEFT REPS",
   "repsRightTitle": "RIGHT REPS",
   "sidesReps": "L{l} R{r}",
-  "@sidesReps": {"placeholders": {"l": {"type": "int"}, "r": {"type": "int"}}},
+  "@sidesReps": {
+    "placeholders": {
+      "l": {
+        "type": "int"
+      },
+      "r": {
+        "type": "int"
+      }
+    }
+  },
   "progSchemeTitle": "Weight progression",
   "groupMoveUp": "Move group up",
   "groupMoveDown": "Move group down",
@@ -2492,7 +4556,16 @@
   "mealAiWholeDay": "Whole day",
   "mealAiTarget": "Target",
   "mealAiLeft": "You have {kcal} and {protein} g of protein left today",
-  "@mealAiLeft": {"placeholders": {"kcal": {"type": "String"}, "protein": {"type": "int"}}},
+  "@mealAiLeft": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
   "mealAiStyle": "Your taste",
   "mealAiTagProtein": "High protein",
   "mealAiTagVeggie": "Vegetarian",
@@ -2515,13 +4588,31 @@
   "mealAiUnreadableHint": "Ask the AI to send only the JSON, in one code block, with the format of the request.",
   "mealAiCopyFix": "Copy that sentence",
   "mealAiOption": "Option {n}",
-  "@mealAiOption": {"placeholders": {"n": {"type": "int"}}},
+  "@mealAiOption": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "mealAiAddTo": "Add to {meal}",
-  "@mealAiAddTo": {"placeholders": {"meal": {"type": "String"}}},
+  "@mealAiAddTo": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "mealAiAddDay": "Add to today",
   "mealAiAddPick": "Add",
   "mealAiAdded": "{n, plural, one{1 food added} other{{n} foods added}}",
-  "@mealAiAdded": {"placeholders": {"n": {"type": "int"}}},
+  "@mealAiAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "mealAiSaveRecipe": "Save as a recipe",
   "mealAiSavePlan": "Save as a plan",
   "mealAiRecipeSaved": "Recipe saved",
@@ -2534,7 +4625,13 @@
   "mealAiTruncated": "The answer looks cut off. I kept the complete foods.",
   "mealAiAmount": "Amount",
   "mealAiTargetLine": "Target {kcal}",
-  "@mealAiTargetLine": {"placeholders": {"kcal": {"type": "String"}}},
+  "@mealAiTargetLine": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
   "mealAiNothingChosen": "Turn on at least one food",
   "cholesterolLabel": "Cholesterol",
   "mealAiFlagMatched": "Same as a food you saved",
@@ -2575,7 +4672,13 @@
   "webServerLocal": "Saved in this browser",
   "webServerTitle": "Your server",
   "webPhoneLast": "Last copy from your phone: {date}",
-  "@webPhoneLast": {"placeholders": {"date": {"type": "String"}}},
+  "@webPhoneLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "webPhoneNone": "No copy from your phone yet",
   "webPhoneScan": "Get from phone",
   "webPhoneExport": "Send to phone",
@@ -2588,9 +4691,21 @@
   "wearSyncTitle": "Phone",
   "wearSyncNever": "Not synced yet",
   "wearSyncLast": "Synced {when}",
-  "@wearSyncLast": {"placeholders": {"when": {"type": "String"}}},
+  "@wearSyncLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "wearSyncWaiting": "{n, plural, =1{1 workout waiting to go to the phone} other{{n} workouts waiting to go to the phone}}",
-  "@wearSyncWaiting": {"placeholders": {"n": {"type": "int"}}},
+  "@wearSyncWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "wearSyncNow": "Sync now",
   "wearSyncHow": "On your phone, turn on Settings › Wear OS watch and open GymMane on both.",
   "routinesOrder": "Reorder routines",
@@ -2611,23 +4726,1260 @@
   "waterExplain": "About 35 ml per kilo of body weight, plus some extra for each minute you train. Drink more on hot days.",
   "autoBackupSync": "Sync now",
   "autoBackupMerged": "Changes from your other devices are in",
-  "autoBackupSyncHint": "Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.",
+  "autoBackupShareHint": "Share this folder with Syncthing and each device brings in what the others leave here.",
+  "autoBackupKeepSync": "Keep devices in sync",
+  "autoBackupKeepSyncHint": "Saves after each change and checks the folder every few minutes. Deletions sync across devices.",
   "webPhoneFolder": "Shared folder",
   "webPhoneFolderHow": "Chosen when you install the server. To change it, set GYMMANE_SYNC in the server's .env file and restart it.",
   "webPhoneOffHow": "To turn it on, remove GYMMANE_SYNC=off from the server's .env file and restart it.",
   "webPhoneDevices": "{n, plural, =0{No phone has synced yet} =1{1 phone synced} other{{n} phones synced}}",
-  "@webPhoneDevices": {"placeholders": {"n": {"type": "int"}}},
+  "@webPhoneDevices": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "webPhoneError": "Couldn't read the folder: {error}",
-  "@webPhoneError": {"placeholders": {"error": {"type": "String"}}},
+  "@webPhoneError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicateExercise": "Duplicate",
+  "exerciseCopyName": "{name} (copy)",
+  "@exerciseCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foodAiRow": "Fill in with an AI",
+  "foodAiRowHint": "From a label, a screenshot or a link",
+  "foodAiTitle": "Food with AI",
+  "foodAiHow": "Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.",
+  "foodAiCheck": "The form fills itself in. Check the values against the label before saving.",
+  "foodAiFill": "Fill in the food",
+  "foodAiFilled": "Food filled in",
+  "foodAiFilledHint": "Check the values before saving",
+  "fastAdd": "Add a past fast",
+  "fastAddTitle": "Add a fast",
+  "fastEditTitle": "Edit fast",
+  "fastStartRow": "Start",
+  "fastEndRow": "End",
+  "fastEndedAt": "When did you end it?",
+  "fastLasted": "Lasted {time}",
+  "@fastLasted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastErrFuture": "The end can't be later than now",
+  "fastErrOrder": "The end has to come after the start",
+  "fastErrShort": "A fast lasts at least 10 minutes",
+  "fastErrOverlap": "It overlaps another fast",
+  "fastSaved": "Fast saved",
+  "fastAdjust": "Adjust",
+  "keepCounting": "Keep counting",
+  "keepCountingHint": "It beeps at your time and keeps going until you stop it",
+  "holdOvertime": "Extra time",
+  "pairSetting": "Pair of dumbbells",
+  "pairSettingHint": "Log the weight of one. Volume counts both.",
+  "helpCommon": "Common questions",
+  "helpQuestions": "Questions",
+  "helpNoResults": "Nothing matches that. Try another word",
+  "helpLbQ": "Can I use lb for just one exercise?",
+  "helpLbA": "Yes. During the workout, open the exercise’s ⋯ menu and pick “{option}”.",
+  "@helpLbA": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSupersetQ": "How do I make a superset?",
+  "helpSupersetA": "In the routine editor, tap the link between two exercises to chain them. Tap it again to turn the pair into a jump set, which rests between the two.",
+  "helpRangeQ": "How do I set a rep range like 8-12?",
+  "helpRangeA": "In the routine editor, long press the reps.",
+  "helpRestQ": "Can each exercise have its own rest?",
+  "helpRestA": "Yes: open the exercise › {settings} › {rest}. Your default rest is in Settings › {section}.",
+  "@helpRestA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSidesQ": "How do I log left and right separately?",
+  "helpSidesA": "Open the exercise › {settings} › {sides}.",
+  "@helpSidesA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "sides": {
+        "type": "String"
+      }
+    }
+  },
+  "helpPairQ": "Dumbbells: do I log one or both?",
+  "helpPairA": "One. Turn on “{pair}” in the exercise’s settings and the volume counts both.",
+  "@helpPairA": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "helpKeepQ": "Can a timed set keep going past the time?",
+  "helpKeepA": "Yes: turn on “{keep}” in the exercise’s settings. It beeps at your time and keeps counting until you stop it.",
+  "@helpKeepA": {
+    "placeholders": {
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "helpDayOffQ": "How do I mark a rest, sick or travel day?",
+  "helpDayOffA": "On Home, long press the day in your week. Your streak and the reminder leave it alone.",
+  "helpImportQ": "Can I bring my workouts from Hevy, Strong or another app?",
+  "helpImportA": "Yes: Settings › {section} › {row}. It also reads FitNotes, Fitbod, JEFIT, StrongLifts, Liftosaur and Lyfta.",
+  "@helpImportA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "helpPhoneQ": "How do I move my data to a new phone?",
+  "helpPhoneA": "Export a copy in Settings › {section} and open it on the new phone with “{import}”.",
+  "@helpPhoneA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "import": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSlowQ": "The app feels slow on my phone",
+  "helpSlowA": "Settings › {section} › {perf} › {lite}. It turns off blur, the heaviest part.",
+  "@helpSlowA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "perf": {
+        "type": "String"
+      },
+      "lite": {
+        "type": "String"
+      }
+    }
+  },
+  "helpStreakQ": "Why did my streak break?",
+  "helpStreakA": "With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › {section} › {row} so only your weekly goal counts.",
+  "@helpStreakA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "helpPlatesQ": "How many plates go on the bar?",
+  "helpPlatesA": "Use “{tool}” in Tools. Your gym’s plates and bar are set in “{places}”.",
+  "@helpPlatesA": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "helpRaceQ": "How do I compare with my last workout?",
+  "helpRaceA": "During the workout, tap the pill at the top: “{race}”.",
+  "@helpRaceA": {
+    "placeholders": {
+      "race": {
+        "type": "String"
+      }
+    }
+  },
+  "helpFastQ": "I forgot to end my fast",
+  "helpFastA": "End it and tap “{adjust}” on the notice, or tap the fast in the fasting sheet to change its times.",
+  "@helpFastA": {
+    "placeholders": {
+      "adjust": {
+        "type": "String"
+      }
+    }
+  },
+  "helpGo": "Show me",
+  "helpHomeOrderQ": "Can I change the order of Home?",
+  "helpHomeOrderA": "Yes: Settings › {section} › “{row}”. Hold and drag the sections, or turn off the ones you don’t use.",
+  "@helpHomeOrderA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "helpCustomQ": "Can I create my own exercise?",
+  "helpCustomA": "Yes: in Exercises, tap “{button}”. You pick its name, muscles and equipment, and it works like any other.",
+  "@helpCustomA": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "helpWarmupQ": "Can the app add warm-up sets for me?",
+  "helpWarmupA": "Yes: open the exercise › {settings} › “{warm}”. To work them out by hand, use “{tool}” in Tools.",
+  "@helpWarmupA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "warm": {
+        "type": "String"
+      },
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "helpPassQ": "Can I keep my gym membership card in the app?",
+  "helpPassA": "Yes: “{row}” in Settings › {section}. It shows the barcode or QR code to scan at the door.",
+  "@helpPassA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "helpStepsQ": "Why don’t I see my steps?",
+  "helpStepsA": "Steps are read from Health Connect, which comes with Android 14 and later. On older phones it isn’t available. If you have it, turn on “{row}” in Settings › {section}.",
+  "@helpStepsA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "helpNfcQ": "Can I start my workout by tapping my phone?",
+  "helpNfcA": "Yes, with an NFC sticker: “{row}” in Settings › {section}. Stick it at the gym and tapping it opens today’s workout.",
+  "@helpNfcA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "helpCleanQ": "How do I make the Nutrition screen cleaner?",
+  "helpCleanA": "In Nutrition, tap the sliders button at the top (“{button}”) and turn off whatever you don’t track.",
+  "@helpCleanA": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "alsoWorksMuscles": "Also works {muscles}",
+  "@alsoWorksMuscles": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "wearSyncAllow": "Allow Bluetooth",
+  "wearSyncSearching": "Looking for the phone…",
+  "wearSyncNotFound": "Phone not found",
+  "wearSyncBluetoothOff": "Bluetooth is off",
+  "watchRow": "Wear OS watch",
+  "watchTitle": "Wear OS watch",
+  "watchSubtitle": "Your routines on your wrist, your workouts back on your phone",
+  "watchPoint1": "Install GymMane on the watch",
+  "watchPoint1Body": "It's the same app as on the phone. Tap to see the install guide.",
+  "watchPoint2": "Open GymMane on both",
+  "watchPoint2Body": "They sync on their own over the Bluetooth that already links phone and watch. No internet.",
+  "watchPoint3": "Train with the watch",
+  "watchPoint3Body": "What you do on the watch reaches the phone the next time both are open.",
+  "watchUse": "Sync with the watch",
+  "watchUseHint": "Only if you have a watch. It asks to use Bluetooth",
+  "watchTurnOnBluetooth": "Turn on Bluetooth",
+  "watchSyncNow": "Sync now",
+  "watchSearching": "Looking for the watch…",
+  "watchSearchingHint": "Open GymMane on the watch if it isn't open yet.",
+  "watchBluetoothOff": "Bluetooth is off.",
+  "watchNotFound": "Couldn't find the watch. Open GymMane on it and try again.",
+  "watchNever": "Not synced yet.",
+  "watchLast": "Synced {when}.",
+  "@watchLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "watchLastWith": "Synced with {name} {when}.",
+  "@watchLastWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "watchTip": "Beta: not tested on every watch yet. If it fails, tell us on GitHub.",
+  "mineralsTracker": "Iron and potassium",
+  "ironLabel": "Iron",
+  "potassiumLabel": "Potassium",
+  "mineralsCoverage": "{known} of {total} foods today have iron and potassium",
+  "@mineralsCoverage": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mineralsHint": "Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.",
+  "qsRow": "Quick Settings tiles",
+  "qsRowHint": "Today's workout or your gym pass, from the top panel",
+  "qsTitle": "Quick Settings tiles",
+  "qsSubtitle": "Pull down Quick Settings and get there in one tap, without looking for the app",
+  "qsToday": "Today's workout",
+  "qsTodayHint": "Like the NFC sticker: opens what's planned for today",
+  "qsPass": "Gym pass",
+  "qsPassHint": "Opens {name} so you can scan it at the door",
+  "@qsPassHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qsPassNone": "Add your gym pass first",
+  "qsRest": "Rest day",
+  "qsAdd": "Add",
+  "qsAdded": "Added",
+  "qsManual": "Pull down Quick Settings, tap the pencil and drag the GymMane tile into yours.",
+  "qsPassUse": "Open from Quick Settings",
+  "qsPassUseHint": "The Quick Settings tile opens this pass",
+  "measureAbdomen": "Abdomen",
+  "bfNeckBelow": "Neck (below the Adam's apple)",
+  "bfAbdomen": "Abdomen (at the navel)",
+  "bfWaistNarrow": "Waist (narrowest point)",
+  "bfHipWide": "Hip (widest point)",
+  "measureBp": "Blood pressure",
+  "measureLeft": "Left",
+  "measureRight": "Right",
+  "measureLeftShort": "L",
+  "measureRightShort": "R",
+  "measureOneValue": "One value",
+  "measureNoteHint": "Note (optional)",
+  "bpHigh": "Systolic",
+  "bpLow": "Diastolic",
+  "bpPulse": "Pulse",
+  "bpPulseAdd": "+ Pulse",
+  "autoHold": "Chain timed sets",
+  "autoHoldHint": "After the rest, the next timed set starts on its own",
+  "recoveryTitle": "Recovery",
+  "recoverySettingHint": "Sauna, cold and breathing, kept apart from your lifting",
+  "recoveryKindSauna": "Sauna",
+  "recoveryKindCold": "Cold plunge",
+  "recoveryKindContrast": "Contrast",
+  "recoveryKindBreath": "Breathing",
+  "recoveryDescSauna": "Time, heat and rounds",
+  "recoveryDescCold": "Ice bath or cold shower",
+  "recoveryDescContrast": "Hot and cold, round after round",
+  "recoveryDescBreath": "Guided, to slow everything down",
+  "recoveryThisWeek": "This week",
+  "recoveryHeat": "Heat",
+  "recoveryCold": "Cold",
+  "recoveryLog": "Log",
+  "recoveryRecent": "Latest",
+  "recoveryEmpty": "Nothing yet. Log a sauna, a cold plunge or a few minutes of breathing: it stays apart from your workouts.",
+  "recoveryMinutes": "Minutes",
+  "recoveryTemp": "Temperature",
+  "recoveryRounds": "Rounds",
+  "recoveryAdd": "Add",
+  "recoveryNoteHint": "How did it feel? (optional)",
+  "recoveryTimer": "Time it",
+  "recoveryTimerStop": "Stop",
+  "recoveryDeleteTitle": "Delete this entry?",
+  "recoveryRoundsCount": "{n, plural, =1{1 round} other{{n} rounds}}",
+  "@recoveryRoundsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryHomeDetail": "{min} min this week",
+  "@recoveryHomeDetail": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "breathIn": "Breathe in",
+  "breathHold": "Hold",
+  "breathOut": "Breathe out",
+  "breathRest": "Rest",
+  "breathBox": "Box",
+  "breathRelax": "Relax",
+  "breathEven": "Even",
+  "breathStart": "Start",
+  "breathAgain": "Again",
+  "breathDone": "Done",
+  "mealAiNoData": "The AI answered in words, with no data",
+  "mealAiNoDataHint": "Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.",
+  "mealAiCutOff": "The answer got cut off",
+  "mealAiCutOffHint": "Ask it to send the rest, or to answer with fewer foods.",
+  "recoveryGoal": "Goal",
+  "recoveryRest": "Rest",
+  "recoveryStart": "Start timer",
+  "recoveryJustLog": "Log without the timer",
+  "recoveryWhen": "When",
+  "recoveryWhenHelp": "When was the session?",
+  "recoveryErrFuture": "That time hasn't come yet",
+  "recoveryRoundOf": "Round {n} of {total}",
+  "@recoveryRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryPause": "Pause",
+  "recoveryResume": "Resume",
+  "recoveryNext": "Next",
+  "recoveryFinish": "Finish",
+  "recoveryOvertime": "Extra",
+  "recoveryFeel": "How did it feel?",
+  "recoveryFeelLow": "Worse",
+  "recoveryFeelHigh": "Better",
+  "recoveryGoalHeat": "Heat goal (minutes a week)",
+  "recoveryGoalCold": "Cold goal (minutes a week)",
+  "recoveryOfGoal": "of {min} min this week",
+  "@recoveryOfGoal": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryBestCold": "Longest cold: {time}",
+  "@recoveryBestCold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryBestHold": "Longest hold: {time}",
+  "@recoveryBestHold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryMobility": "Mobility and stretching",
+  "recoveryMobilityHint": "Open the stretches in the library",
+  "recoveryTipTitle": "Before you start",
+  "recoveryTipBody": "Drink water, get out if you feel dizzy and never do intense cold alone. If you have a heart or blood pressure condition, ask your doctor first.",
+  "recoveryTipOk": "Got it",
+  "breathRetention": "Retention",
+  "breathRetentionHow": "{breaths} deep breaths, then breathe out and hold as long as is comfortable. {rounds} rounds.",
+  "@breathRetentionHow": {
+    "placeholders": {
+      "breaths": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "breathRetentionSafe": "Sit or lie down, never in water or while driving.",
+  "breathFast": "Breathe deep",
+  "breathHoldOut": "Breathe out and hold",
+  "breathRelease": "Breathe",
+  "breathRecover": "Breathe in and hold",
+  "bodyLoadSetting": "Count your body weight",
+  "bodyLoadSettingHint": "Volume uses your body weight that day plus the added weight (minus the help on assisted ones). Records still use the added weight.",
+  "lengthUnitsLabel": "Body measurements",
+  "workoutFullView": "Full view",
+  "routineRepeatTag": "Block {n} of {total}",
+  "@routineRepeatTag": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "routineAddAgain": "Add again",
+  "routineAddAgainHint": "Do it again later in this workout, with its own sets",
+  "routineAddedAgain": "Added again at the end",
+  "routineAddedAgainHint": "Drag it to where you do it",
+  "restGlowSetting": "Light at the end of rest",
+  "restGlowHint": "The edges of the screen glow when rest is over, so you notice it even if you cannot hear the beep",
+  "bodyweightRatio": "Your estimated 1RM is {x}× your body weight",
+  "@bodyweightRatio": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "healthAddReading": "Add a reading",
+  "healthFromYours": "From Health Connect and your own readings · last 30 days",
+  "reportKindSummary": "Summary",
+  "reportKindSummaryHint": "The period at a glance: totals, records and averages",
+  "reportKindTraining": "Training",
+  "reportKindTrainingHint": "For your coach: every workout with its sets, RPE and notes",
+  "reportKindNutrition": "Nutrition",
+  "reportKindNutritionHint": "For your nutritionist: goals, daily totals and every meal",
+  "reportKindFull": "Everything",
+  "reportKindFullHint": "Training, nutrition, body and health, day by day",
+  "reportKindFullNoFoodHint": "Training, body and health, day by day",
+  "reportKickerTraining": "DETAILED TRAINING REPORT",
+  "reportKickerNutrition": "NUTRITION REPORT",
+  "reportKickerFull": "COMPLETE REPORT",
+  "reportWorkoutLog": "Workout log",
+  "reportFoodLog": "Food log",
+  "reportDayByDay": "Day by day",
+  "reportGoalsLabel": "Daily goal",
+  "reportGoalsRest": "Goal on rest days",
+  "reportKcalOnTarget": "Days within 10 % of the calorie goal",
+  "reportProteinMet": "Days reaching the protein goal",
+  "reportDailyTotals": "Daily totals",
+  "reportDateCol": "DATE",
+  "reportReadings": "{n, plural, one{1 reading} other{{n} readings}}",
+  "@reportReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportHealthAvg": "Health · daily average",
+  "reportBodyHealth": "Body and health",
+  "reportCopyMarkdown": "Copy as Markdown",
+  "reportDetailCap": "Detailed reports cover up to {n} days, ending on the last day you chose.",
+  "@reportDetailCap": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nutritionCopyDay": "Copy the day",
+  "nutritionCopyFood": "Food only",
+  "nutritionCopyFoodHint": "Meals, foods, calories and macros",
+  "nutritionCopyAll": "The whole day",
+  "nutritionCopyAllHint": "Also your workout, weight and health data",
+  "routineGroupHint": "A group is a folder to sort your routines. The exercises stay with the routine.",
+  "ramadanSuhoor": "Suhoor",
+  "ramadanIftar": "Iftar",
+  "ramadanMode": "Ramadan mode",
+  "ramadanModeHint": "Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.",
+  "ramadanTimesHint": "Use your city's times and adjust them every few days.",
+  "ramadanDay": "Ramadan · day {n}",
+  "@ramadanDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanUntilIftar": "Until iftar",
+  "ramadanEatWindow": "You can eat",
+  "ramadanIftarAt": "Iftar at {time}",
+  "@ramadanIftarAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanSuhoorUntil": "Suhoor until {time}",
+  "@ramadanSuhoorUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanSkippedToday": "Not fasting today",
+  "ramadanSkippedHint": "It counts as a day to make up",
+  "ramadanFasted": "{n, plural, =1{1 fast} other{{n} fasts}}",
+  "@ramadanFasted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanOwed": "{n} to make up",
+  "@ramadanOwed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanSkip": "Not fasting today",
+  "ramadanSkipUndo": "Fasting today",
+  "ramadanRestart": "Start a new Ramadan",
+  "ramadanRestartBody": "Your fasts and days to make up go back to zero.",
+  "trendFullView": "Full view",
+  "trendTop": "Heaviest set",
+  "trendTopAssisted": "Least assistance",
+  "trendReps": "Most reps",
+  "trendVolume": "Volume",
+  "trendTotalReps": "Total reps",
+  "trendSlope": "Trend",
+  "trendFlat": "Steady",
+  "trendUpMonth": "Up about {v} a month",
+  "@trendUpMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "trendDownMonth": "Down about {v} a month",
+  "@trendDownMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "trendUpWeek": "Up about {v} a week",
+  "@trendUpWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "trendDownWeek": "Down about {v} a week",
+  "@trendDownWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "trendFlatLine": "Steady over this period",
+  "trendPerMonth": "{v}/mo",
+  "@trendPerMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "trendPerWeek": "{v}/wk",
+  "@trendPerWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "trendLineHint": "The dashed line is your trend. Drag across the chart to see each day.",
+  "trendNeedMore": "Log it a couple more times in this period to see a trend.",
+  "muscleGoalsHint": "How many hard sets you want for each muscle. Pick a level for all of them, then fine-tune any muscle.",
+  "muscleGoalsAll": "All muscles",
+  "muscleLevelKeep": "Maintain",
+  "muscleLevelLight": "Light",
+  "muscleLevelStandard": "Standard",
+  "muscleLevelHigh": "High",
+  "muscleLevelMax": "Very high",
+  "muscleGoalsWeek": "Per week",
+  "muscleGoalsMonth": "Per month",
+  "muscleGoalOff": "Not training it",
+  "muscleGoalReset": "Same as all",
+  "muscleGoalsEdit": "Goals",
+  "muscleOfGoal": "{done} of {goal}",
+  "@muscleOfGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "muscleGoalsMet": "{n} of {total} muscles on target",
+  "@muscleGoalsMet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "addMusclesWidget": "Add sets per muscle widget",
+  "widgetHintMuscles": "Your sets this week for each muscle, as a list",
+  "bodyShareSetting": "Share of body weight",
+  "bodyShareHint": "How much of your weight you move. Push-ups are about 65 %, pull-ups and squats 100 %.",
+  "bodyShareCustom": "Your own · tap to go back to {percent} %",
+  "@bodyShareCustom": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryAdjust": "Adjust",
+  "recoverySpeedTitle": "Your recovery",
+  "recoverySpeedHint": "If the map says a muscle is ready and it still feels sore, pick Slow.",
+  "recoverySpeedLabel": "How fast you recover",
+  "recoverySpeedFast": "Fast",
+  "recoverySpeedNormal": "Normal",
+  "recoverySpeedSlow": "Slow",
+  "recoveryHowItWorks": "It counts every set with its reps, how heavy it was for you (compared with your best on that exercise) and the effort you log: a set to failure tires more than one with 3 reps in reserve, and a long session takes longer to clear.",
+  "trendChange": "Change in this period",
+  "trendCount": "Entries",
+  "trendLow": "Lowest",
+  "dayTapHint": "Tap an exercise or the time to fix it.",
+  "forgotEndTitle": "Forgot to finish?",
+  "forgotEndBody": "Your last set was at {time}. If you stopped there, end the workout at that time so the duration is right.",
+  "@forgotEndBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotEndAction": "End at {time}",
+  "@forgotEndAction": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "suppProgressTitle": "Supplement streak",
+  "suppProgressAll": "All supplements",
+  "suppStreakNow": "Streak",
+  "suppStreakBest": "Best streak",
+  "suppThisMonth": "This month",
+  "suppDaysN": "{n, plural, =1{1 day} other{{n} days}}",
+  "@suppDaysN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "suppLegendAll": "All taken",
+  "suppLegendSome": "Some",
+  "suppLegendNone": "Missed",
+  "suppEachOne": "Each one, last 30 days",
+  "suppSince": "Taking it since",
+  "suppTotalTakes": "Times taken",
+  "suppLast30": "Last 30 days",
+  "suppNotDueYet": "Nothing due yet",
+  "scanRow": "Scan a barcode",
+  "scanRowHint": "With GymMane Scanner",
+  "scannerTitle": "GymMane Scanner",
+  "scannerKicker": "Community app · not part of GymMane",
+  "scannerBody": "Scan a barcode and it sends you the food, ready to check.",
+  "scannerBody2": "It looks products up online, so it lives in its own app.",
+  "scannerGet": "Get GymMane Scanner",
+  "routeDistanceCaps": "DISTANCE",
+  "routeSplits": "Splits",
+  "routePaceCaps": "PACE",
+  "routeLabel": "Route",
+  "routeMoving": "Moving time",
+  "routeClimb": "Elevation gain",
+  "routeHeart": "Avg heart rate",
+  "routeSpeed": "Avg speed",
+  "routeEnergy": "Calories",
+  "routeBpm": "bpm",
+  "routeLook": "Route style",
+  "routeLookNormal": "Normal",
+  "routeLook3d": "3D",
+  "routeLookLed": "LED",
+  "routeLineColor": "Line color",
+  "importRoute": "Import a route",
+  "importRouteHint": "GPX or FIT · Strava, Garmin, Komoot",
+  "routeNoneFound": "No route in that file",
+  "routeAlreadyHere": "Those routes were already here",
+  "routesAdded": "{n, plural, =1{Route added} other{{n} routes added}}",
+  "routeAdd": "Add the route",
+  "routeAddHint": "GPX or FIT from your watch, Strava or Komoot",
+  "@routesAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "useRuler": "Use the ruler",
+  "aiSetting": "Features with AI",
+  "importPasteHintNoAi": "Paste a routine here: one shared from EnoGym, JSON or CSV.",
+  "momentAddNote": "Add a note",
+  "momentNoteTitle": "Photo note",
+  "momentNoteHint": "Pump, lighting, time of day…",
+  "saveChangesPickBody": "Pick the changes to keep. Next time you start the routine, it will have them.",
+  "stretchStartNow": "Start now",
+  "stretchStartHint": "A session with just this stretch, to log it",
+  "stretchAddToSession": "Add to the workout",
+  "stretchAddHint": "It goes into the workout you have open",
+  "hevyPasteRow": "Paste a workout from Hevy",
+  "hevyPasteHint": "In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.",
+  "hevyPasteNothing": "No sets in this text yet.",
+  "hevyImport": "Add to history",
+  "routesBeta": "Routes",
+  "routesBetaHint": "Runs, rides and hikes from GPX or FIT files",
+  "routesEmpty": "Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.",
+  "routesHomeDetail": "{n, plural, =1{1 route} other{{n} routes}} this month · {distance}",
+  "@routesHomeDetail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "routeBestsCaps": "BESTS",
+  "routeRecord": "Record",
+  "routeLongest": "Longest",
+  "routeYourBest": "Your best {time}",
+  "@routeYourBest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetGlassSetting": "See-through background",
+  "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.",
+  "widgetOpacity": "Opacity",
+  "saveToMyFoods": "Save to My foods",
+  "savedToMyFoods": "Saved to My foods",
+  "feelTitle": "How did it go?",
+  "feelStars": "Rating",
+  "feelStrain": "Effort",
+  "strainLevel1": "Easy",
+  "strainLevel2": "Comfortable",
+  "strainLevel3": "Hard",
+  "strainLevel4": "Very hard",
+  "strainLevel5": "All out",
+  "stickerAdd": "Add another",
+  "inYourRoutines": "In your routines",
+  "progEffortCap": "Max effort",
+  "nextTough": "same weight: last time went past {cap}",
+  "@nextTough": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "colorPickTitle": "Your colour",
+  "colorPickUse": "Use this colour",
+  "tplCalisPush": "5-level bodyweight push progression from negatives to one-arm push-ups",
+  "tplCalisPull": "Warm-up plus 5 levels from rows and hangs to strict pull-ups",
+  "tplCalisSquat": "Warm-up plus 5 levels from deep squats to unassisted pistol squats",
+  "holdToFinish": "Hold to finish",
+  "arrangeAction": "Arrange",
+  "arrangeTitle": "Arrange this routine",
+  "arrangeSpread": "Spread the muscles",
+  "arrangeSpreadHint": "Reorders so the same muscle doesn't come twice in a row",
+  "arrangePair": "Make supersets",
+  "arrangePairHint": "Links back-to-back exercises that share no muscle",
+  "arrangeSpreadDone": "Routine reordered",
+  "arrangePairDone": "{n, plural, =1{1 superset made} other{{n} supersets made}}",
+  "@arrangePairDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "arrangeNothing": "Already in good order",
+  "wearHeartLive": "Heart rate during workouts",
+  "bpReadings": "{n, plural, =0{No readings yet} one{1 reading} other{{n} readings}}",
+  "@bpReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bpNormal": "Normal",
+  "bpElevated": "Elevated",
+  "bpStage1": "High · stage 1",
+  "bpStage2": "High · stage 2",
+  "bpCrisis": "Very high",
+  "bpInNormal": "Normal readings",
+  "bpShare": "{a} of {b}",
+  "@bpShare": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "bpAvgPulse": "Average pulse",
+  "bpGuide": "Categories follow the AHA guide: normal is under 120/80.",
+  "bpEmpty": "Log your blood pressure and you'll see it here: the latest reading, how it changes and every entry.",
+  "bpDeleteTitle": "Delete this reading?",
+  "historyAsRoutine": "Save as a routine",
+  "historyAllWarmup": "Mark all as warm-up",
+  "historyUnmarkWarmup": "Undo warm-up",
+  "openExerciseSettings": "Exercise settings",
+  "suppOrderTitle": "Order supplements",
+  "suppOrderHint": "Drag them into the order you take them.",
+  "suppOrderByTime": "Sort by time",
+  "suppHistoryTitle": "Taken every day since {date}?",
+  "@suppHistoryTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "suppHistoryBody": "{count, plural, =1{Ticks the 1 day it was due, so your stats start with your history.} other{Ticks the {count} days it was due, so your stats start with your history.}} You can untick any day later.",
+  "@suppHistoryBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppHistoryYes": "Tick them",
+  "suppHistoryNo": "Start empty",
+  "suppHistoryDone": "{count, plural, =1{1 day ticked} other{{count} days ticked}}",
+  "@suppHistoryDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hcSection": "Health Connect",
+  "hcFoodWrite": "Save your meals",
+  "hcFoodWriteHint": "Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.",
+  "monthlyAvgTitle": "Monthly average",
+  "yearlyAvgTitle": "Yearly average",
+  "weightDeleteTitle": "Delete this weigh-in?",
+  "filterPinHint": "Hold a filter to pin it to the bar",
+  "filterUnpinned": "Unpinned from the bar",
+  "voicePointStart": "When you start, it tells you the first set. If you don't rest, it tells you the next one right away.",
+  "dayStartSetting": "Day starts",
+  "dayStartMidnight": "Midnight",
+  "dayStartHint": "Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.",
+  "detailTargetPectoralisMajor": "Pectoralis major",
+  "detailTargetPectoralisMajorClavicular": "Pectoralis major (clavicular part)",
+  "detailTargetPectoralisMajorSternocostal": "Pectoralis major (sternocostal part)",
+  "detailTargetPectoralisMajorAbdominal": "Pectoralis major (abdominal part)",
+  "detailTargetPectoralisMinor": "Pectoralis minor",
+  "detailTargetDeltoidAnterior": "Anterior deltoid",
+  "detailTargetDeltoidLateral": "Lateral deltoid",
+  "detailTargetDeltoidPosterior": "Posterior deltoid",
+  "detailTargetTrapeziusUpper": "Upper trapezius",
+  "detailTargetTrapeziusMiddle": "Middle trapezius",
+  "detailTargetTrapeziusLower": "Lower trapezius",
+  "detailTargetSerratusAnterior": "Serratus anterior",
+  "detailTargetRhomboids": "Rhomboids",
+  "detailTargetRhomboidMajor": "Rhomboid major",
+  "detailTargetRhomboidMinor": "Rhomboid minor",
+  "detailTargetLevatorScapulae": "Levator scapulae",
+  "detailTargetLatissimusDorsi": "Latissimus dorsi",
+  "detailTargetTeresMajor": "Teres major",
+  "detailTargetSupraspinatus": "Supraspinatus",
+  "detailTargetInfraspinatus": "Infraspinatus",
+  "detailTargetTeresMinor": "Teres minor",
+  "detailTargetSubscapularis": "Subscapularis",
+  "detailTargetBicepsBrachii": "Biceps brachii",
+  "detailTargetBicepsBrachiiLong": "Biceps brachii (long head)",
+  "detailTargetBicepsBrachiiShort": "Biceps brachii (short head)",
+  "detailTargetBrachialis": "Brachialis",
+  "detailTargetBrachioradialis": "Brachioradialis",
+  "detailTargetTricepsBrachii": "Triceps brachii",
+  "detailTargetTricepsBrachiiLong": "Triceps brachii (long head)",
+  "detailTargetTricepsBrachiiLateral": "Triceps brachii (lateral head)",
+  "detailTargetTricepsBrachiiMedial": "Triceps brachii (medial head)",
+  "detailTargetAnconeus": "Anconeus",
+  "detailTargetForearmPronators": "Forearm pronators",
+  "detailTargetPronatorTeres": "Pronator teres",
+  "detailTargetPronatorQuadratus": "Pronator quadratus",
+  "detailTargetForearmSupinators": "Forearm supinators",
+  "detailTargetSupinator": "Supinator",
+  "detailTargetWristFlexors": "Wrist flexors",
+  "detailTargetFlexorCarpiRadialis": "Flexor carpi radialis",
+  "detailTargetFlexorCarpiUlnaris": "Flexor carpi ulnaris",
+  "detailTargetPalmarisLongus": "Palmaris longus",
+  "detailTargetWristExtensors": "Wrist extensors",
+  "detailTargetExtensorCarpiRadialisLongus": "Extensor carpi radialis longus",
+  "detailTargetExtensorCarpiRadialisBrevis": "Extensor carpi radialis brevis",
+  "detailTargetExtensorCarpiUlnaris": "Extensor carpi ulnaris",
+  "detailTargetExtrinsicFingerFlexors": "Extrinsic finger flexors",
+  "detailTargetFlexorDigitorumSuperficialis": "Flexor digitorum superficialis",
+  "detailTargetFlexorDigitorumProfundus": "Flexor digitorum profundus",
+  "detailTargetFlexorPollicisLongus": "Flexor pollicis longus",
+  "detailTargetExtrinsicFingerExtensors": "Extrinsic finger extensors",
+  "detailTargetExtensorDigitorum": "Extensor digitorum",
+  "detailTargetExtensorIndicis": "Extensor indicis",
+  "detailTargetExtensorDigitiMinimi": "Extensor digiti minimi",
+  "detailTargetExtensorPollicisLongus": "Extensor pollicis longus",
+  "detailTargetExtensorPollicisBrevis": "Extensor pollicis brevis",
+  "detailTargetThenarMuscles": "Thenar muscles",
+  "detailTargetHypothenarMuscles": "Hypothenar muscles",
+  "detailTargetHandInterossei": "Hand interossei",
+  "detailTargetHandLumbricals": "Hand lumbricals",
+  "detailTargetAdductorPollicis": "Adductor pollicis",
+  "detailTargetRectusAbdominis": "Rectus abdominis",
+  "detailTargetAbdominalObliques": "Abdominal obliques",
+  "detailTargetExternalOblique": "External oblique",
+  "detailTargetInternalOblique": "Internal oblique",
+  "detailTargetTransversusAbdominis": "Transversus abdominis",
+  "detailTargetErectorSpinae": "Erector spinae",
+  "detailTargetIliocostalis": "Iliocostalis (erector spinae column)",
+  "detailTargetLongissimus": "Longissimus (erector spinae column)",
+  "detailTargetSpinalis": "Spinalis (erector spinae column)",
+  "detailTargetLumbarMultifidus": "Lumbar multifidus",
+  "detailTargetSemispinalisThoracis": "Semispinalis thoracis",
+  "detailTargetQuadratusLumborum": "Quadratus lumborum",
+  "detailTargetQuadriceps": "Quadriceps",
+  "detailTargetVasti": "Vasti",
+  "detailTargetRectusFemoris": "Rectus femoris",
+  "detailTargetVastusLateralis": "Vastus lateralis",
+  "detailTargetVastusMedialis": "Vastus medialis",
+  "detailTargetVastusIntermedius": "Vastus intermedius",
+  "detailTargetHipExtendingHamstrings": "Hip-extending hamstrings",
+  "detailTargetKneeFlexingHamstrings": "Knee-flexing hamstrings",
+  "detailTargetBicepsFemorisLong": "Biceps femoris (long head)",
+  "detailTargetBicepsFemorisShort": "Biceps femoris (short head)",
+  "detailTargetSemitendinosus": "Semitendinosus",
+  "detailTargetSemimembranosus": "Semimembranosus",
+  "detailTargetGluteusMaximus": "Gluteus maximus",
+  "detailTargetGluteusMedius": "Gluteus medius",
+  "detailTargetGluteusMinimus": "Gluteus minimus",
+  "detailTargetGlutealAbductors": "Gluteal abductors",
+  "detailTargetTricepsSurae": "Triceps surae",
+  "detailTargetGastrocnemiusMedial": "Gastrocnemius (medial head)",
+  "detailTargetGastrocnemiusLateral": "Gastrocnemius (lateral head)",
+  "detailTargetSoleus": "Soleus",
+  "detailRegionChest": "Chest",
+  "detailRegionShoulders": "Shoulders and upper back",
+  "detailRegionArms": "Arms and hands",
+  "detailRegionTrunk": "Trunk and spine",
+  "detailRegionLegs": "Glutes and legs",
+  "detailTargets": "Detailed muscle targets",
+  "detailSets": "Detailed muscle sets",
+  "detailEmptySelection": "No targets selected",
+  "detailSearchTargets": "Search targets",
+  "detailClear": "Clear selection",
+  "detailReset": "Use catalogue defaults",
+  "detailCreate": "Add custom label",
+  "detailLabelName": "Label name",
+  "detailDuplicateLabel": "This label is already available",
+  "detailLabelRequired": "Enter a label name",
+  "detailUnavailable": "Unavailable target",
+  "detailHistory": "Detailed stats use current exercise tags. Changing tags can update past detailed stats.",
+  "detailExplain": "Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.",
+  "detailExplicit": "Explicitly tagged",
+  "detailGroupOnly": "Group-classified only",
+  "detailUnclassified": "Unclassified",
+  "detailAnatomy": "Muscles and regions",
+  "detailGroups": "Group tags",
+  "detailCustom": "Custom labels",
+  "detailNoSets": "No eligible working sets in this period",
+  "detailNoAssigned": "Edit exercise tags to classify these sets.",
+  "detailShowZero": "Show targets without tagged sets",
+  "detailZero": "No sets tagged in this period",
+  "detailTargetNeckFlexors": "Neck flexors",
+  "detailTargetNeckExtensors": "Neck extensors",
+  "detailTargetNeckLateralFlexors": "Neck lateral flexors",
+  "detailTargetSternocleidomastoid": "Sternocleidomastoid",
+  "detailTargetScaleneAnterior": "Anterior scalene",
+  "detailTargetScaleneMiddle": "Middle scalene",
+  "detailTargetScalenePosterior": "Posterior scalene",
+  "detailTargetLongusColli": "Longus colli",
+  "detailTargetLongusCapitis": "Longus capitis",
+  "detailTargetSpleniusCapitis": "Splenius capitis",
+  "detailTargetSpleniusCervicis": "Splenius cervicis",
+  "detailTargetSemispinalisCapitis": "Semispinalis capitis",
+  "detailTargetSemispinalisCervicis": "Semispinalis cervicis",
+  "detailTargetCervicalMultifidus": "Cervical multifidus",
+  "detailTargetHipAdductors": "Hip adductors",
+  "detailTargetAdductorMagnus": "Adductor magnus",
+  "detailTargetAdductorMagnusAdductor": "Adductor magnus (adductor part)",
+  "detailTargetAdductorMagnusIschiocondylar": "Adductor magnus (ischiocondylar part)",
+  "detailTargetAdductorLongus": "Adductor longus",
+  "detailTargetAdductorBrevis": "Adductor brevis",
+  "detailTargetGracilis": "Gracilis",
+  "detailTargetPectineus": "Pectineus",
+  "detailTargetHipFlexors": "Hip flexors",
+  "detailTargetIliopsoas": "Iliopsoas",
+  "detailTargetIliacus": "Iliacus",
+  "detailTargetPsoasMajor": "Psoas major",
+  "detailTargetSartorius": "Sartorius",
+  "detailTargetTensorFasciaeLatae": "Tensor fasciae latae",
+  "detailTargetDeepHipRotators": "Deep hip rotators",
+  "detailTargetPiriformis": "Piriformis",
+  "detailTargetObturatorInternus": "Obturator internus",
+  "detailTargetObturatorExternus": "Obturator externus",
+  "detailTargetGemellusSuperior": "Superior gemellus",
+  "detailTargetGemellusInferior": "Inferior gemellus",
+  "detailTargetQuadratusFemoris": "Quadratus femoris",
+  "detailTargetAnkleDorsiflexors": "Ankle dorsiflexors",
+  "detailTargetLateralFibularis": "Lateral fibularis muscles",
+  "detailTargetTibialisAnterior": "Tibialis anterior",
+  "detailTargetTibialisPosterior": "Tibialis posterior",
+  "detailTargetFibularisLongus": "Fibularis longus",
+  "detailTargetFibularisBrevis": "Fibularis brevis",
+  "detailTargetFibularisTertius": "Fibularis tertius",
+  "detailTargetExtrinsicToeFlexors": "Extrinsic toe flexors",
+  "detailTargetExtrinsicToeExtensors": "Extrinsic toe extensors",
+  "detailTargetFlexorHallucisLongus": "Flexor hallucis longus",
+  "detailTargetFlexorDigitorumLongus": "Flexor digitorum longus",
+  "detailTargetExtensorHallucisLongus": "Extensor hallucis longus",
+  "detailTargetExtensorDigitorumLongus": "Extensor digitorum longus",
+  "detailTargetIntrinsicFootMuscles": "Intrinsic foot muscles",
+  "detailTargetAbductorHallucis": "Abductor hallucis",
+  "detailTargetFlexorHallucisBrevis": "Flexor hallucis brevis",
+  "detailTargetAdductorHallucis": "Adductor hallucis",
+  "detailTargetAbductorDigitiMinimiFoot": "Abductor digiti minimi (foot)",
+  "detailTargetFlexorDigitiMinimiBrevisFoot": "Flexor digiti minimi brevis (foot)",
+  "detailTargetFlexorDigitorumBrevis": "Flexor digitorum brevis",
+  "detailTargetQuadratusPlantae": "Quadratus plantae",
+  "detailTargetFootLumbricals": "Foot lumbricals",
+  "detailTargetPlantarInterossei": "Plantar interossei",
+  "detailTargetDorsalFootInterossei": "Dorsal foot interossei",
+  "detailTargetExtensorDigitorumBrevis": "Extensor digitorum brevis",
+  "detailTargetExtensorHallucisBrevis": "Extensor hallucis brevis",
+  "detailRegionNeck": "Neck",
+  "detailRegionHip": "Hip",
+  "detailRegionFoot": "Lower leg and foot",
+  "detailNoMatches": "No matching targets",
+  "detailApplyLabel": "Add label",
+  "detailCoverage": "Classification coverage",
+  "detailSelected": "Selected targets",
+  "detailClearSearch": "Clear search",
+  "detailTargetGastrocnemius": "Gastrocnemius",
+  "detailManageLabel": "Manage custom label",
+  "detailDeleteLabel": "Delete custom label?",
+  "detailDeleteLabelBody": "This removes {name} from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.",
+  "@detailDeleteLabelBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCustomName": "{name} (custom label)",
+  "@detailCustomName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDuplicateName": "{name} ({index})",
+  "@detailDuplicateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "restOvertime": "Rest overtime",
+  "endRest": "End rest",
+  "remainingRepsTitle": "How many more reps with good form?",
+  "remainingRepsUnit": "reps",
+  "remainingRepsHint": "Choose 0 if your last rep was all you had.",
+  "effortDisplayHint": "For exercises counted in reps, enter how many you had left. This setting chooses how effort scores are displayed.",
   "frequentExercises": "Frequent",
   "frequentExerciseCounts": "{recent} sessions in 90 days · {total} total",
-  "@frequentExerciseCounts": {"placeholders": {"recent": {"type": "int"}, "total": {"type": "int"}}},
+  "@frequentExerciseCounts": {
+    "placeholders": {
+      "recent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "noFrequentExercises": "No matching frequent exercises",
   "frequentExercisesHint": "Exercises you trained at least twice in the last 90 days appear here.",
   "exitFrequentExercises": "Exit Frequent",
   "muscleAdductors": "Adductors",
   "liveAddSeconds": "+{n} s",
-  "@liveAddSeconds": {"placeholders": {"n": {"type": "int"}}},
+  "@liveAddSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alarmStyleNotificationOnly": "Notification only",
   "alarmStyleSoundHint": "Use the alarm volume, follow your phone’s silent mode, or show a notification without sound.",
   "ownManagePlan": "Manage training plan",
@@ -2706,508 +6058,7 @@
       }
     }
   },
-
-  "duplicateExercise": "Duplicate",
-  "exerciseCopyName": "{name} (copy)",
-  "@exerciseCopyName": { "placeholders": { "name": { "type": "String" } } },
   "ownLightPalette": "Light palette",
   "ownPaletteSage": "Sage white",
-  "ownPaletteOriginal": "Original warm neutral",
-
-  "foodAiRow": "Fill in with an AI",
-  "foodAiRowHint": "From a label, a screenshot or a link",
-  "foodAiTitle": "Food with AI",
-  "foodAiHow": "Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.",
-  "foodAiCheck": "The form fills itself in. Check the values against the label before saving.",
-  "foodAiFill": "Fill in the food",
-  "foodAiFilled": "Food filled in",
-  "foodAiFilledHint": "Check the values before saving",
-
-  "fastAdd": "Add a past fast",
-  "fastAddTitle": "Add a fast",
-  "fastEditTitle": "Edit fast",
-  "fastStartRow": "Start",
-  "fastEndRow": "End",
-  "fastEndedAt": "When did you end it?",
-  "fastLasted": "Lasted {time}",
-  "@fastLasted": {"placeholders": {"time": {"type": "String"}}},
-  "fastErrFuture": "The end can't be later than now",
-  "fastErrOrder": "The end has to come after the start",
-  "fastErrShort": "A fast lasts at least 10 minutes",
-  "fastErrOverlap": "It overlaps another fast",
-  "fastSaved": "Fast saved",
-  "fastAdjust": "Adjust",
-
-  "keepCounting": "Keep counting",
-  "keepCountingHint": "It beeps at your time and keeps going until you stop it",
-  "holdOvertime": "Extra time",
-
-  "pairSetting": "Pair of dumbbells",
-  "pairSettingHint": "Log the weight of one. Volume counts both.",
-
-  "helpCommon": "Common questions",
-  "helpQuestions": "Questions",
-  "helpNoResults": "Nothing matches that. Try another word",
-  "helpLbQ": "Can I use lb for just one exercise?",
-  "helpLbA": "Yes. During the workout, open the exercise’s ⋯ menu and pick “{option}”.",
-  "@helpLbA": {"placeholders": {"option": {"type": "String"}}},
-  "helpSupersetQ": "How do I make a superset?",
-  "helpSupersetA": "In the routine editor, tap the link between two exercises to chain them. Tap it again to turn the pair into a jump set, which rests between the two.",
-  "helpRangeQ": "How do I set a rep range like 8-12?",
-  "helpRangeA": "In the routine editor, long press the reps.",
-  "helpRestQ": "Can each exercise have its own rest?",
-  "helpRestA": "Yes: open the exercise › {settings} › {rest}. Your default rest is in Settings › {section}.",
-  "@helpRestA": {"placeholders": {"settings": {"type": "String"}, "rest": {"type": "String"}, "section": {"type": "String"}}},
-  "helpSidesQ": "How do I log left and right separately?",
-  "helpSidesA": "Open the exercise › {settings} › {sides}.",
-  "@helpSidesA": {"placeholders": {"settings": {"type": "String"}, "sides": {"type": "String"}}},
-  "helpPairQ": "Dumbbells: do I log one or both?",
-  "helpPairA": "One. Turn on “{pair}” in the exercise’s settings and the volume counts both.",
-  "@helpPairA": {"placeholders": {"pair": {"type": "String"}}},
-  "helpKeepQ": "Can a timed set keep going past the time?",
-  "helpKeepA": "Yes: turn on “{keep}” in the exercise’s settings. It beeps at your time and keeps counting until you stop it.",
-  "@helpKeepA": {"placeholders": {"keep": {"type": "String"}}},
-  "helpDayOffQ": "How do I mark a rest, sick or travel day?",
-  "helpDayOffA": "On Home, long press the day in your week. Your streak and the reminder leave it alone.",
-  "helpImportQ": "Can I bring my workouts from Hevy, Strong or another app?",
-  "helpImportA": "Yes: Settings › {section} › {row}. It also reads FitNotes, Fitbod, JEFIT, StrongLifts, Liftosaur and Lyfta.",
-  "@helpImportA": {"placeholders": {"section": {"type": "String"}, "row": {"type": "String"}}},
-  "helpPhoneQ": "How do I move my data to a new phone?",
-  "helpPhoneA": "Export a copy in Settings › {section} and open it on the new phone with “{import}”.",
-  "@helpPhoneA": {"placeholders": {"section": {"type": "String"}, "import": {"type": "String"}}},
-  "helpSlowQ": "The app feels slow on my phone",
-  "helpSlowA": "Settings › {section} › {perf} › {lite}. It turns off blur, the heaviest part.",
-  "@helpSlowA": {"placeholders": {"section": {"type": "String"}, "perf": {"type": "String"}, "lite": {"type": "String"}}},
-  "helpStreakQ": "Why did my streak break?",
-  "helpStreakA": "With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › {section} › {row} so only your weekly goal counts.",
-  "@helpStreakA": {"placeholders": {"section": {"type": "String"}, "row": {"type": "String"}}},
-  "helpPlatesQ": "How many plates go on the bar?",
-  "helpPlatesA": "Use “{tool}” in Tools. Your gym’s plates and bar are set in “{places}”.",
-  "@helpPlatesA": {"placeholders": {"tool": {"type": "String"}, "places": {"type": "String"}}},
-  "helpRaceQ": "How do I compare with my last workout?",
-  "helpRaceA": "During the workout, tap the pill at the top: “{race}”.",
-  "@helpRaceA": {"placeholders": {"race": {"type": "String"}}},
-  "helpFastQ": "I forgot to end my fast",
-  "helpFastA": "End it and tap “{adjust}” on the notice, or tap the fast in the fasting sheet to change its times.",
-  "@helpFastA": {"placeholders": {"adjust": {"type": "String"}}},
-
-  "helpGo": "Show me",
-
-  "helpHomeOrderQ": "Can I change the order of Home?",
-  "helpHomeOrderA": "Yes: Settings › {section} › “{row}”. Hold and drag the sections, or turn off the ones you don’t use.",
-  "@helpHomeOrderA": {"placeholders": {"section": {"type": "String"}, "row": {"type": "String"}}},
-  "helpCustomQ": "Can I create my own exercise?",
-  "helpCustomA": "Yes: in Exercises, tap “{button}”. You pick its name, muscles and equipment, and it works like any other.",
-  "@helpCustomA": {"placeholders": {"button": {"type": "String"}}},
-  "helpWarmupQ": "Can the app add warm-up sets for me?",
-  "helpWarmupA": "Yes: open the exercise › {settings} › “{warm}”. To work them out by hand, use “{tool}” in Tools.",
-  "@helpWarmupA": {"placeholders": {"settings": {"type": "String"}, "warm": {"type": "String"}, "tool": {"type": "String"}}},
-  "helpPassQ": "Can I keep my gym membership card in the app?",
-  "helpPassA": "Yes: “{row}” in Settings › {section}. It shows the barcode or QR code to scan at the door.",
-  "@helpPassA": {"placeholders": {"row": {"type": "String"}, "section": {"type": "String"}}},
-
-  "helpStepsQ": "Why don’t I see my steps?",
-  "helpStepsA": "Steps are read from Health Connect, which comes with Android 14 and later. On older phones it isn’t available. If you have it, turn on “{row}” in Settings › {section}.",
-  "@helpStepsA": {"placeholders": {"row": {"type": "String"}, "section": {"type": "String"}}},
-  "helpNfcQ": "Can I start my workout by tapping my phone?",
-  "helpNfcA": "Yes, with an NFC sticker: “{row}” in Settings › {section}. Stick it at the gym and tapping it opens today’s workout.",
-  "@helpNfcA": {"placeholders": {"row": {"type": "String"}, "section": {"type": "String"}}},
-  "helpCleanQ": "How do I make the Nutrition screen cleaner?",
-  "helpCleanA": "In Nutrition, tap the sliders button at the top (“{button}”) and turn off whatever you don’t track.",
-  "@helpCleanA": {"placeholders": {"button": {"type": "String"}}},
-
-  "alsoWorksMuscles": "Also works {muscles}",
-  "@alsoWorksMuscles": { "placeholders": { "muscles": { "type": "String" } } },
-
-  "wearSyncAllow": "Allow Bluetooth",
-  "wearSyncSearching": "Looking for the phone…",
-  "wearSyncNotFound": "Phone not found",
-  "wearSyncBluetoothOff": "Bluetooth is off",
-  "watchRow": "Wear OS watch",
-  "watchTitle": "Wear OS watch",
-  "watchSubtitle": "Your routines on your wrist, your workouts back on your phone",
-  "watchPoint1": "Install GymMane on the watch",
-  "watchPoint1Body": "It's the same app as on the phone. Tap to see the install guide.",
-  "watchPoint2": "Open GymMane on both",
-  "watchPoint2Body": "They sync on their own over the Bluetooth that already links phone and watch. No internet.",
-  "watchPoint3": "Train with the watch",
-  "watchPoint3Body": "What you do on the watch reaches the phone the next time both are open.",
-  "watchUse": "Sync with the watch",
-  "watchUseHint": "Only if you have a watch. It asks to use Bluetooth",
-  "watchTurnOnBluetooth": "Turn on Bluetooth",
-  "watchSyncNow": "Sync now",
-  "watchSearching": "Looking for the watch…",
-  "watchSearchingHint": "Open GymMane on the watch if it isn't open yet.",
-  "watchBluetoothOff": "Bluetooth is off.",
-  "watchNotFound": "Couldn't find the watch. Open GymMane on it and try again.",
-  "watchNever": "Not synced yet.",
-  "watchLast": "Synced {when}.",
-  "@watchLast": {"placeholders": {"when": {"type": "String"}}},
-  "watchLastWith": "Synced with {name} {when}.",
-  "@watchLastWith": {"placeholders": {"name": {"type": "String"}, "when": {"type": "String"}}},
-  "watchTip": "Beta: not tested on every watch yet. If it fails, tell us on GitHub.",
-
-  "mineralsTracker": "Iron and potassium",
-  "ironLabel": "Iron",
-  "potassiumLabel": "Potassium",
-  "mineralsCoverage": "{known} of {total} foods today have iron and potassium",
-  "@mineralsCoverage": {"placeholders": {"known": {"type": "int"}, "total": {"type": "int"}}},
-  "mineralsHint": "Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.",
-
-  "qsRow": "Quick Settings tiles",
-  "qsRowHint": "Today's workout or your gym pass, from the top panel",
-  "qsTitle": "Quick Settings tiles",
-  "qsSubtitle": "Pull down Quick Settings and get there in one tap, without looking for the app",
-  "qsToday": "Today's workout",
-  "qsTodayHint": "Like the NFC sticker: opens what's planned for today",
-  "qsPass": "Gym pass",
-  "qsPassHint": "Opens {name} so you can scan it at the door",
-  "@qsPassHint": {"placeholders": {"name": {"type": "String"}}},
-  "qsPassNone": "Add your gym pass first",
-  "qsRest": "Rest day",
-  "qsAdd": "Add",
-  "qsAdded": "Added",
-  "qsManual": "Pull down Quick Settings, tap the pencil and drag the GymMane tile into yours.",
-  "qsPassUse": "Open from Quick Settings",
-  "qsPassUseHint": "The Quick Settings tile opens this pass",
-
-  "measureAbdomen": "Abdomen",
-  "bfNeckBelow": "Neck (below the Adam's apple)",
-  "bfAbdomen": "Abdomen (at the navel)",
-  "bfWaistNarrow": "Waist (narrowest point)",
-  "bfHipWide": "Hip (widest point)",
-
-  "measureBp": "Blood pressure",
-  "measureLeft": "Left",
-  "measureRight": "Right",
-  "measureLeftShort": "L",
-  "measureRightShort": "R",
-  "measureOneValue": "One value",
-  "measureNoteHint": "Note (optional)",
-  "bpHigh": "Systolic",
-  "bpLow": "Diastolic",
-  "bpPulse": "Pulse",
-  "bpPulseAdd": "+ Pulse",
-
-  "autoHold": "Chain timed sets",
-  "autoHoldHint": "After the rest, the next timed set starts on its own",
-
-  "recoveryTitle": "Recovery",
-  "recoverySettingHint": "Sauna, cold and breathing, kept apart from your lifting",
-  "recoveryKindSauna": "Sauna",
-  "recoveryKindCold": "Cold plunge",
-  "recoveryKindContrast": "Contrast",
-  "recoveryKindBreath": "Breathing",
-  "recoveryDescSauna": "Time, heat and rounds",
-  "recoveryDescCold": "Ice bath or cold shower",
-  "recoveryDescContrast": "Hot and cold, round after round",
-  "recoveryDescBreath": "Guided, to slow everything down",
-  "recoveryThisWeek": "This week",
-  "recoveryHeat": "Heat",
-  "recoveryCold": "Cold",
-  "recoveryLog": "Log",
-  "recoveryRecent": "Latest",
-  "recoveryEmpty": "Nothing yet. Log a sauna, a cold plunge or a few minutes of breathing: it stays apart from your workouts.",
-  "recoveryMinutes": "Minutes",
-  "recoveryTemp": "Temperature",
-  "recoveryRounds": "Rounds",
-  "recoveryAdd": "Add",
-  "recoveryNoteHint": "How did it feel? (optional)",
-  "recoveryTimer": "Time it",
-  "recoveryTimerStop": "Stop",
-  "recoveryDeleteTitle": "Delete this entry?",
-  "recoveryRoundsCount": "{n, plural, =1{1 round} other{{n} rounds}}",
-  "@recoveryRoundsCount": {"placeholders": {"n": {"type": "int"}}},
-  "recoveryHomeDetail": "{min} min this week",
-  "@recoveryHomeDetail": {"placeholders": {"min": {"type": "int"}}},
-  "breathIn": "Breathe in",
-  "breathHold": "Hold",
-  "breathOut": "Breathe out",
-  "breathRest": "Rest",
-  "breathBox": "Box",
-  "breathRelax": "Relax",
-  "breathEven": "Even",
-  "breathStart": "Start",
-  "breathAgain": "Again",
-  "breathDone": "Done",
-
-  "mealAiNoData": "The AI answered in words, with no data",
-  "mealAiNoDataHint": "Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.",
-  "mealAiCutOff": "The answer got cut off",
-  "mealAiCutOffHint": "Ask it to send the rest, or to answer with fewer foods.",
-
-  "recoveryGoal": "Goal",
-  "recoveryRest": "Rest",
-  "recoveryStart": "Start timer",
-  "recoveryJustLog": "Log without the timer",
-  "recoveryWhen": "When",
-  "recoveryWhenHelp": "When was the session?",
-  "recoveryErrFuture": "That time hasn't come yet",
-  "recoveryRoundOf": "Round {n} of {total}",
-  "@recoveryRoundOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
-  "recoveryPause": "Pause",
-  "recoveryResume": "Resume",
-  "recoveryNext": "Next",
-  "recoveryFinish": "Finish",
-  "recoveryOvertime": "Extra",
-  "recoveryFeel": "How did it feel?",
-  "recoveryFeelLow": "Worse",
-  "recoveryFeelHigh": "Better",
-  "recoveryGoalHeat": "Heat goal (minutes a week)",
-  "recoveryGoalCold": "Cold goal (minutes a week)",
-  "recoveryOfGoal": "of {min} min this week",
-  "@recoveryOfGoal": {"placeholders": {"min": {"type": "int"}}},
-  "recoveryBestCold": "Longest cold: {time}",
-  "@recoveryBestCold": {"placeholders": {"time": {"type": "String"}}},
-  "recoveryBestHold": "Longest hold: {time}",
-  "@recoveryBestHold": {"placeholders": {"time": {"type": "String"}}},
-  "recoveryMobility": "Mobility and stretching",
-  "recoveryMobilityHint": "Open the stretches in the library",
-  "recoveryTipTitle": "Before you start",
-  "recoveryTipBody": "Drink water, get out if you feel dizzy and never do intense cold alone. If you have a heart or blood pressure condition, ask your doctor first.",
-  "recoveryTipOk": "Got it",
-  "breathRetention": "Retention",
-  "breathRetentionHow": "{breaths} deep breaths, then breathe out and hold as long as is comfortable. {rounds} rounds.",
-  "@breathRetentionHow": {"placeholders": {"breaths": {"type": "int"}, "rounds": {"type": "int"}}},
-  "breathRetentionSafe": "Sit or lie down, never in water or while driving.",
-  "breathFast": "Breathe deep",
-  "breathHoldOut": "Breathe out and hold",
-  "breathRelease": "Breathe",
-  "breathRecover": "Breathe in and hold",
-
-  "bodyLoadSetting": "Count your body weight",
-  "bodyLoadSettingHint": "Volume uses your body weight that day plus the added weight (minus the help on assisted ones). Records still use the added weight.",
-
-  "lengthUnitsLabel": "Body measurements",
-
-  "workoutFullView": "Full view",
-
-  "routineRepeatTag": "Block {n} of {total}",
-  "@routineRepeatTag": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
-  "routineAddAgain": "Add again",
-  "routineAddAgainHint": "Do it again later in this workout, with its own sets",
-  "routineAddedAgain": "Added again at the end",
-  "routineAddedAgainHint": "Drag it to where you do it",
-
-  "restGlowSetting": "Light at the end of rest",
-  "restGlowHint": "The edges of the screen glow when rest is over, so you notice it even if you cannot hear the beep",
-
-  "bodyweightRatio": "Your estimated 1RM is {x}× your body weight",
-  "@bodyweightRatio": {"placeholders": {"x": {"type": "String"}}},
-
-  "healthAddReading": "Add a reading",
-  "healthFromYours": "From Health Connect and your own readings · last 30 days",
-  "reportKindSummary": "Summary",
-  "reportKindSummaryHint": "The period at a glance: totals, records and averages",
-  "reportKindTraining": "Training",
-  "reportKindTrainingHint": "For your coach: every workout with its sets, RPE and notes",
-  "reportKindNutrition": "Nutrition",
-  "reportKindNutritionHint": "For your nutritionist: goals, daily totals and every meal",
-  "reportKindFull": "Everything",
-  "reportKindFullHint": "Training, nutrition, body and health, day by day",
-  "reportKindFullNoFoodHint": "Training, body and health, day by day",
-  "reportKickerTraining": "DETAILED TRAINING REPORT",
-  "reportKickerNutrition": "NUTRITION REPORT",
-  "reportKickerFull": "COMPLETE REPORT",
-  "reportWorkoutLog": "Workout log",
-  "reportFoodLog": "Food log",
-  "reportDayByDay": "Day by day",
-  "reportGoalsLabel": "Daily goal",
-  "reportGoalsRest": "Goal on rest days",
-  "reportKcalOnTarget": "Days within 10 % of the calorie goal",
-  "reportProteinMet": "Days reaching the protein goal",
-  "reportDailyTotals": "Daily totals",
-  "reportDateCol": "DATE",
-  "reportReadings": "{n, plural, one{1 reading} other{{n} readings}}",
-  "@reportReadings": {"placeholders": {"n": {"type": "int"}}},
-  "reportHealthAvg": "Health · daily average",
-  "reportBodyHealth": "Body and health",
-  "reportCopyMarkdown": "Copy as Markdown",
-  "reportDetailCap": "Detailed reports cover up to {n} days, ending on the last day you chose.",
-  "@reportDetailCap": {"placeholders": {"n": {"type": "int"}}},
-  "nutritionCopyDay": "Copy the day",
-  "nutritionCopyFood": "Food only",
-  "nutritionCopyFoodHint": "Meals, foods, calories and macros",
-  "nutritionCopyAll": "The whole day",
-  "nutritionCopyAllHint": "Also your workout, weight and health data",
-
-  "routineGroupHint": "A group is a folder to sort your routines. The exercises stay with the routine.",
-
-  "ramadanSuhoor": "Suhoor",
-  "ramadanIftar": "Iftar",
-  "ramadanMode": "Ramadan mode",
-  "ramadanModeHint": "Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.",
-  "ramadanTimesHint": "Use your city's times and adjust them every few days.",
-  "ramadanDay": "Ramadan · day {n}",
-  "@ramadanDay": {"placeholders": {"n": {"type": "int"}}},
-  "ramadanUntilIftar": "Until iftar",
-  "ramadanEatWindow": "You can eat",
-  "ramadanIftarAt": "Iftar at {time}",
-  "@ramadanIftarAt": {"placeholders": {"time": {"type": "String"}}},
-  "ramadanSuhoorUntil": "Suhoor until {time}",
-  "@ramadanSuhoorUntil": {"placeholders": {"time": {"type": "String"}}},
-  "ramadanSkippedToday": "Not fasting today",
-  "ramadanSkippedHint": "It counts as a day to make up",
-  "ramadanFasted": "{n, plural, =1{1 fast} other{{n} fasts}}",
-  "@ramadanFasted": {"placeholders": {"n": {"type": "int"}}},
-  "ramadanOwed": "{n} to make up",
-  "@ramadanOwed": {"placeholders": {"n": {"type": "int"}}},
-  "ramadanSkip": "Not fasting today",
-  "ramadanSkipUndo": "Fasting today",
-  "ramadanRestart": "Start a new Ramadan",
-  "ramadanRestartBody": "Your fasts and days to make up go back to zero.",
-
-  "trendFullView": "Full view",
-  "trendTop": "Heaviest set",
-  "trendTopAssisted": "Least assistance",
-  "trendReps": "Most reps",
-  "trendVolume": "Volume",
-  "trendTotalReps": "Total reps",
-  "trendSlope": "Trend",
-  "trendFlat": "Steady",
-  "trendUpMonth": "Up about {v} a month",
-  "@trendUpMonth": {"placeholders": {"v": {"type": "String"}}},
-  "trendDownMonth": "Down about {v} a month",
-  "@trendDownMonth": {"placeholders": {"v": {"type": "String"}}},
-  "trendUpWeek": "Up about {v} a week",
-  "@trendUpWeek": {"placeholders": {"v": {"type": "String"}}},
-  "trendDownWeek": "Down about {v} a week",
-  "@trendDownWeek": {"placeholders": {"v": {"type": "String"}}},
-  "trendFlatLine": "Steady over this period",
-  "trendPerMonth": "{v}/mo",
-  "@trendPerMonth": {"placeholders": {"v": {"type": "String"}}},
-  "trendPerWeek": "{v}/wk",
-  "@trendPerWeek": {"placeholders": {"v": {"type": "String"}}},
-  "trendLineHint": "The dashed line is your trend. Drag across the chart to see each day.",
-  "trendNeedMore": "Log it a couple more times in this period to see a trend.",
-  "muscleGoalsHint": "How many hard sets you want for each muscle. Pick a level for all of them, then fine-tune any muscle.",
-  "muscleGoalsAll": "All muscles",
-  "muscleLevelKeep": "Maintain",
-  "muscleLevelLight": "Light",
-  "muscleLevelStandard": "Standard",
-  "muscleLevelHigh": "High",
-  "muscleLevelMax": "Very high",
-  "muscleGoalsWeek": "Per week",
-  "muscleGoalsMonth": "Per month",
-  "muscleGoalOff": "Not training it",
-  "muscleGoalReset": "Same as all",
-  "muscleGoalsEdit": "Goals",
-  "muscleOfGoal": "{done} of {goal}",
-  "@muscleOfGoal": {"placeholders": {"done": {"type": "String"}, "goal": {"type": "String"}}},
-  "muscleGoalsMet": "{n} of {total} muscles on target",
-  "@muscleGoalsMet": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
-
-  "addMusclesWidget": "Add sets per muscle widget",
-  "widgetHintMuscles": "Your sets this week for each muscle, as a list",
-
-  "bodyShareSetting": "Share of body weight",
-  "bodyShareHint": "How much of your weight you move. Push-ups are about 65 %, pull-ups and squats 100 %.",
-  "bodyShareCustom": "Your own · tap to go back to {percent} %",
-  "@bodyShareCustom": {"placeholders": {"percent": {"type": "int"}}},
-
-  "recoveryAdjust": "Adjust",
-  "recoverySpeedTitle": "Your recovery",
-  "recoverySpeedHint": "If the map says a muscle is ready and it still feels sore, pick Slow.",
-  "recoverySpeedLabel": "How fast you recover",
-  "recoverySpeedFast": "Fast",
-  "recoverySpeedNormal": "Normal",
-  "recoverySpeedSlow": "Slow",
-  "recoveryHowItWorks": "It counts every set with its reps, how heavy it was for you (compared with your best on that exercise) and the effort you log: a set to failure tires more than one with 3 reps in reserve, and a long session takes longer to clear.",
-
-  "trendChange": "Change in this period",
-  "trendCount": "Entries",
-  "trendLow": "Lowest",
-
-  "dayTapHint": "Tap an exercise or the time to fix it.",
-
-  "forgotEndTitle": "Forgot to finish?",
-  "forgotEndBody": "Your last set was at {time}. If you stopped there, end the workout at that time so the duration is right.",
-  "@forgotEndBody": {"placeholders": {"time": {"type": "String"}}},
-  "forgotEndAction": "End at {time}",
-  "@forgotEndAction": {"placeholders": {"time": {"type": "String"}}},
-
-  "suppProgressTitle": "Supplement streak",
-  "suppProgressAll": "All supplements",
-  "suppStreakNow": "Streak",
-  "suppStreakBest": "Best streak",
-  "suppThisMonth": "This month",
-  "suppDaysN": "{n, plural, =1{1 day} other{{n} days}}",
-  "@suppDaysN": {"placeholders": {"n": {"type": "int"}}},
-  "suppLegendAll": "All taken",
-  "suppLegendSome": "Some",
-  "suppLegendNone": "Missed",
-  "suppEachOne": "Each one, last 30 days",
-  "suppSince": "Taking it since",
-  "suppTotalTakes": "Times taken",
-  "suppLast30": "Last 30 days",
-  "suppNotDueYet": "Nothing due yet",
-
-  "scanRow": "Scan a barcode",
-  "scanRowHint": "With GymMane Scanner",
-  "scannerTitle": "GymMane Scanner",
-  "scannerKicker": "Community app · not part of GymMane",
-  "scannerBody": "Scan a barcode and it sends you the food, ready to check.",
-  "scannerBody2": "It looks products up online, so it lives in its own app.",
-  "scannerGet": "Get GymMane Scanner",
-
-  "routeDistanceCaps": "DISTANCE",
-  "routeSplits": "Splits",
-  "routePaceCaps": "PACE",
-  "routeLabel": "Route",
-
-  "routeMoving": "Moving time",
-  "routeClimb": "Elevation gain",
-  "routeHeart": "Avg heart rate",
-  "routeSpeed": "Avg speed",
-  "routeEnergy": "Calories",
-
-  "routeBpm": "bpm",
-
-  "routeLook": "Route style",
-  "routeLookNormal": "Normal",
-  "routeLook3d": "3D",
-  "routeLookLed": "LED",
-  "routeLineColor": "Line color",
-  "importRoute": "Import a route",
-  "importRouteHint": "GPX or FIT · Strava, Garmin, Komoot",
-  "routeNoneFound": "No route in that file",
-  "routeAlreadyHere": "Those routes were already here",
-  "routesAdded": "{n, plural, =1{Route added} other{{n} routes added}}",
-  "routeAdd": "Add the route",
-  "routeAddHint": "GPX or FIT from your watch, Strava or Komoot",
-  "@routesAdded": {"placeholders": {"n": {"type": "int"}}},
-
-  "useRuler": "Use the ruler",
-
-  "aiSetting": "Features with AI",
-  "aiSettingHint": "Shows the options to ask your own assistant for a routine or a meal. EnoGym never talks to an AI: you copy and paste.",
-  "importPasteHintNoAi": "Paste a routine here: one shared from EnoGym, JSON or CSV.",
-
-  "momentAddNote": "Add a note",
-  "momentNoteTitle": "Photo note",
-  "momentNoteHint": "Pump, lighting, time of day…",
-
-  "saveChangesPickBody": "Pick the changes to keep. Next time you start the routine, it will have them.",
-
-  "stretchStartNow": "Start now",
-  "stretchStartHint": "A session with just this stretch, to log it",
-  "stretchAddToSession": "Add to the workout",
-  "stretchAddHint": "It goes into the workout you have open",
-
-  "hevyPasteRow": "Paste a workout from Hevy",
-  "hevyPasteHint": "In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.",
-  "hevyPasteNothing": "No sets in this text yet.",
-  "hevyImport": "Add to history",
-
-  "routesBeta": "Routes",
-  "routesBetaHint": "Runs, rides and hikes from GPX or FIT files",
-
-  "routeBestsCaps": "BESTS",
-  "routeRecord": "Record",
-  "routeLongest": "Longest",
-  "routeYourBest": "Your best {time}",
-  "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
-
-  "widgetGlassSetting": "See-through background",
-  "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred."
+  "ownPaletteOriginal": "Original warm neutral"
 }

@@ -9,6 +9,8 @@ import 'app_localizations.dart';
 import 'catalog_es.dart';
 import 'catalog_it.dart';
 import 'catalog_pt.dart';
+import 'catalog_ru.dart';
+import 'catalog_uk.dart';
 import 'catalog_vi.dart';
 import 'catalog_zh.dart';
 
@@ -36,8 +38,8 @@ String groupedInt(int n) {
   return (_grouped[locale] ??= NumberFormat.decimalPattern(locale)).format(n);
 }
 
-const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'zh': kExerciseNameZh};
-const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
+const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'ru': kExerciseNameRu, 'uk': kExerciseNameUk, 'zh': kExerciseNameZh};
+const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'ru': kExerciseStepsRu, 'uk': kExerciseStepsUk, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
 
 String appLanguage = 'en';
 AppLocalizations t = lookupAppLocalizations(const Locale('en'));
@@ -158,6 +160,9 @@ extension GymL10n on AppLocalizations {
         'stronglifts' => tplStronglifts,
         'startingstrength' => tplStartingstrength,
         'rr' => tplRr,
+        'calis-push' => tplCalisPush,
+        'calis-pull' => tplCalisPull,
+        'calis-squat' => tplCalisSquat,
         _ => tplHome,
       };
 
@@ -197,6 +202,20 @@ extension GymL10n on AppLocalizations {
         'Normal' => bmiNormal,
         'Overweight' => bmiOverweight,
         _ => bmiObese,
+      };
+
+  String activityHint(double v) => switch (v) {
+        1.2 => actSedentaryHint,
+        1.375 => actLightHint,
+        1.725 => actActiveHint,
+        _ => actModerateHint,
+      };
+
+  String activityKey(double v) => switch (v) {
+        1.2 => 'Sedentary',
+        1.375 => 'Light',
+        1.725 => 'Active',
+        _ => 'Moderate',
       };
 
   String activityName(String key) => switch (key) {

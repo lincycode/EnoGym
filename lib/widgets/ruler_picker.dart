@@ -249,6 +249,16 @@ class _SnapPhysics extends ScrollPhysics {
 
 const rulerCleared = double.nan;
 
+class RulerUnit {
+  const RulerUnit(this.label, {required this.max, required this.step, required this.toBase, required this.fromBase});
+
+  final String label;
+  final double max;
+  final double step;
+  final double Function(double) toBase;
+  final double Function(double) fromBase;
+}
+
 Future<double?> askRuler(
   BuildContext context, {
   required String title,
@@ -268,11 +278,32 @@ Future<double?> askRuler(
   String Function(double value)? previewLabel,
   bool typedDecimals = false,
   bool typeFirst = false,
+  List<RulerUnit> units = const [],
+  ValueChanged<String>? onUnit,
 }) async {
+  final startUnit = unit;
+  var picked = units.indexWhere((u) => u.label == unit);
+  if (picked >= 0) {
+    max = units[picked].max;
+    step = units[picked].step;
+  }
   final typedIsDecimal = typedDecimals || step != step.roundToDouble();
   double fit2(double typed) => (typed.clamp(min, max) * 100).round() / 100;
   var current = value.clamp(min, max).toDouble();
-  final decimals = step == step.roundToDouble() ? 0 : (step < 0.1 || step * 10 != (step * 10).roundToDouble() ? 2 : 1);
+  var decimals = step == step.roundToDouble() ? 0 : (step < 0.1 || step * 10 != (step * 10).roundToDouble() ? 2 : 1);
+  void switchTo(int i) {
+    final base = units[picked].toBase(current);
+    picked = i;
+    unit = units[i].label;
+    max = units[i].max;
+    step = units[i].step;
+    decimals = step == step.roundToDouble() ? 0 : (step < 0.1 || step * 10 != (step * 10).roundToDouble() ? 2 : 1);
+    current = ((units[i].fromBase(base) / step).round() * step).clamp(min, max).toDouble();
+  }
+  double done(double v) {
+    if (unit != startUnit) onUnit?.call(unit);
+    return v;
+  }
   String show(double v) {
     if (format != null) return format(v);
     final exact = (v * 100).round() / 100;
@@ -316,6 +347,7 @@ Future<double?> askRuler(
           ],
         ));
         final ruler = RulerPicker(
+          key: ValueKey(unit),
           value: current,
           min: min,
           max: max,
@@ -337,9 +369,22 @@ Future<double?> askRuler(
               const SizedBox(height: 14),
               Row(children: [
                 Expanded(
-                  child: Text(titleCase(title),
+                  child: Text(titleCase(unit == startUnit ? title : title.replaceAll(startUnit.toUpperCase(), unit.toUpperCase())),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
                 ),
+                if (picked >= 0) ...[
+                  const SizedBox(width: 8),
+                  Ltr(child: SegToggle([
+                    for (final (i, u) in units.indexed)
+                      SegOption(u.label, i == picked, () {
+                        if (i == picked) return;
+                        HapticFeedback.selectionClick();
+                        setSheet(() => switchTo(i));
+                      }),
+                  ], hPad: 12, vPad: 6)),
+                ],
                 Semantics(
                   button: true,
                   label: valueLabel ?? title,
@@ -353,7 +398,7 @@ Future<double?> askRuler(
                         return;
                       }
                       if (typeFirst) fit.setTypeNumbers(true);
-                      Navigator.of(sheet).pop(fit2(typed));
+                      Navigator.of(sheet).pop(done(fit2(typed)));
                     },
                     child: Padding(
                       padding: const EdgeInsets.all(8),

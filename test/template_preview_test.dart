@@ -30,9 +30,9 @@ void main() {
 
   ProgramTemplate template(String id) => kProgramTemplates.firstWhere((p) => p.id == id);
 
-  test('all ten templates resolve completely without changing stored data', () {
+  test('all templates resolve completely without changing stored data', () {
     final before = jsonEncode(fit.toJson());
-    expect(kProgramTemplates, hasLength(10));
+    expect(kProgramTemplates, hasLength(13));
     for (final source in kProgramTemplates) {
       final preview = fit.previewTemplate(source);
       expect(preview.canApply, isTrue, reason: source.name);

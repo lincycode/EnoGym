@@ -50,7 +50,7 @@ class _ProgramTemplateSheetState extends State<ProgramTemplateSheet> {
     builder: (context, _) {
       final gc = context.gc;
       final preview = fit.previewTemplate(widget.template);
-      final canSchedule = fit.canScheduleTemplate;
+      final canSchedule = fit.canScheduleTemplate && preview.days.any((day) => day.weekday != null);
       return Container(
         key: const ValueKey('program-template-preview'),
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),

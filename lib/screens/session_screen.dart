@@ -8,6 +8,8 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
+import '../services/librepods_hrm.dart';
+import '../services/heart_rate.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -22,6 +24,7 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/share_cards.dart';
+import '../widgets/stopwatch_card.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/svg_icon.dart';
@@ -33,6 +36,24 @@ import 'tool_detail_screen.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
 import 'sticker_screen.dart';
+
+final _clocks = ValueNotifier<Set<String>>(const {});
+int? _clocksOf;
+
+Set<String> _openClocks() {
+  final id = identityHashCode(fit.session);
+  if (_clocksOf != id) {
+    _clocksOf = id;
+    _clocks.value = const {};
+  }
+  return _clocks.value;
+}
+
+void _toggleClock(String exId) {
+  final open = {..._openClocks()};
+  if (!open.remove(exId)) open.add(exId);
+  _clocks.value = open;
+}
 
 class SessionScreen extends StatelessWidget {
   const SessionScreen({super.key});
@@ -126,7 +147,7 @@ class SessionScreen extends StatelessWidget {
                       child: _guard(
                         locked,
                         GestureDetector(
-                          onTap: () => showExercisePreview(context, def),
+                          onTap: () => showExercisePreview(context, def, details: true),
                           child: ExerciseMedia(
                               ex: def, height: 104, radius: 18, live: true, loops: loops),
                         ),
@@ -141,7 +162,7 @@ class SessionScreen extends StatelessWidget {
                 _guard(
                   locked,
                   GestureDetector(
-                    onTap: () => showExercisePreview(context, def),
+                    onTap: () => showExercisePreview(context, def, details: true),
                     child: ExerciseMedia(ex: def, height: 170, live: true, loops: loops),
                   ),
                 ),
@@ -384,7 +405,7 @@ class SessionScreen extends StatelessWidget {
               _guard(
                 locked,
                 GestureDetector(
-                  onTap: def == null ? null : () => showExercisePreview(context, def),
+                  onTap: def == null ? null : () => showExercisePreview(context, def, details: true),
                   child: SizedBox(
                     width: 46,
                     height: 46,
@@ -451,6 +472,16 @@ class SessionScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
               child: LastSetNotes(exerciseId: ex.id, nth: nth),
             ),
+          ValueListenableBuilder<Set<String>>(
+            valueListenable: _clocks,
+            builder: (_, open, _) =>
+                !locked && mode.isEmpty && _clocksOf == identityHashCode(fit.session) && open.contains(ex.id)
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
+                    child: StopwatchCard(key: ValueKey('clock-${ex.id}'), compact: true),
+                  )
+                : const SizedBox.shrink(),
+          ),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
@@ -505,7 +536,7 @@ class SessionScreen extends StatelessWidget {
         padding: sheetPad(sheet),
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -525,6 +556,10 @@ class SessionScreen extends StatelessWidget {
                     Navigator.pop(sheet);
                     showExerciseHistorySheet(context, ex.id);
                   }),
+                OptionItem(t.newNote, icon: PhosphorIconsRegular.pushPin, onTap: () {
+                  Navigator.pop(sheet);
+                  showWorkoutNoteEditor(context, ex.id);
+                }),
                 if (mode != 'cardio' && repsOnly)
                   OptionItem(sentenceCase(t.addWeightAction), icon: PhosphorIconsRegular.barbell, onTap: () {
                     Navigator.pop(sheet);
@@ -551,6 +586,12 @@ class SessionScreen extends StatelessWidget {
                       icon: PhosphorIconsRegular.ruler, onTap: () {
                     Navigator.pop(sheet);
                     fit.setExerciseDistance(ex.id, fit.isMiFor(ex.id) ? 'km' : 'mi');
+                  }),
+                if (mode.isEmpty)
+                  OptionItem(t.stopwatch,
+                      icon: PhosphorIconsRegular.timer, selected: _clocksOf == identityHashCode(s) && _clocks.value.contains(ex.id), onTap: () {
+                    Navigator.pop(sheet);
+                    _toggleClock(ex.id);
                   }),
                 OptionItem(t.addNote, icon: PhosphorIconsRegular.notePencil, onTap: () {
                   Navigator.pop(sheet);
@@ -637,8 +678,12 @@ class SessionScreen extends StatelessWidget {
 
   String _prevLabel(LoggedSet p, int exIdx) {
     final id = fit.session?.exercises[exIdx].id;
-    if ((p.km ?? 0) > 0 || p.sec != null) return fit.loggedSetLabel(p, id: id);
-    return p.weight > 0 ? fit.loggedSetLabel(p, id: id) : (p.sided ? '×${t.sidesReps(p.left!, p.right!)}' : '×${p.reps}');
+    if ((p.km ?? 0) > 0) return fit.loggedSetLabel(p, id: id);
+    final timed = p.sec != null && p.reps <= 0;
+    final first = timed ? durationLabel(p.sec!) : (p.sided ? t.sidesReps(p.left!, p.right!) : '${p.reps}');
+    if (p.weight <= 0) return timed ? first : '×$first';
+    final w = id == null ? fit.weightValue(p.weight) : fit.weightValueFor(id, p.weight);
+    return timed ? '$first × $w' : '$first×$w';
   }
 
   Widget _prevCell(GymColors gc, int exIdx, int j, LoggedSet? prev, bool locked) {
@@ -985,7 +1030,52 @@ class SessionScreen extends StatelessWidget {
               ),
             ),
           ],
+          if (ex != null && fit.modeOf(ex.id).isEmpty) ...[
+            const SizedBox(width: 8),
+            ValueListenableBuilder<Set<String>>(
+              valueListenable: _clocks,
+              builder: (_, open, _) {
+                final on = _clocksOf == identityHashCode(fit.session) && open.contains(ex.id);
+                return Semantics(
+                  button: true,
+                  selected: on,
+                  label: t.stopwatch,
+                  child: Pressable(
+                    scale: 0.94,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      _toggleClock(ex.id);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: on ? gc.bgRaised2 : null,
+                        borderRadius: BorderRadius.circular(100),
+                        border: Border.all(color: on ? gc.bgRaised2 : gc.border),
+                      ),
+                      child: Icon(on ? PhosphorIconsFill.timer : PhosphorIconsRegular.timer,
+                          size: 13, color: on ? gc.text : gc.textSecondary),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+          if (ex != null && !WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot)) ...[
+            const SizedBox(width: 8),
+            WorkoutNoteChip(exerciseId: ex.id),
+          ],
         ]),
+        if (ex != null && fit.modeOf(ex.id).isEmpty)
+          ValueListenableBuilder<Set<String>>(
+            valueListenable: _clocks,
+            builder: (_, open, _) => _clocksOf == identityHashCode(fit.session) && open.contains(ex.id)
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: StopwatchCard(key: ValueKey('clock-${ex.id}'), compact: true),
+                  )
+                : const SizedBox.shrink(),
+          ),
         if (ex != null && WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot)) ...[
           const SizedBox(height: 12),
           WorkoutNoteStrip(exerciseId: ex.id, slot: ex.routineSlot, onDark: true),
@@ -1282,6 +1372,27 @@ class SessionScreen extends StatelessWidget {
     ]);
   }
 
+  Widget _liveBpm(GymColors gc) => ListenableBuilder(
+        listenable: Listenable.merge([HeartRate.strap.bpm, LiveHeartRate.bpm]),
+        builder: (_, _) {
+          final bpm = HeartRate.strap.bpm.value ?? LiveHeartRate.bpm.value;
+          return bpm == null
+            ? const SizedBox.shrink()
+            : Semantics(
+                label: '$bpm ${t.healthBpm}',
+                excludeSemantics: true,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 12),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(PhosphorIconsRegular.heart, size: 15, color: gc.textSecondary),
+                    const SizedBox(width: 6),
+                    RollingText('$bpm', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
+                  ]),
+                ),
+              );
+        },
+      );
+
   Widget _liveBar(GymColors gc, bool locked) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1314,6 +1425,7 @@ class SessionScreen extends StatelessWidget {
             ]),
           ),
         Row(children: [
+          _liveBpm(gc),
           _ticking(() => RollingText(fit.elapsedLabel,
               style: AppTheme.f(18,
                   weight: FontWeight.w700, color: fit.sessionPaused ? gc.textSecondary : gc.text))),
@@ -1472,14 +1584,25 @@ class SessionScreen extends StatelessWidget {
 
   List<Widget> _cells(GymColors gc, int exIdx, int j, SessionSet st, String mode, bool repsOnly, {bool list = false}) {
     final cardio = mode == 'cardio';
-    Widget Function(
+    final exId = fit.session!.exercises[exIdx].id;
+    final sided = fit.isSidedReps(exId);
+    final count = switch (mode) {
+      'cardio' => 2,
+      'time' => repsOnly ? 1 : 2,
+      _ => (sided ? 2 : 1) + (repsOnly ? 0 : 1),
+    };
+    final big = !list && !_showsEffort(mode) && count <= 2;
+    Widget step(
       GymColors gc,
       String value,
       VoidCallback dec,
       VoidCallback inc,
       double minW, {
       required void Function(BuildContext) onEdit,
-    }) step = list ? _pillCell : _miniStepper;
+    }) =>
+        list
+            ? _pillCell(gc, value, dec, inc, minW, onEdit: onEdit)
+            : _miniStepper(gc, value, dec, inc, big ? minW * 1.25 : minW, onEdit: onEdit, big: big);
     Widget repsStep() => step(
           gc,
           '${st.reps}',
@@ -1506,8 +1629,6 @@ class SessionScreen extends StatelessWidget {
       ]);
     }
 
-    final exId = fit.session!.exercises[exIdx].id;
-    final sided = fit.isSidedReps(exId);
     Widget repsLeft() => step(
           gc,
           '${st.reps}',
@@ -1558,6 +1679,11 @@ class SessionScreen extends StatelessWidget {
             unit: fit.unitsFor(exId),
             typedDecimals: true,
             typeFirst: true,
+            units: [
+              RulerUnit('kg', max: 700, step: fit.rulerStepIn(false), toBase: (v) => v, fromBase: (v) => v),
+              RulerUnit('lb', max: 1540, step: fit.rulerStepIn(true), toBase: fit.lbToKg, fromBase: fit.kgToLb),
+            ],
+            onUnit: (u) => fit.setExerciseUnits(exId, u),
             onSave: (v) => fit.setSessionWeightShown(exIdx, j, v),
           ),
         );
@@ -1967,7 +2093,7 @@ class SessionScreen extends StatelessWidget {
           return Container(
             padding: sheetPad(sheet),
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2024,6 +2150,7 @@ class SessionScreen extends StatelessWidget {
     VoidCallback inc,
     double minW, {
     required void Function(BuildContext) onEdit,
+    bool big = false,
   }) {
     Widget b(String g, String semantic, VoidCallback t) => Semantics(
           button: true,
@@ -2062,7 +2189,7 @@ class SessionScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               alignment: Alignment.center,
               child: RollingText(value,
-                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                  style: AppTheme.f(big ? 19 : 15, weight: big ? FontWeight.w800 : FontWeight.w700, color: gc.text)),
             ),
           ),
           const SizedBox(width: 3),
@@ -2085,8 +2212,12 @@ class SessionScreen extends StatelessWidget {
     String Function(double)? format,
     bool typedDecimals = false,
     bool typeFirst = false,
+    List<RulerUnit> units = const [],
+    ValueChanged<String>? onUnit,
   }) async {
     final v = await askRuler(context,
+        units: units,
+        onUnit: onUnit,
         title: title,
         value: value,
         min: 0,
@@ -2314,6 +2445,10 @@ class SessionScreen extends StatelessWidget {
                       child: Rise(index: 3, child: _levelUpCard(context, gc, fit.summaryLevelUp!)),
                     ),
             ),
+            if (fit.filedSession != null && fit.isCardioSession(fit.filedSession!)) ...[
+              const SizedBox(height: 10),
+              Rise(index: 3, child: SessionFeelCard(fit.filedSession!)),
+            ],
             if (fit.askCheckIn && fit.filedSession != null) ...[
               const SizedBox(height: 10),
               Rise(index: 3, child: CheckInCard(fit.filedSession!)),
@@ -2359,6 +2494,18 @@ class SessionScreen extends StatelessWidget {
                 ),
               ]),
             ),
+            if (fit.sessionRoutine != null && fit.sessionEditedRoutine) ...[
+              const SizedBox(height: 10),
+              Rise(
+                index: 4,
+                child: GhostButton(
+                  label: t.saveToRoutine,
+                  icon: PhosphorIconsRegular.listChecks,
+                  highlight: true,
+                  onTap: () => _saveRoutine(context),
+                ),
+              ),
+            ],
             const SizedBox(height: 10),
             Rise(
               index: 4,
@@ -2379,12 +2526,12 @@ class SessionScreen extends StatelessWidget {
                 ),
               ),
             ],
-            if (fit.sessionRoutine == null || fit.sessionEditedRoutine) ...[
+            if (fit.sessionRoutine == null) ...[
               const SizedBox(height: 10),
               Rise(
                 index: 6,
                 child: GhostButton(
-                  label: fit.sessionRoutine == null ? t.saveAsRoutine : t.saveToRoutine,
+                  label: t.saveAsRoutine,
                   icon: PhosphorIconsRegular.listChecks,
                   onTap: () => _saveRoutine(context),
                 ),
@@ -2397,7 +2544,7 @@ class SessionScreen extends StatelessWidget {
   }
 
   Widget _nextRoutineCard(GymColors gc, Routine next) {
-    final today = fit.routinesOn(DateTime.now());
+    final today = fit.routinesOn(todayDate());
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       decoration: BoxDecoration(
@@ -3278,18 +3425,7 @@ void showSessionOverview(BuildContext context) {
                     style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ),
               const SizedBox(height: 16),
-              Flexible(
-                child: ReorderableListView.builder(
-                  shrinkWrap: true,
-                  buildDefaultDragHandles: false,
-                  itemCount: s.exercises.length,
-                  onReorder: fit.reorderSessionExercise,
-                  onReorderStart: reorderPicked,
-                  onReorderEnd: reorderDropped,
-                  proxyDecorator: liftedRow(16),
-                  itemBuilder: (context, i) => _overviewRow(sheet, gc, s, i),
-                ),
-              ),
+              Flexible(child: _OverviewList(sheet: sheet, session: s)),
               const SizedBox(height: 10),
               OptionGroup([
                 OptionItem(t.lightSession,
@@ -3308,6 +3444,47 @@ void showSessionOverview(BuildContext context) {
       },
     ),
   );
+}
+
+class _OverviewList extends StatefulWidget {
+  const _OverviewList({required this.sheet, required this.session});
+
+  final BuildContext sheet;
+  final WorkoutSession session;
+
+  @override
+  State<_OverviewList> createState() => _OverviewListState();
+}
+
+class _OverviewListState extends State<_OverviewList> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.session;
+    final gc = context.gc;
+    return ScrollFade(
+      controller: _scroll,
+      fade: 48,
+      child: ReorderableListView.builder(
+        scrollController: _scroll,
+        shrinkWrap: true,
+        buildDefaultDragHandles: false,
+        itemCount: s.exercises.length,
+        onReorder: fit.reorderSessionExercise,
+        onReorderStart: reorderPicked,
+        onReorderEnd: reorderDropped,
+        proxyDecorator: liftedRow(16),
+        itemBuilder: (context, i) => _overviewRow(widget.sheet, gc, s, i),
+      ),
+    );
+  }
 }
 
 Widget _overviewRow(BuildContext sheet, GymColors gc, WorkoutSession s, int i) {
@@ -3805,7 +3982,7 @@ void showSessionMusclesSheet(BuildContext context) {
           padding: sheetPad(sheet),
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.86),
           decoration: sheetDecoration(gc),
-          child: SingleChildScrollView(
+          child: SheetScroll(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,

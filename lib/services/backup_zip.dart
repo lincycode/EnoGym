@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:sync/detailed_muscles.dart';
 import 'package:sync/sync.dart';
 
 import '../models/exercise.dart';
@@ -27,7 +28,7 @@ const String _alarmDir = 'alarm';
 bool looksLikeZip(Uint8List b) =>
     b.length > 4 && b[0] == 0x50 && b[1] == 0x4B && (b[2] == 0x03 || b[2] == 0x05 || b[2] == 0x07);
 
-Future<Uint8List> buildBackupZip() async {
+Future<Uint8List> buildBackupZip({Map<String, dynamic>? ledger}) async {
   final data = fit.toJson();
   final archive = Archive();
   final used = <String>{};
@@ -123,6 +124,7 @@ Future<Uint8List> buildBackupZip() async {
 
   archive.addFile(
       ArchiveFile.string(kBackupJsonEntry, const JsonEncoder.withIndent('  ').convert(Store.finite(data))));
+  if (ledger != null) archive.addFile(ArchiveFile.string(syncLedgerEntry, jsonEncode(ledger)));
   return ZipEncoder().encodeBytes(archive);
 }
 
@@ -272,10 +274,13 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   return true;
 }
 
-Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) async {
-  if (fit.session?.complete == false) return null;
+Map<String, dynamic> localSyncState() => jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
+
+Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer, SyncLedger? ledger}) async {
+  if (fit.session?.complete == false || fit.recoveryLive != null) return null;
   final Archive archive;
   final Map<String, dynamic> incoming;
+  SyncLedger? theirs;
   try {
     archive = ZipDecoder().decodeBytes(zipBytes);
     final jsonFile = _findJson(archive);
@@ -283,12 +288,15 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     final decoded = jsonDecode(utf8.decode(jsonFile.readBytes() ?? const []));
     if (decoded is! Map<String, dynamic>) return null;
     incoming = decoded;
+    final stamps = archive.findFile(syncLedgerEntry)?.readBytes();
+    if (ledger != null && stamps != null) theirs = SyncLedger.fromJson(jsonDecode(utf8.decode(stamps)));
   } catch (_) {
     return null;
   }
   fit.persistNow();
   final revision = fit.dataRevision;
-  final local = jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
+  final local = localSyncState();
+  ledger?.observe(local, DateTime.now().millisecondsSinceEpoch);
   final added = <String>{};
   var committed = false;
   try {
@@ -308,7 +316,7 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
 
     // Rename only the incoming snapshot, so equal filenames on two devices
     // cannot redirect an existing local record to somebody else's photo.
-    final used = stringsIn(mergeStates(local, incoming, incomingNewer: incomingNewer));
+    final used = stringsIn(mergeTracked(local, incoming, incomingNewer: incomingNewer, mine: ledger, theirs: theirs).state..remove(detailedMusclesKey));
     final renames = <String, String>{};
     for (final g in mediaGroups) {
       final map = incoming[g];
@@ -317,19 +325,24 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
         if (e.key is! String || e.value is! String || !used.contains(e.key)) continue;
         final bytes = archive.findFile(e.value as String)?.readBytes();
         if (bytes == null) return null;
-        final base = await MediaStore.saveSynced(MediaStore.extOf(e.value as String), bytes, added);
+        final base = await MediaStore.saveSynced(MediaStore.extOf(e.value as String), bytes, added, original: e.key as String);
         if (base == null) return null;
         renames[e.key as String] = base;
       }
     }
+    final detail = incoming.remove(detailedMusclesKey);
     final renamed = renameStrings(incoming, renames) as Map<String, dynamic>;
-    final out = mergeStates(local, renamed, incomingNewer: incomingNewer);
-    if (fit.dataRevision != revision || fit.session?.complete == false) return null;
+    if (detail != null) renamed[detailedMusclesKey] = detail;
+    final merge = mergeTracked(local, renamed, incomingNewer: incomingNewer, mine: ledger, theirs: theirs);
+    final out = merge.state;
+    if (fit.dataRevision != revision || fit.recoveryLive != null || _stateKey(localSyncState()) != _stateKey(local) || fit.session?.complete == false) return null;
     if (sameState(local, out)) {
+      ledger?.adopt(merge, syncRecords(local));
       committed = true;
       return false;
     }
     if (!fit.tryApplyBackup(out)) return null;
+    ledger?.adopt(merge, syncRecords(localSyncState()));
     committed = true;
     return true;
   } catch (_) {
@@ -341,6 +354,11 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     }
   }
 }
+
+String _stateKey(Map<String, dynamic> state) => jsonEncode({
+      for (final e in state.entries)
+        if (!syncLocalOnly(e.key)) e.key: e.value,
+    });
 
 ArchiveFile? _findJson(Archive a) {
   ArchiveFile? fallback;

@@ -104,6 +104,7 @@
   "logBodyweight": "ثبت وزن بدن",
   "trackWeight": "وزنت را در طول زمان دنبال کن",
   "muscleMap": "نقشه عضلات",
+  "bodyMap": "نقشه بدن",
   "days7": "۷ر",
   "days30": "۳۰ر",
   "days90": "۹۰ر",
@@ -468,7 +469,6 @@
   "diffIntermediate": "متوسط",
   "about": "درباره",
   "version": "نسخه {v}",
-  "aboutBlurb": "ساخته توسط وزنه‌زن‌ها، برای وزنه‌زن‌ها.",
   "freeForever": "برای همیشه رایگان",
   "freeForeverWhy": "بدون اشتراک، بدون تبلیغ، بدون پرداخت اجباری.",
   "fullyOffline": "کاملاً آفلاین",
@@ -736,6 +736,8 @@
   "alarmStyleTitle": "وقتی استراحت تمام شد",
   "alarmStyleLoud": "همیشه زنگ بزن",
   "alarmStyleQuiet": "پیروی از حالت بی‌صدا",
+  "alarmStyleVibrate": "فقط لرزش",
+  "alarmStyleHint": "همیشه زنگ بزن از حجم آلارم استفاده می‌کند، حتی در بی‌صدا. پیروی از بی‌صدا از حجم اعلان استفاده می‌کند و وقتی گوشی بی‌صداست فقط می‌لرزد.",
   "suggestedPicks": "پیشنهادی برای تو",
   "moreOptions": "گزینه‌های بیشتر",
   "suggestInWorkouts": "پیشنهاد در تمرین‌های سریع",
@@ -1519,7 +1521,6 @@
   "momentsDays": "روزهای دارای عکس",
   "awardsPick": "انتخاب برای نمایه",
   "awardsPickHint": "روی آن‌هایی که در نمایه می‌خواهی بزن",
-
   "gymPassPicture": "ذخیرهٔ عکسی از کد",
   "gymPassPictureHint": "برای کدهایی که برنامه نمی‌خواند: عکست را با بیشترین روشنایی نشان می‌دهد",
   "gymPassPictureFormat": "عکس",
@@ -1530,7 +1531,6 @@
   "rotatePhoto": "چرخاندن",
   "cardioNoSets": "کاردیو در ست‌های هفتگی هر عضله حساب نمی‌شود",
   "estOneRm": "1RM تخمینی",
-
   "newInWorkout": "تازه در این تمرین",
   "newInWorkoutHint": "آن را با ست‌هایی که همین الان زدی به {routine} اضافه کن. بقیهٔ برنامه تغییر نمی‌کند.",
   "addedToRoutine": "اضافه شد",
@@ -1603,7 +1603,6 @@
   "healthLinkDenied": "Health Connect اجازه نداد",
   "healthOpenSettings": "باز کردن",
   "hrMaxShort": "بیشینه {bpm}",
-
   "setNote": "یادداشت این ست",
   "setNoteHint": "گرفتن، یک درد، نکته‌ای که جواب داد…",
   "setNoteLast": "دفعهٔ قبل: {note}",
@@ -1662,17 +1661,13 @@
   "circuitNoSteps": "دست‌کم یک حرکت اضافه کن",
   "circuitPrevious": "قبلی",
   "circuitUpNext": "الان",
-
   "onbHello": "سلام، {name}",
   "onbPlaceHero": "حرکتی که می‌توانی انجام دهی",
-
   "settingsRests": "استراحت",
   "settingsDuring": "هنگام تمرین",
   "settingsLook": "ظاهر",
-
   "importCardTitle": "تمرین‌هایت را اینجا بیاور",
   "importCardBody": "از Hevy، Strong، FitNotes و بیشتر",
-
   "homeCardsTitle": "کارت‌های خانه",
   "homeCardsHint": "هرچه روشن کنی در خانه نشان داده می‌شود",
   "homeCardFocus": "امروز",
@@ -1744,12 +1739,9 @@
   "reportSharePdf": "اشتراک PDF",
   "reportShareCsv": "خروجی CSV",
   "reportShareCsvBoth": "خروجی CSV (تمرین‌ها و تغذیه)",
-
   "newExerciseHint": "فقط نام لازم است. بقیه کمک می‌کند، ولی می‌توانی بعداً اضافه کنی.",
-
   "supportThanksTitle": "ممنون که اینجایی 🤍",
   "supportThanksBody": "GymMane رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐",
-
   "recapPull": "برای دیدن {month} خود به کشیدن ادامه دهید",
   "recapRelease": "رها کنید",
   "recapHi": "سلام، {name}",
@@ -1825,7 +1817,6 @@
   "recapFoodWaterLabel": "آب/روز",
   "recapFoodTimes": "{n, plural, other{{n} روز}}",
   "recapFoodStarKicker": "غذای ماه تو",
-
   "quickAddAmount": "چقدر خوردی",
   "dishArchive": "بایگانی",
   "dishUnarchive": "بازگرداندن",
@@ -2237,16 +2228,13 @@
   "waterExplain": "حدود ۳۵ میلی‌لیتر برای هر کیلو وزن بدن، به‌علاوه کمی بیشتر برای هر دقیقه تمرین. روزهای گرم بیشتر بنوش.",
   "autoBackupSync": "همگام‌سازی همین حالا",
   "autoBackupMerged": "تغییرات دستگاه‌های دیگرت رسید",
-  "autoBackupSyncHint": "این پوشه را با Syncthing به اشتراک بگذار تا هر دستگاه آنچه دیگران اینجا می‌گذارند را بیاورد. ادغام هرگز چیزی را پاک نمی‌کند.",
   "webPhoneFolder": "پوشه مشترک",
   "webPhoneFolderHow": "هنگام نصب سرور انتخاب می‌شود. برای تغییرش، GYMMANE_SYNC را در فایل ‎.env سرور تنظیم کن و دوباره راه‌اندازی‌اش کن.",
   "webPhoneOffHow": "برای روشن کردنش، GYMMANE_SYNC=off را از فایل ‎.env سرور حذف کن و دوباره راه‌اندازی‌اش کن.",
   "webPhoneDevices": "{n, plural, =0{هنوز هیچ گوشی‌ای همگام نشده} other{{n} گوشی همگام شده}}",
   "webPhoneError": "خواندن پوشه ممکن نشد: {error}",
-
   "duplicateExercise": "تکثیر",
   "exerciseCopyName": "{name} (کپی)",
-
   "appIcon": "آیکون برنامه",
   "appIconColors": "رنگ‌ها",
   "appIconDefault": "اصلی",
@@ -2309,7 +2297,6 @@
   "routineNotesAdded": "یادداشت‌های روتین اضافه شد",
   "todayNotNow": "الان نه",
   "todayRestBody": "استراحت هم بخشی از برنامه است. عضله‌هایت وقتی ریکاوری می‌کنی رشد می‌کنند.",
-
   "webSignOut": "خروج",
   "wearSyncTitle": "گوشی",
   "wearSyncNever": "هنوز همگام نشده",
@@ -2396,7 +2383,6 @@
   "watchLast": "همگام‌شده {when}.",
   "watchLastWith": "با {name} همگام‌شده {when}.",
   "watchTip": "بتا: هنوز روی همهٔ ساعت‌ها آزمایش نشده. اگر کار نکرد، در GitHub بگو.",
-
   "bfAbdomen": "شکم (هم‌تراز ناف)",
   "bfHipWide": "باسن (پهن‌ترین قسمت)",
   "bfNeckBelow": "گردن (زیر سیب آدم)",
@@ -2428,7 +2414,6 @@
   "qsTitle": "کاشی‌های تنظیمات سریع",
   "qsToday": "تمرین امروز",
   "qsTodayHint": "مثل برچسب NFC: آنچه امروز برنامه دارید را باز می‌کند",
-
   "jumpSet": "ست پرشی",
   "jumpSetHint": "بعد از هر حرکت زنجیری هم استراحت کن، بعد برو سراغ بعدی.",
   "jumpSetLink": "تبدیل به ست پرشی",

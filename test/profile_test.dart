@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/nutrition.dart';
+import 'package:gymmane/models/profile.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/recap_screen.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -116,7 +117,7 @@ void main() {
     expect(fit.profileMedals, [AwardId.workouts10]);
 
     fit.toggleProfileMedal(AwardId.workouts10);
-    expect(fit.profileMedals.length, AwardId.values.length, reason: 'sin ninguna elegida vuelve a enseñarlas todas');
+    expect(fit.profileMedals.length, AwardId.values.where(fit.awardShown).length, reason: 'sin ninguna elegida vuelve a enseñarlas todas');
   });
 
   LoggedSession lift(DateTime at, List<(String, double)> work) => LoggedSession(at, 1800, [
@@ -137,6 +138,32 @@ void main() {
     expect(extras.streak, 3);
     expect(extras.peak?.date, DateTime(2026, 9, 20, 19));
     expect(extras.yearAgo, 0);
+  });
+
+  test('the year recap covers the whole year and compares with the one before', () {
+    fit.sessions.addAll([
+      lift(DateTime(2025, 6, 10, 19), [('EIeI8Vf', 50)]),
+      lift(DateTime(2026, 1, 5, 19), [('EIeI8Vf', 60)]),
+      lift(DateTime(2026, 3, 31, 19), [('EIeI8Vf', 70)]),
+      lift(DateTime(2026, 4, 1, 19), [('EIeI8Vf', 70), ('qXTaZnJ', 80)]),
+      lift(DateTime(2026, 11, 2, 19), [('EIeI8Vf', 90)]),
+      lift(DateTime(2026, 11, 20, 19), [('EIeI8Vf', 100)]),
+      lift(DateTime(2027, 1, 2, 19), [('EIeI8Vf', 120)]),
+    ]);
+    final year = fit.recapForYear(2026);
+    final extras = recapExtras(year);
+
+    expect(year.year, isTrue);
+    expect(year.end, DateTime(2027));
+    expect(year.workouts, 5, reason: 'ni junio de 2025 ni enero de 2027');
+    expect(year.months, [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 0]);
+    expect(year.sessionMinutes.length, 12, reason: 'las barras del tiempo van por meses');
+    expect(year.records.map((r) => r.id), ['EIeI8Vf'], reason: 'récord frente a lo de antes de enero');
+    expect(extras.streak, 2, reason: '31 de marzo y 1 de abril van seguidos aunque cambie el mes');
+    expect(extras.fresh, ['qXTaZnJ']);
+    expect(extras.yearAgo, 0);
+    expect(fit.recapForYear(2025).workouts, 1);
+    expect(recapTitle(year), '2026');
   });
 
   test('one logged food day is enough for the food page of the recap', () {
@@ -166,5 +193,35 @@ void main() {
 
     fit.sessions.insert(0, lift(DateTime(2026, 8, 3, 19), [('qXTaZnJ', 80), ('eZyBC3j', 50), ('kTbSH9h', 40)]));
     expect(recapWallIds(fit.recapFor(DateTime(2026, 9))).take(4), ['EIeI8Vf', 'qXTaZnJ', 'eZyBC3j', 'kTbSH9h']);
+  });
+
+  test('the age is kept as a birth year, so it goes up by itself every year', () {
+    final year = DateTime.now().year;
+    final old = Profile.fromJson({'age': 30});
+    expect(old.age, 30);
+    expect(old.toJson()['born'], year - 30);
+    final saved = Profile.fromJson({'age': 30, 'born': year - 31});
+    expect(saved.age, 31);
+    saved.age = 25;
+    expect(Profile.fromJson(saved.toJson()).age, 25);
+  });
+
+  test('a full birth date gives the exact age and survives a save', () {
+    final now = DateTime.now();
+    final p = Profile()..setBirthday(DateTime(now.year - 30, 12, 31));
+    final birthdayDone = now.month == 12 && now.day == 31;
+    expect(p.age, birthdayDone ? 30 : 29);
+    expect(p.born, now.year - 30);
+    final back = Profile.fromJson(p.toJson());
+    expect(back.birthday, DateTime(now.year - 30, 12, 31));
+    expect(back.age, p.age);
+    final jan = Profile()..setBirthday(DateTime(now.year - 30, 1, 1));
+    expect(jan.age, 30);
+    jan.age = 40;
+    expect(jan.birthday, DateTime(now.year - 40, 1, 1));
+    final leap = Profile()..setBirthday(DateTime(2000, 2, 29));
+    leap.age = leap.age + 1;
+    expect(leap.birthday, DateTime(1999, 2, 28));
+    expect(Profile.fromJson({'born': 1990}).birthday, isNull);
   });
 }

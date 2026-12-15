@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery'];
+const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -45,6 +45,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool festiveOn = true;
+  bool librePodsHrm = false;
   bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
@@ -53,6 +55,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool autoAdvance = true;
   bool autoHold = false;
   bool keepScreenOn = true;
+  bool wearHeart = true;
+  String strapId = '';
+  String strapName = '';
   bool blurOn = true;
   String textSize = 'normal';
   bool calmMotion = false;
@@ -69,9 +74,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int get deloadWeekIndex {
     final from = deloadFrom;
     if (deloadEvery <= 0 || from == null) return -1;
-    final start = DateTime(from.year, from.month, from.day - (from.weekday - 1));
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final day = dayOf(from);
+    final start = shiftDays(day, -(day.weekday - 1));
+    final today = todayDate();
     return (today.difference(start).inDays / 7).floor();
   }
 
@@ -121,12 +126,21 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool aiOn = true;
   bool routesOn = true;
   bool widgetGlass = false;
+  int widgetOpacity = 35;
 
   void toggleWidgetGlass() {
     widgetGlass = !widgetGlass;
     _persist();
     notifyListeners();
   }
+
+  void setWidgetOpacity(int percent, {bool save = true}) {
+    widgetOpacity = percent.clamp(0, 100);
+    if (save) _persist();
+    notifyListeners();
+  }
+
+  void goRoutes() => pushRoute('routes');
 
   void setRoutesOn(bool on) {
     if (routesOn == on) return;
@@ -254,6 +268,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     String? name,
     String? sex,
     int? ageDelta,
+    DateTime? birthday,
     double? heightDelta,
     double? weightDelta,
     double? activity,
@@ -262,6 +277,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     if (name != null) profile.name = name.trim();
     if (sex != null) profile.sex = sex;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
+    if (birthday != null) profile.setBirthday(birthday);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
     if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, 30, 250);
     if (activity != null) profile.activity = activity;
@@ -334,6 +350,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setHeatTone(String tone) {
     heatTone = tone;
     _persist();
+    _refreshWidgets();
     notifyListeners();
   }
 
@@ -508,6 +525,43 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     _persist();
     notifyListeners();
   }
+
+  void setStrap(String id, String name) {
+    if (strapId == id && strapName == name) return;
+    strapId = id;
+    strapName = name;
+    _persist();
+    notifyListeners();
+  }
+
+  void setWearHeart(bool on) {
+    if (wearHeart == on) return;
+    wearHeart = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleLibrePodsHrm() {
+    librePodsHrm = !librePodsHrm;
+    _persist();
+    notifyListeners();
+  }
+
+  Future<void> setLibrePodsHrm(bool on) async {
+    if (librePodsHrm == on) return;
+    toggleLibrePodsHrm();
+    if (on && !(await HealthMetrics.grantedKeys()).contains('workoutHr')) {
+      await HealthMetrics.requestKeys(['workoutHr']);
+    }
+  }
+
+  void toggleFestive() {
+    festiveOn = !festiveOn;
+    _persist();
+    notifyListeners();
+  }
+
+  bool get festive => festiveOn && festiveSeasonOf(seasonNow()) != null;
 
   static const textSizes = ['small', 'normal', 'large'];
 
@@ -734,6 +788,17 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setWeekStart(int weekday) {
     if (!weekStarts.contains(weekday)) return;
     weekStartDay = weekday;
+    _persist();
+    _refreshWidgets();
+    notifyListeners();
+  }
+
+  void setDayCutoff(int hour) {
+    final h = hour.clamp(0, kMaxDayCutoff);
+    if (h == dayCutoffHour) return;
+    final was = todayDate();
+    dayCutoffHour = h;
+    _dayMoved(was);
     _persist();
     _refreshWidgets();
     notifyListeners();
