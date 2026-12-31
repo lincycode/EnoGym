@@ -1,3 +1,5 @@
+import 'package:gymmane/models/live_session.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/profile.dart';
 import 'package:gymmane/models/note.dart';
@@ -162,6 +164,24 @@ void main() {
       expect(fit.session!.exercises.map((e) => e.id), [b, c]);
       fit.saveAndExit();
     });
+
+    test('quitar uno de antes no te mueve del que estás haciendo', () {
+      routineWithThree();
+      start();
+      fit.goToExercise(1);
+      fit.removeSessionExercise(0);
+      expect(fit.currentExercise!.id, b);
+      fit.saveAndExit();
+    });
+
+    test('empezar un ejercicio que ya está en el entreno te lleva a él', () {
+      routineWithThree();
+      start();
+      fit.startWithExercise(c);
+      expect(fit.session!.exercises.length, 3);
+      expect(fit.currentExercise!.id, c);
+      fit.saveAndExit();
+    });
   });
 
   group('deleting everything', () {
@@ -302,6 +322,58 @@ void main() {
       trainChest(2);
       expect(fit.tuneTargets, isEmpty);
       fit.muscleTune = true;
+    });
+  });
+
+  group('el tipo de serie se queda en la rutina #698', () {
+    test('cambiar una serie a drop sale como cambio y se guarda', () {
+      final r = routineWithThree();
+      fit.startRoutine(fit.routines.single);
+      fit.setSetKind(0, 1, SetKind.drop);
+      final edit = fit.sessionRoutineEdits.single;
+      expect(edit.key, startsWith('kinds:'));
+      fit.saveSessionIntoRoutine();
+      expect(fit.plannedSets(fit.routineById(r)!, a).map((p) => p.kind).toList()[1], SetKind.drop);
+      expect(fit.sessionRoutineEdits, isEmpty);
+      fit.saveAndExit();
+    });
+
+    test('sin tocar el tipo no sale nada', () {
+      routineWithThree();
+      fit.startRoutine(fit.routines.single);
+      expect(fit.sessionRoutineEdits, isEmpty);
+      fit.saveAndExit();
+    });
+  });
+
+  group('vatios en la bici #630', () {
+    test('se apuntan, se guardan y se copian al historial', () {
+      final id = fit.createRoutine('Bici');
+      fit.toggleRoutineExercise(id, 'cycling');
+      fit.startRoutine(fit.routineById(id)!);
+      fit.setSessionSeconds(0, 0, 1800);
+      fit.setSessionWatts(0, 0, 145);
+      expect(SessionSet.fromJson(fit.session!.exercises[0].sets[0].toJson()).watts, 145);
+      final logged = fit.session!.exercises[0].sets[0].logged;
+      expect(logged.watts, 145);
+      expect(LoggedSet.fromJson(logged.toJson()).watts, 145);
+      expect(fit.loggedSetLabel(logged, id: 'cycling'), contains('145 W'));
+      fit.setSessionWatts(0, 0, null);
+      expect(fit.session!.exercises[0].sets[0].watts, isNull);
+      fit.saveAndExit();
+    });
+
+    test('corregir otra cosa en el historial no los borra y la gráfica solo sale si hay', () {
+      final e = LoggedExercise('cycling', 'Bike', 'quads', [LoggedSet(0, 0, sec: 1800, watts: 150)]);
+      expect(fit.trendKindsFor('cycling'), isNot(contains(TrendKind.watts)));
+      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [e]));
+      fit.bumpLoggedSec(e, 0, 1);
+      expect(e.sets.single.watts, 150);
+      expect(fit.trendKindsFor('cycling'), contains(TrendKind.watts));
+      expect(fit.exerciseSeries('cycling', TrendKind.watts).single.value, 150);
+      fit.setLoggedWatts(e, 0, null);
+      expect(e.sets.single.watts, isNull);
+      fit.sessions.clear();
     });
   });
 }

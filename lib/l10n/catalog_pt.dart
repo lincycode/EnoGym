@@ -465,6 +465,7 @@ const Map<String, String> kExerciseNamePt = {
   'decline-chest-press-machine': 'Supino declinado na máquina',
   'incline-chest-press-machine': 'Supino inclinado na máquina',
   'reverse-grip-bench-press': 'Supino com pegada supinada (invertida) com barra',
+  'hand-gripper': 'Aperto de mola de mão',
   'handgrip': 'Handgrip',
   'cable-rear-delt-row': 'Remada posterior na polia',
   'bayesian-cable-curl': 'Rosca bayesiana na polia',
@@ -3680,6 +3681,11 @@ const Map<String, List<String>> kExerciseStepsPt = {
     'Retire a barra do suporte e mantenha-a acima da parte inferior do peito.',
     'Abaixe a barra lentamente até a parte inferior do peito.',
     'Empurre a barra de volta para cima até estender os braços.',
+  ],
+  'hand-gripper': [
+    'Segure a mola com uma mão, apoiando um cabo na palma e envolvendo o outro com os quatro dedos.',
+    'Mantenha o punho neutro e aperte os cabos até se juntarem.',
+    'Abra a mão devagar, repita e troque de lado.',
   ],
   'handgrip': [
     'Segure um handgrip com uma mão: um cabo contra a palma e os dedos em volta do outro.',

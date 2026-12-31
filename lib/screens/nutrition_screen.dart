@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show SliverConstraints, SliverGridLayout;
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -38,6 +39,7 @@ import '../services/community_apps.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 
+part 'nutrition/calendar.dart';
 part 'nutrition/cards.dart';
 part 'nutrition/prep.dart';
 part 'nutrition/settings.dart';
@@ -205,6 +207,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final header = ScreenHeader(
       title: t.nutrition,
       subtitle: _dayLabel,
+      onSubtitle: () => showNutritionCalendar(context),
+      subtitleHint: t.nutritionCalendarTitle,
       onBack: fit.backFromNutrition,
       actions: [
         RoundAction(
@@ -419,14 +423,14 @@ class _WeekStrip extends StatefulWidget {
 class _WeekStripState extends State<_WeekStrip> {
   static const _back = 1040;
 
-  late final PageController _pages = PageController(initialPage: _pageOf(fit.nutritionDay));
+  late final PageController _pages = PageController(initialPage: _pageOf(fit.nutritionDay), keepPage: false);
   bool _moving = false;
 
   DateTime get _today => todayDate();
 
   DateTime _startOf(DateTime day) => shiftDays(day, -((day.weekday - fit.weekStartDay + 7) % 7));
 
-  int _pageOf(DateTime day) => _back + _startOf(day).difference(_startOf(_today)).inDays ~/ 7;
+  int _pageOf(DateTime day) => _back + daysBetween(_startOf(_today), _startOf(day)) ~/ 7;
 
   DateTime _weekAt(int page) => shiftDays(_startOf(_today), (page - _back) * 7);
 
@@ -516,7 +520,9 @@ class _WeekRow extends StatelessWidget {
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: d.isAfter(last) ? null : () => fit.setNutritionDay(d),
+              onTap: d.isAfter(last)
+                  ? null
+                  : () => d == fit.nutritionDay ? showNutritionCalendar(context) : fit.setNutritionDay(d),
               child: Column(children: [
                 SizedBox(
                   height: 17,
@@ -538,6 +544,12 @@ class _WeekRow extends StatelessWidget {
   }
 }
 
+Color _ringTone(GymColors gc, double pct) => pct > 1.1
+    ? gc.danger
+    : pct >= 0.9
+        ? gc.sage
+        : gc.accent;
+
 class _DayDot extends StatelessWidget {
   const _DayDot({required this.day, required this.selected, required this.future});
 
@@ -550,11 +562,7 @@ class _DayDot extends StatelessWidget {
     final gc = context.gc;
     const size = 38.0;
     final pct = fit.kcalPctOn(day);
-    final ringColor = pct > 1.1
-        ? gc.danger
-        : pct >= 0.9
-            ? gc.sage
-            : gc.accent;
+    final ringColor = _ringTone(gc, pct);
     final label = Text('${day.day}',
         style: AppTheme.f(13,
             weight: FontWeight.w800, color: selected ? gc.onEmber : (future ? gc.textTertiary : gc.text)));
@@ -585,10 +593,11 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
     child: Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
-      padding: EdgeInsets.only(top: pad.top, bottom: pad.bottom),
+      padding: EdgeInsets.only(top: pad.top),
       decoration: sheetDecoration(gc),
       child: SheetScroll(
-        padding: EdgeInsets.only(left: pad.left, right: pad.right),
+        fade: 44,
+        padding: EdgeInsets.only(left: pad.left, right: pad.right, bottom: pad.bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -601,19 +610,24 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
 
 Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightFactor = 0}) {
   final gc = context.gc;
+  final pad = sheetPad(context, bottom: 18);
   return Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
     child: Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
-      padding: sheetPad(context, bottom: 18),
+      padding: EdgeInsets.fromLTRB(pad.left, pad.top, pad.right, 0),
       decoration: sheetDecoration(gc),
-      child: CustomScrollView(
+      child: ScrollFade(
+        fade: 44,
+        child: CustomScrollView(
         shrinkWrap: heightFactor <= 0,
         slivers: [
           const SliverToBoxAdapter(child: Column(children: [SheetHandle(), SizedBox(height: 16)])),
           for (final s in slivers) s is SliverGrid || s is SliverList ? s : SliverToBoxAdapter(child: s),
+          SliverToBoxAdapter(child: SizedBox(height: pad.bottom)),
         ],
+      ),
       ),
     ),
   );

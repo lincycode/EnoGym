@@ -115,6 +115,22 @@ void main() {
     expect(fit.weeklyPlan, isEmpty);
   });
 
+  test('Chinese template reimport fills only missing routines and preserves the week', () {
+    fit.setLanguage('zh');
+    final source = template('ppl');
+    final count = fit.applyTemplate(source, schedule: false);
+    expect(count, greaterThan(1));
+    expect(fit.hasTemplate(source), isTrue);
+    expect(fit.applyTemplate(source), 0);
+    final kept = fit.routines.first.id;
+    fit.assignRoutineToDay(1, kept);
+    fit.deleteRoutine(fit.routines.last.id);
+    expect(fit.previewTemplate(source).routineCount, 1);
+    expect(fit.applyTemplate(source, schedule: true), 1);
+    expect(fit.routines, hasLength(count));
+    expect(fit.weeklyPlan, {1: kept});
+  });
+
   Future<void> openPreview(WidgetTester tester) async {
     await tester.pumpWidget(const GymManeApp());
     await tester.pumpAndSettle();
@@ -140,12 +156,14 @@ void main() {
   });
 
   testWidgets('repeated confirmation adds the template once', (tester) async {
+    final expected = fit.previewTemplate(template('fullbody')).routineCount;
     await openPreview(tester);
     final confirm = find.byKey(const ValueKey('template-confirm-add'));
     await tester.tap(confirm);
     await tester.tap(confirm, warnIfMissed: false);
     await tester.pump(const Duration(milliseconds: 700));
-    expect(fit.routines.length, fit.previewTemplate(template('fullbody')).routineCount);
+    expect(fit.routines.length, expected);
+    expect(fit.hasTemplate(template('fullbody')), isTrue);
     expect(fit.weeklyPlan.length, 3);
     expect(fit.sessions, isEmpty);
     expect(tester.takeException(), isNull);

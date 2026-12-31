@@ -29,13 +29,6 @@ class ProgressReminder {
         sound: NotifSound.soundOf(SoundGroup.other),
       );
 
-  DarwinNotificationDetails get _darwin => const DarwinNotificationDetails(
-        presentAlert: true,
-        presentBanner: true,
-        presentList: true,
-        presentSound: true,
-      );
-
   Future<void> scheduleFor(DateTime day, int intervalDays) async {
     if (!enabled) return;
     await cancel();
@@ -49,7 +42,7 @@ class ProgressReminder {
         title: t.notifPhotoTitle,
         body: t.notifPhotoBody(intervalDays),
         scheduledDate: when,
-        notificationDetails: NotificationDetails(android: _android, iOS: _darwin),
+        notificationDetails: NotificationDetails(android: _android, iOS: NotifSound.darwin(SoundGroup.other)),
         androidScheduleMode: await reminderMode(_plugin),
       );
     } catch (e) {
@@ -80,7 +73,7 @@ class ProgressReminder {
             enableVibration: false,
             sound: NotifSound.soundOf(SoundGroup.other),
           ),
-          iOS: _darwin,
+          iOS: NotifSound.darwin(SoundGroup.other),
         ),
         androidScheduleMode: await reminderMode(_plugin),
       );
@@ -142,7 +135,7 @@ class ProgressReminder {
           title: t.notifFastDoneTitle,
           body: t.notifFastDoneBody(end.difference(start).inHours),
           scheduledDate: tz.TZDateTime.from(end, tz.local),
-          notificationDetails: NotificationDetails(android: _fastDoneAndroid, iOS: _darwin),
+          notificationDetails: NotificationDetails(android: _fastDoneAndroid, iOS: NotifSound.darwin(SoundGroup.food)),
           androidScheduleMode: await reminderMode(_plugin),
         );
       }

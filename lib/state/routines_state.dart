@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const int kDefaultRoutineSets = 3;
 
-mixin RoutinesState on FitCore, LibraryState {
+mixin RoutinesState on FitCore, LibraryState, StatsState {
   String? activeRoutineId;
   int _routineSeq = 0;
   final List<SavedPlan> savedPlans = [];
@@ -105,6 +105,52 @@ mixin RoutinesState on FitCore, LibraryState {
     }
     return out;
   }
+
+  List<({Routine routine, double times})> get planWeekRoutines {
+    final times = <Routine, double>{};
+    if (rotating) {
+      final steps = rotationSteps;
+      final training = [for (final s in steps) ?rotationStepRoutine(s)];
+      final perWeek = training.length < steps.length
+          ? training.length * 7 / steps.length
+          : profile.weeklyGoal.clamp(1, 7).toDouble();
+      for (final r in training) {
+        times[r] = (times[r] ?? 0) + perWeek / training.length;
+      }
+    } else {
+      for (var d = 1; d <= 7; d++) {
+        for (final id in planIdsOn(d)) {
+          if (routineById(id) case final r?) times[r] = (times[r] ?? 0) + 1;
+        }
+      }
+    }
+    return [for (final e in times.entries) (routine: e.key, times: e.value)];
+  }
+
+  List<PlanMuscle> get planMuscles {
+    final sets = <String, double>{};
+    for (final (:routine, :times) in planWeekRoutines) {
+      routineMuscleSets(routine).forEach((id, n) => sets[id] = (sets[id] ?? 0) + n * times);
+    }
+    if (sets.isEmpty) return const [];
+    double part(PlanMuscle m) => m.target <= 0 ? double.infinity : m.sets / m.target;
+    return [
+      for (final m in kMuscles)
+        if ((sets[m.id] ?? 0) > 0 || muscleGoalWeek(m.id) > 0)
+          (
+            id: m.id,
+            sets: sets[m.id] ?? 0,
+            target: muscleGoalWeek(m.id).toDouble(),
+            short: (sets[m.id] ?? 0) < muscleGoalWeek(m.id) / 2,
+          ),
+    ]..sort((a, b) => part(a).compareTo(part(b)));
+  }
+
+  List<({String name, double sets})> planMuscleSources(String muscle) => [
+        for (final (:routine, :times) in planWeekRoutines)
+          if ((routineMuscleSets(routine)[muscle] ?? 0) * times case final n when n > 0)
+            (name: routineTitle(routine), sets: n),
+      ]..sort((a, b) => b.sets.compareTo(a.sets));
 
   List<Exercise> routineExercises(Routine r) => [for (final s in routineSlots(r)) s.ex];
 
@@ -662,6 +708,7 @@ mixin RoutinesState on FitCore, LibraryState {
     made.rest.addAll(source.rest);
     made.alts.addAll({for (final e in source.alts.entries) e.key: [...e.value]});
     made.exerciseNotes.addAll(source.exerciseNotes);
+    made.sides.addAll(source.sides);
     made.group = source.group;
     made.color = source.color;
     _persist();
@@ -776,6 +823,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (r.plan[like] case final p?) r.plan[slot] = List.unmodifiable(p);
       if (r.rest[like] case final v?) r.rest[slot] = v;
       if (r.alts[like] case final a?) r.alts[slot] = [...a];
+      if (r.sides[like] case final v?) r.sides[slot] = v;
     }
     _persist();
     notifyListeners();
@@ -841,6 +889,7 @@ mixin RoutinesState on FitCore, LibraryState {
     final rest = r.rest.remove(from);
     if (rest != null) r.rest[slot] = rest;
     r.exerciseNotes.remove(from);
+    r.sides.remove(from);
     if (r.chained.remove(from)) r.chained.add(slot);
     if (r.jumped.remove(from)) r.jumped.add(slot);
     final alts = r.alts.remove(from);
@@ -886,6 +935,10 @@ mixin RoutinesState on FitCore, LibraryState {
     final jumped = r.jumped.contains(exId);
     final alts = r.alts[exId];
     final note = r.exerciseNotes[exId];
+    final sides = r.sides[exId];
+    final before = at > 0 ? r.exerciseIds[at - 1] : null;
+    final linked = r.chained.contains(before);
+    final hopped = r.jumped.contains(before);
     r.dropSlot(exId);
     _persist();
     notifyListeners();
@@ -898,8 +951,11 @@ mixin RoutinesState on FitCore, LibraryState {
       if (rest != null) back.rest[exId] = rest;
       if (chained) back.chained.add(exId);
       if (jumped) back.jumped.add(exId);
+      if (linked && back.exerciseIds.contains(before)) back.chained.add(before!);
+      if (hopped && back.exerciseIds.contains(before)) back.jumped.add(before!);
       if (alts != null) back.alts[exId] = alts;
       if (note != null) back.exerciseNotes[exId] = note;
+      if (sides != null) back.sides[exId] = sides;
       _persist();
       notifyListeners();
     };
@@ -1144,10 +1200,16 @@ mixin RoutinesState on FitCore, LibraryState {
   int routineCountOf(String routineId, String exId) => _routine(routineId)?.slotsOf(slotExercise(exId)).length ?? 0;
 
   void reorderRoutineExercise(String routineId, int from, int to) {
-    final ids = _routine(routineId)?.exerciseIds;
-    if (ids == null || from < 0 || from >= ids.length) return;
+    final r = _routine(routineId);
+    if (r == null || from < 0 || from >= r.exerciseIds.length) return;
+    final ids = r.exerciseIds;
     if (to > from) to -= 1;
-    ids.insert(to.clamp(0, ids.length), ids.removeAt(from));
+    to = to.clamp(0, ids.length - 1);
+    if (to == from) return;
+    if (from > 0) r.unchain(ids[from - 1]);
+    r.unchain(ids[from]);
+    ids.insert(to, ids.removeAt(from));
+    if (to > 0) r.unchain(ids[to - 1]);
     persistNow();
     notifyListeners();
   }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -37,3 +38,26 @@ Future<void> shareFile(String name, Uint8List bytes, {String? mime, String? subj
     shareFiles([ShareItem(name, bytes, mime: mime)], subject: subject, text: text);
 
 Uint8List utf8Bytes(String text) => Uint8List.fromList(utf8.encode(text));
+
+Future<bool> saveFileAs(String name, Uint8List bytes, {String? mime}) async {
+  if (kIsWeb) {
+    net.download(name, bytes, mime ?? 'application/octet-stream');
+    return true;
+  }
+  final phone = Platform.isAndroid || Platform.isIOS;
+  final String? path;
+  try {
+    path = await FilePicker.platform.saveFile(fileName: name, bytes: phone ? bytes : null);
+  } finally {
+    if (Platform.isIOS) await _dropCopy(name);
+  }
+  if (path == null) return false;
+  if (!phone) await File(path).writeAsBytes(bytes, flush: true);
+  return true;
+}
+
+Future<void> _dropCopy(String name) async {
+  try {
+    await File('${(await getApplicationDocumentsDirectory()).path}/$name').delete();
+  } on FileSystemException catch (_) {}
+}

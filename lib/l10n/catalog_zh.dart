@@ -465,6 +465,7 @@ const Map<String, String> kExerciseNameZh = {
   'bench-leg-raise': '平凳举腿',
   'hack-squat-machine': '器械哈克深蹲',
   'straight-arm-pulldown': '直臂下压',
+  'kettlebell-woodchopper': '壶铃伐木式转体',
   'hand-gripper': '握力器',
   'handgrip': '握力器',
   'cable-rear-delt-row': '绳索后束划船',
@@ -3725,6 +3726,13 @@ const Map<String, List<String>> kExerciseStepsZh = {
     '取下杠铃，将其举在下胸上方。',
     '把杠铃缓慢降低到下胸。',
     '向上推回，直到双臂伸直。',
+  ],
+  'kettlebell-woodchopper': [
+    '双脚分开略宽于肩，双手握住壶铃，放在一侧髋旁。',
+    '收紧核心，肘部微屈。',
+    '转动髋部和躯干，将壶铃斜向上举至对侧肩旁。',
+    '后脚随身体转动，避免膝盖扭转。',
+    '沿原路径缓慢放下，完成一侧后换边。',
   ],
   'hand-gripper': [
     '单手握住弹簧握力器，一侧手柄贴掌心，另一侧由四指扣住。',

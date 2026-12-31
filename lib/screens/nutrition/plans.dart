@@ -5,7 +5,7 @@ String _planSummary(MealPlan p) {
   for (final slot in fit.mealSlots) {
     final items = p.itemsOf(slot.meal);
     if (items.isEmpty) continue;
-    lines.add('${mealName(slot.meal)}: ${[for (final e in items) '${e.name} ${_amount(e.shownGrams, e.liquid)}'].join(', ')}');
+    lines.add('${mealName(slot.meal)}: ${[for (final e in items) '${e.name.isEmpty ? t.quickAdd : e.name} ${_servingLine(e, null)}'.trim()].join(', ')}');
   }
   return lines.join('\n');
 }
@@ -35,6 +35,21 @@ void showMealPlanImportResult(BuildContext context, int n) {
     HapticFeedback.heavyImpact();
     showNotchToast(context, t.planImportNone, icon: PhosphorIconsFill.warningCircle, accent: gc.warn);
   }
+}
+
+void _logPlan(BuildContext context, VoidCallback log) {
+  final before = {for (final e in fit.foodLog) e.id};
+  log();
+  final added = [for (final e in fit.foodLog) if (!before.contains(e.id)) e.id];
+  HapticFeedback.lightImpact();
+  showNotchToast(
+    context,
+    added.isEmpty ? t.planNothingToLog : t.planLogged(added.length),
+    icon: PhosphorIconsFill.checkCircle,
+    accent: context.gc.sage,
+    action: added.isEmpty ? null : t.undo,
+    onTap: added.isEmpty ? null : () => added.forEach(fit.removeEntry),
+  );
 }
 
 String _planDetail(MealPlan p) => '${_energy(p.total.kcal)} · ${t.recipeItems(p.items.length)}';
@@ -118,21 +133,59 @@ class _PlanPeek extends StatelessWidget {
   Widget build(BuildContext context) => _StickerPeek(photos: _plateOf(plan.items).take(3).toList());
 }
 
+typedef _Prop = (String asset, double dx, double height, double turn, double aspect, double lift);
+
+const _planProps = <_Prop>[
+  ('assets/img/peek-shake.webp', -44.0, 72.0, -0.12, 0.54, 4.0),
+  ('assets/img/peek-water.webp', 42.0, 74.0, 0.13, 0.42, 6.0),
+  ('assets/img/peek-yogurt.webp', 0.0, 60.0, 0.0, 1.03, 2.0),
+];
+const _favoriteProps = <_Prop>[
+  ('assets/img/peek-can.webp', -42.0, 68.0, -0.2, 0.71, 2.0),
+  ('assets/img/peek-choco.webp', 40.0, 68.0, 0.2, 0.84, 2.0),
+  ('assets/img/peek-shake.webp', 0.0, 80.0, 0.02, 0.54, 8.0),
+];
+const _mealProps = <_Prop>[
+  ('assets/img/peek-yogurt.webp', -34.0, 62.0, -0.12, 1.03, 2.0),
+  ('assets/img/peek-pan.webp', 32.0, 62.0, 0.04, 1.17, 6.0),
+];
+
+class _PropPeek extends StatelessWidget {
+  const _PropPeek(this.props);
+
+  final List<_Prop> props;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) => Stack(clipBehavior: Clip.none, children: [
+          for (final (asset, dx, h, turn, aspect, lift) in props)
+            Positioned(
+              left: box.maxWidth / 2 + dx - h * aspect / 2,
+              width: h * aspect,
+              top: 38 - h * 0.55 - lift,
+              height: h,
+              child: Transform.rotate(
+                angle: turn,
+                child: Image.asset(asset, fit: BoxFit.contain, cacheHeight: (h * 3).round()),
+              ),
+            ),
+        ]),
+      );
+}
+
 class _StickerPeek extends StatelessWidget {
-  const _StickerPeek({required this.photos, this.empty = PhosphorIconsFill.forkKnife});
+  const _StickerPeek({required this.photos});
 
   final List<(String, String)> photos;
-  final IconData empty;
 
   static const _spots = [(-0.24, 12.0, -0.14, 42.0), (0.24, 10.0, 0.12, 42.0), (0.0, 4.0, 0.0, 48.0)];
 
   @override
   Widget build(BuildContext context) {
+    if (photos.isEmpty) return const _PropPeek(_planProps);
     return LayoutBuilder(
-      builder: (context, box) => Stack(clipBehavior: Clip.none, children: [
-        if (photos.isEmpty)
-          Center(child: Icon(empty, size: 26, color: context.gc.textTertiary.withValues(alpha: 0.6)))
-        else
+      builder: (context, box) {
+        return Stack(clipBehavior: Clip.none, children: [
           for (var i = 0; i < photos.length; i++)
             Positioned(
               left: box.maxWidth / 2 + _spots[i].$1 * box.maxWidth - _spots[i].$4 / 2,
@@ -142,7 +195,8 @@ class _StickerPeek extends StatelessWidget {
                 child: FoodSticker(photo: photos[i].$1, name: photos[i].$2, size: _spots[i].$4, tilt: false),
               ),
             ),
-      ]),
+        ]);
+      },
     );
   }
 }
@@ -321,11 +375,16 @@ class _PlanEditorState extends State<_PlanEditor> {
 
   void _edit(FoodEntry e) {
     final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, e.meal, initial: e, onPick: (n) {
+    void put(FoodEntry n) {
       if (!mounted) return;
       _setItems([for (final x in _plan.items) x.id == e.id ? n.copyWith(id: e.id, meal: e.meal) : x]);
-    });
+    }
+
+    if (food == null) {
+      showIngredientSheet(context, e.meal, initial: e, onPick: put);
+    } else {
+      showLogFoodSheet(context, food, e.meal, initial: e, onPick: put);
+    }
   }
 
   void _remove(FoodEntry e) {
@@ -367,6 +426,7 @@ class _PlanEditorState extends State<_PlanEditor> {
 
   Future<void> _more() => _sheet<void>(context, (sheet) {
         final plan = fit.mealPlanById(_plan.id) ?? _plan;
+        final peers = fit.archivedPlans.contains(plan.id) ? fit.archivedPlanList : fit.activeMealPlans;
         return _sheetFrame(sheet, [
           SheetTitle(plan.name),
           const SizedBox(height: 16),
@@ -381,12 +441,12 @@ class _PlanEditorState extends State<_PlanEditor> {
               Navigator.of(context).pop();
               if (copy != null) showMealPlanEditor(context, plan: copy);
             }),
-            if (fit.mealPlans.length > 1 && fit.mealPlans.first.id != plan.id)
+            if (peers.length > 1 && peers.first.id != plan.id)
               OptionItem(t.planMoveUp, icon: PhosphorIconsRegular.arrowUp, onTap: () {
                 fit.moveMealPlan(plan.id, -1);
                 Navigator.of(sheet).pop();
               }),
-            if (fit.mealPlans.length > 1 && fit.mealPlans.last.id != plan.id)
+            if (peers.length > 1 && peers.last.id != plan.id)
               OptionItem(t.planMoveDown, icon: PhosphorIconsRegular.arrowDown, onTap: () {
                 fit.moveMealPlan(plan.id, 1);
                 Navigator.of(sheet).pop();
@@ -427,10 +487,7 @@ class _PlanEditorState extends State<_PlanEditor> {
       });
 
   void _logToday() {
-    final n = fit.logPlanDay(_plan);
-    HapticFeedback.lightImpact();
-    showNotchToast(context, n > 0 ? t.planLogged(n) : t.planNothingToLog,
-        icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
+    _logPlan(context, () => fit.logPlanDay(_plan));
   }
 
   Widget _item(GymColors gc, FoodEntry e) => Padding(
@@ -446,7 +503,7 @@ class _PlanEditorState extends State<_PlanEditor> {
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(e.name,
+                  Text(e.name.isEmpty ? t.quickAdd : e.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
@@ -532,7 +589,7 @@ class _PlanEditorState extends State<_PlanEditor> {
                     duration: const Duration(milliseconds: 180),
                     height: 40,
                     decoration: BoxDecoration(
-                      color: on ? gc.accent : gc.bgRaised2,
+                      color: on ? gc.ember : gc.bgRaised2,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     alignment: Alignment.center,
@@ -654,11 +711,11 @@ class _PlanEditorState extends State<_PlanEditor> {
                   ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       SizedBox(
                         width: 330,
-                        child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [...headPart, ...logPart]),
+                        child: ScrollFade(child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [...headPart, ...logPart])),
                       ),
                       const SizedBox(width: 26),
                       Expanded(
-                        child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
+                        child: ScrollFade(child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
                           for (var i = 0; i < fit.mealSlots.length; i += 2) ...[
                             if (i > 0) const SizedBox(height: 18),
                             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -667,15 +724,15 @@ class _PlanEditorState extends State<_PlanEditor> {
                               Expanded(child: i + 1 < fit.mealSlots.length ? slotOf(fit.mealSlots[i + 1]) : const SizedBox.shrink()),
                             ]),
                           ],
-                        ]),
+                        ])),
                       ),
                     ])
-                  : ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
+                  : ScrollFade(child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
                       ...headPart,
                       for (final slot in fit.mealSlots) ...[const SizedBox(height: 18), slotOf(slot)],
                       ...logPart,
                       const SizedBox(height: 16),
-                    ]),
+                    ])),
             ),
             const SizedBox(height: 10),
             PrimaryButton(label: _isNew ? t.planSave : t.save, onTap: _save),
@@ -754,9 +811,7 @@ class _TodayPlanCard extends StatelessWidget {
             Pressable(
               scale: 0.94,
               onTap: () {
-                final n = fit.logPlanDay(plan);
-                HapticFeedback.lightImpact();
-                showNotchToast(context, t.planLogged(n), icon: PhosphorIconsFill.checkCircle, accent: gc.sage);
+                _logPlan(context, () => fit.logPlanDay(plan));
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
@@ -807,8 +862,7 @@ class _PlannedMeal extends StatelessWidget {
         Pressable(
           scale: 0.94,
           onTap: () {
-            HapticFeedback.lightImpact();
-            fit.logPlanMeal(plan, meal);
+            _logPlan(context, () => fit.logPlanMeal(plan, meal));
           },
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),

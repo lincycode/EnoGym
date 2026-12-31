@@ -10,6 +10,8 @@ double _roundWeight(double n) {
   final quarter = (n * 4).round() / 4;
   return (n - quarter).abs() < 0.005 ? quarter : _round1(n);
 }
+const kWarmupRamp = [(40, 10), (60, 5), (80, 3)];
+
 double _round3(double n) => (n * 1000).round() / 1000;
 double _roundTo(double n, double step) => (n / step).round() * step;
 DateTime _dayKey(DateTime d) => dayOf(d);
@@ -40,7 +42,13 @@ abstract class FitCore extends ChangeNotifier {
 
   void healthSave(LoggedSession s) {}
 
+  bool? sessionSided(String id) => null;
+
   void healthForget(LoggedSession s) {}
+
+  void dropWatchTwin(LoggedSession s) {}
+
+  bool get sessionOpen => false;
 
   void afterSave() {}
 
@@ -111,6 +119,8 @@ abstract class FitCore extends ChangeNotifier {
 
   final Map<String, double> progressStep = {};
   final Map<String, int> holdStep = {};
+  final Map<String, int> repHold = {};
+  List<(int, int)> warmupRamp = kWarmupRamp;
 
   final Map<String, ProgressRule> progressRules = {};
 
@@ -123,6 +133,7 @@ abstract class FitCore extends ChangeNotifier {
   final Set<String> eachSide = {};
 
   final Set<String> eachSideOff = {};
+  bool? pickSided;
   final Set<String> keepCounting = {};
   final Set<String> pairOn = pairedDumbbells;
   final Set<String> assistedOn = {};
@@ -240,6 +251,8 @@ abstract class FitCore extends ChangeNotifier {
 
   bool countsForMuscles(String id) => true;
 
+  int statsBuilt = 0;
+
   T _remember<T>(Object key, T Function() build, [Object? extra]) {
     final stamp = (
       _dataRev,
@@ -253,6 +266,7 @@ abstract class FitCore extends ChangeNotifier {
     );
     final hit = _memo[key];
     if (hit != null && hit.$1 == stamp) return hit.$2 as T;
+    statsBuilt++;
     final value = build();
     _memo[key] = (stamp, value);
     return value;
@@ -261,22 +275,47 @@ abstract class FitCore extends ChangeNotifier {
   Map<DateTime, List<LoggedSession>> get _sessionDays => _remember('sessionDays', () {
         final out = <DateTime, List<LoggedSession>>{};
         for (final s in sessions) {
-          (out[_dayKey(s.day)] ??= []).add(s);
+          (out[s.dayKey] ??= []).add(s);
         }
         return out;
       });
 
   List<LoggedSession> _sessionsOnDay(DateTime day) => _sessionDays[_dayKey(day)] ?? const [];
 
+  int _foodRev = 0;
+  bool _statsTouched = false;
+
   void _persist() {
     _dataRev++;
+    _statsTouched = true;
+    _saveSoon();
+  }
+
+  void _persistFood() {
+    _foodRev++;
+    _saveSoon();
+  }
+
+  void _saveSoon() {
     if (_loading) return;
     _saveDebounce?.cancel();
-    _saveDebounce = Timer(const Duration(milliseconds: 400), persistNow);
+    _saveDebounce = Timer(const Duration(milliseconds: 400), () {
+      if (_statsTouched) {
+        persistNow();
+      } else {
+        _foodRev++;
+        _store();
+      }
+    });
   }
 
   void persistNow() {
     _dataRev++;
+    _statsTouched = false;
+    _store();
+  }
+
+  void _store() {
     _saveDebounce?.cancel();
     _saveDebounce = null;
     if (_loading) return;

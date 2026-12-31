@@ -104,7 +104,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
                     style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               ]),
             ),
-            Text('${total == 0 ? 0 : (won * 100 / total).round()} %',
+            Text('${total == 0 ? 0 : (won * 100 / total).round()}\u00A0%',
                 style: AppTheme.f(15, weight: FontWeight.w800, color: gc.accent)),
           ],
         ),
@@ -156,11 +156,11 @@ class _AwardsScreenState extends State<AwardsScreen> {
   Widget _grid(BuildContext context, List<AwardId> ids, int rise) {
     return SliverGrid.builder(
       itemCount: ids.length,
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 200,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: 1.02,
+        childAspectRatio: MediaQuery.textScalerOf(context).scale(1) > 1.2 ? 0.94 : 1.02,
       ),
       itemBuilder: (_, i) => Rise(index: rise, child: _card(context, ids[i])),
     );

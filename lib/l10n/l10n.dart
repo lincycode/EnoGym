@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import 'app_localizations.dart';
 import 'catalog_es.dart';
+import 'catalog_id.dart';
 import 'catalog_it.dart';
 import 'catalog_pt.dart';
 import 'catalog_ru.dart';
@@ -39,12 +40,12 @@ String groupedInt(int n) {
 }
 
 const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'ru': kExerciseNameRu, 'uk': kExerciseNameUk, 'zh': kExerciseNameZh};
-const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'ru': kExerciseStepsRu, 'uk': kExerciseStepsUk, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
+const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'id': kExerciseStepsId, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'ru': kExerciseStepsRu, 'uk': kExerciseStepsUk, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
 
 String appLanguage = 'en';
 AppLocalizations t = lookupAppLocalizations(const Locale('en'));
 
-String health(String text) => !kIsWeb && Platform.isIOS ? text.replaceAll('Health Connect', 'Apple Health') : text;
+String health(String text) => !kIsWeb && Platform.isIOS ? text.replaceAll(RegExp('Health[ -]Connect'), 'Apple Health') : text;
 
 String _codeOf(Locale l) => l.scriptCode == null ? l.languageCode : '${l.languageCode}_${l.scriptCode}';
 
@@ -60,6 +61,26 @@ Locale localeOf(String code) {
 String languageNameOf(String code) => lookupAppLocalizations(localeOf(code)).languageName;
 
 String get intlLocale => appLanguage == 'zh_Hant' ? 'zh_TW' : appLanguage;
+
+String? voiceLanguage;
+AppLocalizations? _voiceText;
+String? _voiceTextCode;
+
+String get voiceCode => voiceLanguage != null && appLanguages.contains(voiceLanguage) ? voiceLanguage! : appLanguage;
+
+AppLocalizations get vt {
+  final code = voiceCode;
+  if (code == appLanguage) return t;
+  if (_voiceTextCode != code) {
+    _voiceText = lookupAppLocalizations(localeOf(code));
+    _voiceTextCode = code;
+  }
+  return _voiceText!;
+}
+
+String get voiceLocale => voiceCode == 'zh_Hant' ? 'zh_TW' : voiceCode;
+
+String voiceCatalogName(String id, String fallback) => _catalogNames[voiceCode]?[id] ?? fallback;
 
 String resolveLanguage(String code) {
   if (appLanguages.contains(code)) return code;
@@ -293,6 +314,7 @@ extension GymL10n on AppLocalizations {
         'Band' => equipBand,
         'Kettlebell' => equipKettlebell,
         'Rings' => equipRings,
+        'Bike' => equipBike,
         'Other' => equipOther,
         _ => id.isEmpty ? equipOther : id,
       };

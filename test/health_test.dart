@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/workout.dart';
@@ -168,6 +170,106 @@ void main() {
       expect(fit.bodyweight.length, 1);
     });
 
+    test('los entrenos del reloj entran como sesiones, sin repetir ni pisar los tuyos #591', () {
+      double at(int day, int hour) => DateTime(2026, 10, day, hour).millisecondsSinceEpoch.toDouble();
+      final run = HealthState.hcWorkoutKinds.indexOf('outdoor-run').toDouble();
+      final bike = HealthState.hcWorkoutKinds.indexOf('outdoor-cycling').toDouble();
+      fit.sessions.add(LoggedSession(DateTime(2026, 10, 12, 19), 3600, const []));
+      final rows = <List<double>>[
+        [at(10, 8), at(10, 9), run],
+        [at(11, 8), at(11, 8) + 60000, bike],
+        [at(12, 18), at(12, 19), bike],
+        [at(13, 8), at(13, 9), 999],
+      ];
+      expect(fit.importWatchWorkouts(rows), 1);
+      final s = fit.sessions.firstWhere((s) => s.exercises.isNotEmpty);
+      expect(s.exercises.single.id, 'outdoor-run');
+      expect(s.durationSec, 3600);
+      expect(s.exercises.single.sets.single.sec, 3600);
+      expect(fit.isWatchImport(s), isTrue);
+      expect(fit.isWatchImport(fit.sessions.firstWhere((x) => x.exercises.isEmpty)), isFalse);
+      fit.sessions.remove(s);
+      expect(fit.importWatchWorkouts(rows), 0, reason: 'uno que borraste no vuelve');
+    });
+
+    test('un entreno de fuerza del reloj entra con su hora, sin series, y no se dobla #591', () {
+      double at(int day, int hour) => DateTime(2026, 9, day, hour).millisecondsSinceEpoch.toDouble();
+      const strength = 32.0;
+      expect(HealthState.hcStrengthKind, strength);
+      fit.sessions.clear();
+      expect(fit.importWatchWorkouts([[at(1, 17), at(1, 19), strength, 0]]), 1);
+      final s = fit.sessions.single;
+      expect(s.exercises, isEmpty);
+      expect(s.durationSec, 7200);
+      expect(s.volume, 0);
+      expect(fit.sessionTitle(s), t.kindStrength);
+      expect(fit.sessionHeading(s), t.kindStrength);
+      expect(fit.workoutText(s).split('\n'), hasLength(2), reason: 'copiado, sin 0 series ni 0 reps');
+      expect(fit.isWatchImport(s), isTrue);
+      expect(fit.sessionsOn(DateTime(2026, 9, 1)), hasLength(1));
+      expect(fit.daySummary(DateTime(2026, 9, 1))!.exercises, 0);
+      final back = LoggedSession.fromJson(jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>);
+      expect(back.exercises, isEmpty);
+      expect(back.durationSec, 7200);
+
+      s.hrAvg = 120;
+      final mine = LoggedSession(DateTime(2026, 9, 1, 19), 6600, [
+        LoggedExercise('x', 'X', 'chest', [LoggedSet(10, 50)]),
+      ]);
+      fit.dropWatchTwin(mine);
+      expect(fit.sessions, isEmpty);
+      expect(mine.hrAvg, 120);
+      fit.sessions.add(mine);
+      expect(fit.importWatchWorkouts([[at(1, 17), at(1, 19), strength, 0]]), 0);
+
+      final other = LoggedSession(DateTime(2026, 9, 2, 10), 3600, const []);
+      fit.sessions.add(other);
+      fit.dropWatchTwin(LoggedSession(DateTime(2026, 9, 2, 10), 3600, const []));
+      expect(fit.sessions, contains(other), reason: 'solo quita lo que vino del reloj');
+      fit.sessions.clear();
+    });
+
+    test('un entreno sin nombre pregunta una vez y se acuerda #591', () async {
+      double at(int day, int hour) => DateTime(2026, 11, day, hour).millisecondsSinceEpoch.toDouble();
+      final other = HealthState.hcOtherKind.toDouble();
+      expect(HealthState.hcWorkoutKinds.indexOf('jump-rope'), HealthState.hcOtherKind - 1);
+      fit.hcOther = '';
+      expect(fit.importWatchWorkouts([[at(1, 8), at(1, 9), other, 0]]), 0);
+      expect(fit.hcUnnamed, hasLength(1));
+      await fit.setHcOther('jump-rope');
+      expect(fit.hcUnnamed, isEmpty);
+      expect(fit.sessions.where((s) => s.exercises.any((e) => e.id == 'jump-rope')), hasLength(1));
+      expect(fit.importWatchWorkouts([[at(2, 8), at(2, 9), other, 0]]), 1);
+      final j = fit.healthJson();
+      fit.loadHealth(j);
+      expect(fit.hcOther, 'jump-rope');
+      fit.hcOther = 'skip';
+      expect(fit.importWatchWorkouts([[at(3, 8), at(3, 9), other, 0]]), 0);
+      expect(fit.hcUnnamed, isEmpty);
+      fit.hcOther = '';
+    });
+
+    test('la ruta del reloj entra en su entreno #591', () {
+      final start = DateTime(2026, 11, 10, 8);
+      double at(int m) => start.add(Duration(minutes: m)).millisecondsSinceEpoch.toDouble();
+      final run = HealthState.hcWorkoutKinds.indexOf('outdoor-run').toDouble();
+      fit.hcWorkouts = true;
+      expect(fit.importWatchWorkouts([[at(0), at(30), run, 1]]), 1);
+      final s = fit.sessions.firstWhere((s) => s.day == start);
+      expect(fit.hasWatchRoute(s), isTrue);
+      expect(fit.applyWatchRoute(s, const []), isFalse);
+      expect(
+          fit.applyWatchRoute(s, [for (var i = 0; i <= 30; i++) [at(i), 10 + i * 0.001, 20.0, double.nan]]), isTrue);
+      expect(s.route, isNotNull);
+      expect(s.exercises.single.sets.single.km, closeTo(3.3, 0.1));
+      expect(fit.hasWatchRoute(s), isFalse);
+      final j = fit.healthJson();
+      fit.loadHealth(j);
+      expect(fit.hcRoutes, hasLength(1));
+      fit.hcWorkouts = false;
+      fit.hcRoutes.clear();
+    });
+
     test('el pulso del entreno sale de las muestras de su hora', () {
       final end = DateTime(2026, 10, 20, 19);
       final s = LoggedSession(end, 3600, const []);
@@ -210,6 +312,37 @@ void main() {
       expect(HealthState.healthWorkoutId(lift), HealthState.healthWorkoutId(run),
           reason: 'mismo final, mismo registro: al reanudarlo se actualiza en vez de duplicarse');
       expect(fit.healthWorkoutNotes(lift), contains(' · '));
+    });
+
+    test('#595 cada ejercicio va a Salud como un tramo con su tipo y sus repeticiones', () {
+      final end = DateTime(2026, 12, 14, 20);
+      LoggedSet set(int reps) => LoggedSet(reps, 100);
+      final legs = LoggedSession(end, 3000, [
+        LoggedExercise('a', 'Leg Press', 'quads', [set(10), set(10), set(8)]),
+        LoggedExercise('b', 'Barbell Front Squat', 'quads', [set(5), set(5)]),
+        LoggedExercise('c', 'Lying Leg Curl', 'hamstrings', [set(12)]),
+        LoggedExercise('d', 'Romanian Deadlift', 'hamstrings', [set(8), set(8)]),
+        LoggedExercise('e', 'Hip Adduction Machine', 'adductors', const []),
+        LoggedExercise('f', 'Barbell Seated Calf Raise', 'calves', [LoggedSet(0, 0, left: 12, right: 12)]),
+      ]);
+      final parts = fit.healthWorkoutSegments(legs);
+      expect(parts.map((p) => p['type']), ['legPress', 'squat', 'legCurl', 'deadlift', 'weightlifting']);
+      expect(parts.map((p) => p['reps']), [28, 10, 12, 16, 24]);
+      expect(parts.first['start'], legs.day.millisecondsSinceEpoch);
+      expect(parts.last['end'], end.millisecondsSinceEpoch);
+      for (var i = 1; i < parts.length; i++) {
+        expect(parts[i]['start'], parts[i - 1]['end'], reason: 'tramos seguidos, sin solaparse');
+      }
+      expect((parts[0]['end'] as int) - (parts[0]['start'] as int), 3000 * 1000 * 3 ~/ 9);
+      final run = LoggedSession(end, 1800, [LoggedExercise('running', 'Running', 'cardio', [LoggedSet(0, 0, sec: 1800)])]);
+      expect(fit.healthWorkoutSegments(run), isEmpty, reason: 'una carrera no lleva tramos de fuerza');
+      expect(fit.healthWorkoutSegments(LoggedSession(end, 60, const [])), isEmpty);
+      expect(HealthState.healthSegmentKind('Seated Dumbbell Curl'), 'armCurl');
+      expect(HealthState.healthSegmentKind('Bulgarian Split Squat'), 'lunge');
+      expect(HealthState.healthSegmentKind('Wide-Grip Lat Pulldown'), 'latPullDown');
+      expect(HealthState.healthSegmentKind('Rope Tricep Pushdown'), 'doubleArmTricepsExtension');
+      expect(HealthState.healthSegmentKind('Barbell Overhead Press'), 'barbellShoulderPress');
+      expect(HealthState.healthSegmentKind('Hamstring Stretch'), 'unknown');
     });
 
     test('guardar en Salud se recuerda al reabrir', () {

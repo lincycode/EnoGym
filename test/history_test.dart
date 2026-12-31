@@ -258,6 +258,38 @@ void main() {
       expect(fit.summaryVsLast, 50);
     });
 
+    test('#659 cada ejercicio se compara con la última vez que se hizo, aunque ayer tocara otra rutina', () {
+      fit.startWorkout();
+      fit.toggleMuscle('chest');
+      fit.trainContinue();
+      for (final id in fit.sessionPicks.toList().skip(2)) {
+        fit.togglePick(id);
+      }
+      fit.startSession();
+      final same = fit.session!.exercises[0].id, more = fit.session!.exercises[1].id;
+      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 2)), 1800, [
+        LoggedExercise(more, more, 'chest', [LoggedSet(10, 0)]),
+      ]));
+      before([LoggedExercise(same, same, 'chest', [LoggedSet(12, 0)])]);
+      for (final (i, reps) in const [(0, 12), (1, 20)]) {
+        fit.setSessionReps(i, 0, reps);
+        fit.setSessionWeight(i, 0, 0);
+        fit.toggleSet(i, 0);
+      }
+      fit.finishSession();
+      expect(fit.summaryVsLast, 50);
+    });
+
+    test('#659 a cada lado: subir solo un lado también cuenta', () {
+      final id = startOne();
+      before([LoggedExercise(id, id, 'chest', [LoggedSet(10, 0, left: 10, right: 10)])]);
+      fit.finishSession();
+      final now = LoggedSession(DateTime.now(), 1800, [
+        LoggedExercise(id, id, 'chest', [LoggedSet(10, 0, left: 20, right: 10)]),
+      ]);
+      expect(fit.vsLastPct(now), 50);
+    });
+
     test('nada que comparar (solo tiempo) no enseña tarjeta', () {
       final id = startOne();
       before([LoggedExercise(id, id, 'chest', [LoggedSet(0, 0, sec: 60)])]);
@@ -438,6 +470,47 @@ void main() {
       logDays([(3, 100), (1, 50)]);
       expect(fit.totalVolumeKg, 5 * 100 + 5 * 50);
       expect(fit.liftedSpanOf(fit.totalVolumeKg), ('750', 'kg'));
+    });
+
+    test('la foto del récord es la del día en que lo hiciste', () {
+      logDays([(9, 60), (6, 100), (3, 80)]);
+      fit.moments.clear();
+      addTearDown(fit.moments.clear);
+      final day = fit.recordDate(bench())!;
+      expect(fit.recordPhoto(bench()), isNull);
+      fit.moments.add(Moment(day.subtract(const Duration(days: 3)), 'otra.jpg'));
+      expect(fit.recordPhoto(bench()), isNull);
+      fit.moments.add(Moment(DateTime(day.year, day.month, day.day, 23, 50), 'dia.jpg'));
+      expect(fit.recordPhoto(bench())!.file, 'dia.jpg');
+      fit.moments.add(Moment(day, 'entreno.jpg'));
+      expect(fit.recordPhoto(bench())!.file, 'entreno.jpg');
+    });
+
+    testWidgets('un récord sin foto ni meta, o con la foto borrada, no enseña ningún hueco', (tester) async {
+      logDays([(6, 100), (3, 80)]);
+      fit.moments.clear();
+      fit.exerciseGoals.clear();
+      addTearDown(fit.moments.clear);
+      addTearDown(fit.exerciseGoals.clear);
+      Future<void> open() async {
+        await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(body: ExerciseHistorySheet(key: UniqueKey(), exerciseId: bench())),
+        ));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      await open();
+      expect(find.byType(Image), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      fit.moments.add(Moment(fit.recordDate(bench())!, 'no-existe.jpg'));
+      await open();
+      expect(find.byType(Image), findsNothing);
+      fit.exerciseGoals[bench()] = (target: 120, due: null);
+      await open();
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text(t.goalToGo(fit.goalLabel(bench(), 20))), findsOneWidget);
     });
 
     testWidgets('enseña la gráfica y carga más sesiones al pedirlo', (tester) async {

@@ -253,6 +253,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gymPassShowHint => 'Acércalo al lector. El brillo sube solo.';
 
   @override
+  String get gymPassMoveHint => 'Arrástralo arriba o abajo si hace falta.';
+
+  @override
   String get gymPassDeleted => 'Pase borrado';
 
   @override
@@ -1838,7 +1841,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exercisesInsideWhy => 'Cada uno con su animación y sus instrucciones paso a paso.';
 
   @override
-  String get calculatorsInside => '10 calculadoras';
+  String get calculatorsInside => '12 calculadoras';
 
   @override
   String get calculatorsInsideWhy =>
@@ -2301,9 +2304,6 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get importApps => 'Qué apps lee';
 
   @override
   String get importOtherCsv => 'Cualquier otro CSV con fecha, ejercicio, repeticiones y peso';
@@ -3577,7 +3577,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get manualDurationUnset => 'Añadir duración';
 
   @override
-  String get stravaRow => 'Exportar a Strava (beta)';
+  String get stravaRow => 'Exportar a Strava';
 
   @override
   String get stravaBeta => 'BETA';
@@ -6411,6 +6411,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pulso medio y máximo de cada entreno, sea cual sea el reloj que lo grabó';
 
   @override
+  String get healthLinkWorkouts => 'Entrenos de tu reloj';
+
+  @override
+  String get healthLinkWorkoutsHint =>
+      'Fuerza, carreras, bici, natación y deportes de los últimos 30 días. Nunca duplica uno que hayas apuntado aquí.';
+
+  @override
   String get healthLinkWeight => 'Pesajes de otras apps';
 
   @override
@@ -6891,9 +6898,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => 'Compartir PDF';
-
-  @override
   String get reportShareCsv => 'Exportar CSV';
 
   @override
@@ -7133,6 +7137,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dayOffTrained => 'Entrené, pero no lo apunté';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '$n rutinas más';
+  }
+
+  @override
+  String get showLess => 'Ver menos';
+
+  @override
+  String get pdfView => 'Ver PDF';
+
+  @override
+  String get pdfSaved => 'PDF guardado';
+
+  @override
+  String get pdfFailed => 'No se ha podido crear el PDF';
+
+  @override
+  String get resetPicks => 'Vaciar o reponer la selección';
+
+  @override
+  String get trainedWhat => '¿Qué hiciste?';
+
+  @override
+  String get trainedWhatHint => 'El día ya cuenta. Si quieres, apunta también el entreno.';
+
+  @override
+  String get trainedJustMark => 'Dejar solo el día marcado';
+
+  @override
+  String get templateHave => 'Ya está en tus rutinas';
 
   @override
   String get dayOffSick => 'Enfermedad';
@@ -8878,6 +8914,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recoveryNoteHint => '¿Qué tal? (opcional)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Cronometrar';
 
   @override
@@ -9010,6 +9049,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String recoveryBestHold(String time) {
     return 'Retención más larga: $time';
   }
+
+  @override
+  String get recoveryReadyAll => 'Listo para lo que quieras';
+
+  @override
+  String get recoveryReadyMost => 'Listo para casi todo';
+
+  @override
+  String get recoveryReadyEasy => 'Hoy, mejor suave';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '$done de $goal min';
+  }
+
+  @override
+  String get recoveryCalm => 'Baja el ritmo';
 
   @override
   String get recoveryMobility => 'Movilidad y estiramientos';
@@ -9663,6 +9719,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get widgetGlassIos => 'Widgets de cristal';
+
+  @override
+  String get widgetGlassIosHint => 'Cómo verlos con el cristal del iPhone';
+
+  @override
+  String get widgetGlassIosBody => 'Dejan ver tu fondo de pantalla';
+
+  @override
+  String get widgetGlassIosStep1 => 'Mantén pulsada la pantalla de inicio, toca Editar y luego Personalizar';
+
+  @override
+  String get widgetGlassIosStep2 => 'Elige Transparente';
+
+  @override
+  String get widgetGlassIosNote =>
+      'Lo activa el iPhone, no la app, y también cambia los iconos. Hace falta iOS 26.';
+
+  @override
   String get widgetGlassSetting => 'Fondo translúcido';
 
   @override
@@ -9913,597 +9988,1029 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lo que apuntes antes de esta hora (entrenos, comidas, agua) cuenta para el día anterior. Útil si te acuestas tarde.';
 
   @override
-  String get detailTargetPectoralisMajor => 'Pectoralis major';
+  String get voiceLangLabel => 'Idioma de la voz';
 
   @override
-  String get detailTargetPectoralisMajorClavicular => 'Pectoralis major (clavicular part)';
+  String get voiceLangSame => 'El de la app';
 
   @override
-  String get detailTargetPectoralisMajorSternocostal => 'Pectoralis major (sternocostal part)';
+  String get voiceLangHint => 'Puede ser distinto al de la app';
 
   @override
-  String get detailTargetPectoralisMajorAbdominal => 'Pectoralis major (abdominal part)';
+  String platesFrom(String gym) {
+    return 'Discos de $gym';
+  }
 
   @override
-  String get detailTargetPectoralisMinor => 'Pectoralis minor';
+  String get platesStandard => 'Discos estándar';
 
   @override
-  String get detailTargetDeltoidAnterior => 'Anterior deltoid';
+  String get platesSetYours => 'Poner los tuyos';
 
   @override
-  String get detailTargetDeltoidLateral => 'Lateral deltoid';
+  String get progScheme => 'Esquema de series';
 
   @override
-  String get detailTargetDeltoidPosterior => 'Posterior deltoid';
+  String get progSchemeStraight => 'Iguales';
 
   @override
-  String get detailTargetTrapeziusUpper => 'Upper trapezius';
+  String get progSchemeTop => 'Serie top';
 
   @override
-  String get detailTargetTrapeziusMiddle => 'Middle trapezius';
+  String get progSchemePyramid => 'Pirámide';
 
   @override
-  String get detailTargetTrapeziusLower => 'Lower trapezius';
+  String get progSchemeTopHint => 'Una fuerte y luego más ligeras. La fuerte decide cuándo subir.';
 
   @override
-  String get detailTargetSerratusAnterior => 'Serratus anterior';
+  String get progSchemePyramidHint =>
+      'Cada serie más ligera y con 2 repes más. La primera decide cuándo subir.';
 
   @override
-  String get detailTargetRhomboids => 'Rhomboids';
+  String get progSchemeDrop => 'Series ligeras';
 
   @override
-  String get detailTargetRhomboidMajor => 'Rhomboid major';
+  String get progSchemeNext => 'La próxima vez';
 
   @override
-  String get detailTargetRhomboidMinor => 'Rhomboid minor';
+  String get shareInstagramStory => 'Compartir en tu historia de Instagram';
 
   @override
-  String get detailTargetLevatorScapulae => 'Levator scapulae';
+  String get progWave => '5/3/1';
 
   @override
-  String get detailTargetLatissimusDorsi => 'Latissimus dorsi';
+  String get progWaveHint =>
+      '4 semanas sobre un máximo: 5, 3, 5/3/1 y una suave. Si cumples la última serie, sube.';
 
   @override
-  String get detailTargetTeresMajor => 'Teres major';
+  String get progWaveTm => 'Máximo de entreno';
 
   @override
-  String get detailTargetSupraspinatus => 'Supraspinatus';
+  String get progWaveStep => 'Sube cada ciclo';
 
   @override
-  String get detailTargetInfraspinatus => 'Infraspinatus';
+  String get progWaveExtra => 'Series extra ligeras';
 
   @override
-  String get detailTargetTeresMinor => 'Teres minor';
+  String get progWaveFail => 'Si no llegas, bajar un';
 
   @override
-  String get detailTargetSubscapularis => 'Subscapularis';
+  String progWaveWeek(int n) {
+    return 'Semana $n de 4';
+  }
 
   @override
-  String get detailTargetBicepsBrachii => 'Biceps brachii';
+  String get progWaveNoTm => 'Pon tu máximo para empezar: sobre el 90 % de tu mejor repe.';
 
   @override
-  String get detailTargetBicepsBrachiiLong => 'Biceps brachii (long head)';
+  String nextWave(int n) {
+    return 'semana $n de 4 · última serie, todas las que puedas';
+  }
 
   @override
-  String get detailTargetBicepsBrachiiShort => 'Biceps brachii (short head)';
+  String get nextWaveLight => 'semana suave: aquí se cierra el ciclo';
 
   @override
-  String get detailTargetBrachialis => 'Brachialis';
+  String repOfN(int n, int total) {
+    return 'Repe $n de $total';
+  }
 
   @override
-  String get detailTargetBrachioradialis => 'Brachioradialis';
+  String get repHold => 'Pausa por repe';
 
   @override
-  String get detailTargetTricepsBrachii => 'Triceps brachii';
+  String get repHoldHint => 'Para rehabilitación y control';
 
   @override
-  String get detailTargetTricepsBrachiiLong => 'Triceps brachii (long head)';
+  String get repHoldOn => 'Te cuenta cada pausa';
 
   @override
-  String get detailTargetTricepsBrachiiLateral => 'Triceps brachii (lateral head)';
+  String startRepHold(int reps, int s) {
+    return 'Empezar · $reps × $s s';
+  }
 
   @override
-  String get detailTargetTricepsBrachiiMedial => 'Triceps brachii (medial head)';
+  String get rampUsed => 'La usan tus calentamientos automáticos';
 
   @override
-  String get detailTargetAnconeus => 'Anconeus';
+  String get rampAdd => 'Añadir paso';
 
   @override
-  String get detailTargetForearmPronators => 'Forearm pronators';
+  String rampStep(int n) {
+    return 'Paso $n del calentamiento';
+  }
 
   @override
-  String get detailTargetPronatorTeres => 'Pronator teres';
+  String get rampPct => 'Del peso de trabajo';
 
   @override
-  String get detailTargetPronatorQuadratus => 'Pronator quadratus';
+  String get rampReps => 'Repes';
 
   @override
-  String get detailTargetForearmSupinators => 'Forearm supinators';
+  String get rampRemove => 'Quitar paso';
 
   @override
-  String get detailTargetSupinator => 'Supinator';
+  String get rampReset => 'Volver a la rampa de siempre';
 
   @override
-  String get detailTargetWristFlexors => 'Wrist flexors';
+  String get detailTargetPectoralisMajor => 'Pectoral mayor';
 
   @override
-  String get detailTargetFlexorCarpiRadialis => 'Flexor carpi radialis';
+  String get detailTargetPectoralisMajorClavicular => 'Pectoral mayor (porción clavicular)';
 
   @override
-  String get detailTargetFlexorCarpiUlnaris => 'Flexor carpi ulnaris';
+  String get detailTargetPectoralisMajorSternocostal => 'Pectoral mayor (porción esternocostal)';
 
   @override
-  String get detailTargetPalmarisLongus => 'Palmaris longus';
+  String get detailTargetPectoralisMajorAbdominal => 'Pectoral mayor (porción abdominal)';
 
   @override
-  String get detailTargetWristExtensors => 'Wrist extensors';
+  String get detailTargetPectoralisMinor => 'Pectoral menor';
 
   @override
-  String get detailTargetExtensorCarpiRadialisLongus => 'Extensor carpi radialis longus';
+  String get detailTargetDeltoidAnterior => 'Deltoides anterior';
 
   @override
-  String get detailTargetExtensorCarpiRadialisBrevis => 'Extensor carpi radialis brevis';
+  String get detailTargetDeltoidLateral => 'Deltoides lateral';
 
   @override
-  String get detailTargetExtensorCarpiUlnaris => 'Extensor carpi ulnaris';
+  String get detailTargetDeltoidPosterior => 'Deltoides posterior';
 
   @override
-  String get detailTargetExtrinsicFingerFlexors => 'Extrinsic finger flexors';
+  String get detailTargetTrapeziusUpper => 'Trapecio superior';
 
   @override
-  String get detailTargetFlexorDigitorumSuperficialis => 'Flexor digitorum superficialis';
+  String get detailTargetTrapeziusMiddle => 'Trapecio medio';
 
   @override
-  String get detailTargetFlexorDigitorumProfundus => 'Flexor digitorum profundus';
+  String get detailTargetTrapeziusLower => 'Trapecio inferior';
 
   @override
-  String get detailTargetFlexorPollicisLongus => 'Flexor pollicis longus';
+  String get detailTargetSerratusAnterior => 'Serrato anterior';
 
   @override
-  String get detailTargetExtrinsicFingerExtensors => 'Extrinsic finger extensors';
+  String get detailTargetRhomboids => 'Romboides';
 
   @override
-  String get detailTargetExtensorDigitorum => 'Extensor digitorum';
+  String get detailTargetRhomboidMajor => 'Romboides mayor';
 
   @override
-  String get detailTargetExtensorIndicis => 'Extensor indicis';
+  String get detailTargetRhomboidMinor => 'Romboides menor';
 
   @override
-  String get detailTargetExtensorDigitiMinimi => 'Extensor digiti minimi';
+  String get detailTargetLevatorScapulae => 'Elevador de la escápula';
 
   @override
-  String get detailTargetExtensorPollicisLongus => 'Extensor pollicis longus';
+  String get detailTargetLatissimusDorsi => 'Dorsal ancho';
 
   @override
-  String get detailTargetExtensorPollicisBrevis => 'Extensor pollicis brevis';
+  String get detailTargetTeresMajor => 'Redondo mayor';
 
   @override
-  String get detailTargetThenarMuscles => 'Thenar muscles';
+  String get detailTargetSupraspinatus => 'Supraespinoso';
 
   @override
-  String get detailTargetHypothenarMuscles => 'Hypothenar muscles';
+  String get detailTargetInfraspinatus => 'Infraespinoso';
 
   @override
-  String get detailTargetHandInterossei => 'Hand interossei';
+  String get detailTargetTeresMinor => 'Redondo menor';
 
   @override
-  String get detailTargetHandLumbricals => 'Hand lumbricals';
+  String get detailTargetSubscapularis => 'Subescapular';
 
   @override
-  String get detailTargetAdductorPollicis => 'Adductor pollicis';
+  String get detailTargetBicepsBrachii => 'Bíceps braquial';
 
   @override
-  String get detailTargetRectusAbdominis => 'Rectus abdominis';
+  String get detailTargetBicepsBrachiiLong => 'Bíceps braquial (cabeza larga)';
 
   @override
-  String get detailTargetAbdominalObliques => 'Abdominal obliques';
+  String get detailTargetBicepsBrachiiShort => 'Bíceps braquial (cabeza corta)';
 
   @override
-  String get detailTargetExternalOblique => 'External oblique';
+  String get detailTargetBrachialis => 'Braquial';
 
   @override
-  String get detailTargetInternalOblique => 'Internal oblique';
+  String get detailTargetBrachioradialis => 'Braquiorradial';
 
   @override
-  String get detailTargetTransversusAbdominis => 'Transversus abdominis';
+  String get detailTargetTricepsBrachii => 'Tríceps braquial';
 
   @override
-  String get detailTargetErectorSpinae => 'Erector spinae';
+  String get detailTargetTricepsBrachiiLong => 'Tríceps braquial (cabeza larga)';
 
   @override
-  String get detailTargetIliocostalis => 'Iliocostalis (erector spinae column)';
+  String get detailTargetTricepsBrachiiLateral => 'Tríceps braquial (cabeza lateral)';
 
   @override
-  String get detailTargetLongissimus => 'Longissimus (erector spinae column)';
+  String get detailTargetTricepsBrachiiMedial => 'Tríceps braquial (cabeza medial)';
 
   @override
-  String get detailTargetSpinalis => 'Spinalis (erector spinae column)';
+  String get detailTargetAnconeus => 'Ancóneo';
 
   @override
-  String get detailTargetLumbarMultifidus => 'Lumbar multifidus';
+  String get detailTargetForearmPronators => 'Pronadores del antebrazo';
 
   @override
-  String get detailTargetSemispinalisThoracis => 'Semispinalis thoracis';
+  String get detailTargetPronatorTeres => 'Pronador redondo';
 
   @override
-  String get detailTargetQuadratusLumborum => 'Quadratus lumborum';
+  String get detailTargetPronatorQuadratus => 'Pronador cuadrado';
 
   @override
-  String get detailTargetQuadriceps => 'Quadriceps';
+  String get detailTargetForearmSupinators => 'Supinadores del antebrazo';
 
   @override
-  String get detailTargetVasti => 'Vasti';
+  String get detailTargetSupinator => 'Supinador';
 
   @override
-  String get detailTargetRectusFemoris => 'Rectus femoris';
+  String get detailTargetWristFlexors => 'Flexores de la muñeca';
 
   @override
-  String get detailTargetVastusLateralis => 'Vastus lateralis';
+  String get detailTargetFlexorCarpiRadialis => 'Flexor radial del carpo';
 
   @override
-  String get detailTargetVastusMedialis => 'Vastus medialis';
+  String get detailTargetFlexorCarpiUlnaris => 'Flexor cubital del carpo';
 
   @override
-  String get detailTargetVastusIntermedius => 'Vastus intermedius';
+  String get detailTargetPalmarisLongus => 'Palmar largo';
 
   @override
-  String get detailTargetHipExtendingHamstrings => 'Hip-extending hamstrings';
+  String get detailTargetWristExtensors => 'Extensores de la muñeca';
 
   @override
-  String get detailTargetKneeFlexingHamstrings => 'Knee-flexing hamstrings';
+  String get detailTargetExtensorCarpiRadialisLongus => 'Extensor radial largo del carpo';
 
   @override
-  String get detailTargetBicepsFemorisLong => 'Biceps femoris (long head)';
+  String get detailTargetExtensorCarpiRadialisBrevis => 'Extensor radial corto del carpo';
 
   @override
-  String get detailTargetBicepsFemorisShort => 'Biceps femoris (short head)';
+  String get detailTargetExtensorCarpiUlnaris => 'Extensor cubital del carpo';
 
   @override
-  String get detailTargetSemitendinosus => 'Semitendinosus';
+  String get detailTargetExtrinsicFingerFlexors => 'Flexores extrínsecos de los dedos';
 
   @override
-  String get detailTargetSemimembranosus => 'Semimembranosus';
+  String get detailTargetFlexorDigitorumSuperficialis => 'Flexor superficial de los dedos';
 
   @override
-  String get detailTargetGluteusMaximus => 'Gluteus maximus';
+  String get detailTargetFlexorDigitorumProfundus => 'Flexor profundo de los dedos';
 
   @override
-  String get detailTargetGluteusMedius => 'Gluteus medius';
+  String get detailTargetFlexorPollicisLongus => 'Flexor largo del pulgar';
 
   @override
-  String get detailTargetGluteusMinimus => 'Gluteus minimus';
+  String get detailTargetExtrinsicFingerExtensors => 'Extensores extrínsecos de los dedos';
 
   @override
-  String get detailTargetGlutealAbductors => 'Gluteal abductors';
+  String get detailTargetExtensorDigitorum => 'Extensor de los dedos';
 
   @override
-  String get detailTargetTricepsSurae => 'Triceps surae';
+  String get detailTargetExtensorIndicis => 'Extensor del índice';
 
   @override
-  String get detailTargetGastrocnemiusMedial => 'Gastrocnemius (medial head)';
+  String get detailTargetExtensorDigitiMinimi => 'Extensor del meñique';
 
   @override
-  String get detailTargetGastrocnemiusLateral => 'Gastrocnemius (lateral head)';
+  String get detailTargetExtensorPollicisLongus => 'Extensor largo del pulgar';
 
   @override
-  String get detailTargetSoleus => 'Soleus';
+  String get detailTargetExtensorPollicisBrevis => 'Extensor corto del pulgar';
 
   @override
-  String get detailRegionChest => 'Chest';
+  String get detailTargetThenarMuscles => 'Músculos tenares';
 
   @override
-  String get detailRegionShoulders => 'Shoulders and upper back';
+  String get detailTargetHypothenarMuscles => 'Músculos hipotenares';
 
   @override
-  String get detailRegionArms => 'Arms and hands';
+  String get detailTargetHandInterossei => 'Interóseos de la mano';
 
   @override
-  String get detailRegionTrunk => 'Trunk and spine';
+  String get detailTargetHandLumbricals => 'Lumbricales de la mano';
 
   @override
-  String get detailRegionLegs => 'Glutes and legs';
+  String get detailTargetAdductorPollicis => 'Aductor del pulgar';
 
   @override
-  String get detailTargets => 'Detailed muscle targets';
+  String get detailTargetRectusAbdominis => 'Recto abdominal';
 
   @override
-  String get detailSets => 'Detailed muscle sets';
+  String get detailTargetAbdominalObliques => 'Oblicuos';
 
   @override
-  String get detailEmptySelection => 'No targets selected';
+  String get detailTargetExternalOblique => 'Oblicuo externo';
 
   @override
-  String get detailSearchTargets => 'Search targets';
+  String get detailTargetInternalOblique => 'Oblicuo interno';
 
   @override
-  String get detailClear => 'Clear selection';
+  String get detailTargetTransversusAbdominis => 'Transverso abdominal';
 
   @override
-  String get detailReset => 'Use catalogue defaults';
+  String get detailTargetErectorSpinae => 'Erectores de la columna';
 
   @override
-  String get detailCreate => 'Add custom label';
+  String get detailTargetIliocostalis => 'Iliocostal (erectores de la columna)';
 
   @override
-  String get detailLabelName => 'Label name';
+  String get detailTargetLongissimus => 'Longísimo (erectores de la columna)';
 
   @override
-  String get detailDuplicateLabel => 'This label is already available';
+  String get detailTargetSpinalis => 'Espinoso (erectores de la columna)';
 
   @override
-  String get detailLabelRequired => 'Enter a label name';
+  String get detailTargetLumbarMultifidus => 'Multífido lumbar';
 
   @override
-  String get detailUnavailable => 'Unavailable target';
+  String get detailTargetSemispinalisThoracis => 'Semiespinoso torácico';
 
   @override
-  String get detailHistory =>
-      'Detailed stats use current exercise tags. Changing tags can update past detailed stats.';
+  String get detailTargetQuadratusLumborum => 'Cuadrado lumbar';
 
   @override
-  String get detailExplain =>
-      'Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.';
+  String get detailTargetQuadriceps => 'Cuádriceps';
 
   @override
-  String get detailExplicit => 'Explicitly tagged';
+  String get detailTargetVasti => 'Vastos';
 
   @override
-  String get detailGroupOnly => 'Group-classified only';
+  String get detailTargetRectusFemoris => 'Recto femoral';
 
   @override
-  String get detailUnclassified => 'Unclassified';
+  String get detailTargetVastusLateralis => 'Vasto lateral';
 
   @override
-  String get detailAnatomy => 'Muscles and regions';
+  String get detailTargetVastusMedialis => 'Vasto medial';
 
   @override
-  String get detailGroups => 'Group tags';
+  String get detailTargetVastusIntermedius => 'Vasto intermedio';
 
   @override
-  String get detailCustom => 'Custom labels';
+  String get detailTargetHipExtendingHamstrings => 'Isquiotibiales (extienden la cadera)';
 
   @override
-  String get detailNoSets => 'No eligible working sets in this period';
+  String get detailTargetKneeFlexingHamstrings => 'Isquiotibiales (flexionan la rodilla)';
 
   @override
-  String get detailNoAssigned => 'Edit exercise tags to classify these sets.';
+  String get detailTargetBicepsFemorisLong => 'Bíceps femoral (cabeza larga)';
 
   @override
-  String get detailShowZero => 'Show targets without tagged sets';
+  String get detailTargetBicepsFemorisShort => 'Bíceps femoral (cabeza corta)';
 
   @override
-  String get detailZero => 'No sets tagged in this period';
+  String get detailTargetSemitendinosus => 'Semitendinoso';
 
   @override
-  String get detailTargetNeckFlexors => 'Neck flexors';
+  String get detailTargetSemimembranosus => 'Semimembranoso';
 
   @override
-  String get detailTargetNeckExtensors => 'Neck extensors';
+  String get detailTargetGluteusMaximus => 'Glúteo mayor';
 
   @override
-  String get detailTargetNeckLateralFlexors => 'Neck lateral flexors';
+  String get detailTargetGluteusMedius => 'Glúteo medio';
 
   @override
-  String get detailTargetSternocleidomastoid => 'Sternocleidomastoid';
+  String get detailTargetGluteusMinimus => 'Glúteo menor';
 
   @override
-  String get detailTargetScaleneAnterior => 'Anterior scalene';
+  String get detailTargetGlutealAbductors => 'Abductores glúteos';
 
   @override
-  String get detailTargetScaleneMiddle => 'Middle scalene';
+  String get detailTargetTricepsSurae => 'Tríceps sural';
 
   @override
-  String get detailTargetScalenePosterior => 'Posterior scalene';
+  String get detailTargetGastrocnemiusMedial => 'Gemelo interno';
 
   @override
-  String get detailTargetLongusColli => 'Longus colli';
+  String get detailTargetGastrocnemiusLateral => 'Gemelo externo';
 
   @override
-  String get detailTargetLongusCapitis => 'Longus capitis';
+  String get detailTargetSoleus => 'Sóleo';
 
   @override
-  String get detailTargetSpleniusCapitis => 'Splenius capitis';
+  String get detailRegionChest => 'Pecho';
 
   @override
-  String get detailTargetSpleniusCervicis => 'Splenius cervicis';
+  String get detailRegionShoulders => 'Hombros y espalda alta';
 
   @override
-  String get detailTargetSemispinalisCapitis => 'Semispinalis capitis';
+  String get detailRegionArms => 'Brazos y manos';
 
   @override
-  String get detailTargetSemispinalisCervicis => 'Semispinalis cervicis';
+  String get detailRegionTrunk => 'Tronco y columna';
 
   @override
-  String get detailTargetCervicalMultifidus => 'Cervical multifidus';
+  String get detailRegionLegs => 'Glúteos y piernas';
 
   @override
-  String get detailTargetHipAdductors => 'Hip adductors';
+  String get detailTargets => 'Músculos en detalle';
 
   @override
-  String get detailTargetAdductorMagnus => 'Adductor magnus';
+  String get detailSets => 'Músculos en detalle';
 
   @override
-  String get detailTargetAdductorMagnusAdductor => 'Adductor magnus (adductor part)';
+  String get detailEmptySelection => 'Sin elegir';
 
   @override
-  String get detailTargetAdductorMagnusIschiocondylar => 'Adductor magnus (ischiocondylar part)';
+  String get detailSearchTargets => 'Buscar músculo';
 
   @override
-  String get detailTargetAdductorLongus => 'Adductor longus';
+  String get detailClear => 'Quitar todos';
 
   @override
-  String get detailTargetAdductorBrevis => 'Adductor brevis';
+  String get detailReset => 'Volver al de por defecto';
 
   @override
-  String get detailTargetGracilis => 'Gracilis';
+  String get detailCreate => 'Etiqueta propia';
 
   @override
-  String get detailTargetPectineus => 'Pectineus';
+  String get detailLabelName => 'Nueva etiqueta';
 
   @override
-  String get detailTargetHipFlexors => 'Hip flexors';
+  String get detailDuplicateLabel => 'Ese nombre ya está en uso';
 
   @override
-  String get detailTargetIliopsoas => 'Iliopsoas';
+  String get detailUnavailable => 'Etiqueta borrada';
 
   @override
-  String get detailTargetIliacus => 'Iliacus';
+  String get detailExplain => 'Una serie cuenta en cada músculo que trabaja.';
 
   @override
-  String get detailTargetPsoasMajor => 'Psoas major';
+  String get detailAnatomy => 'Músculos';
 
   @override
-  String get detailTargetSartorius => 'Sartorius';
+  String get detailGroups => 'Grupos';
 
   @override
-  String get detailTargetTensorFasciaeLatae => 'Tensor fasciae latae';
+  String get detailCustom => 'Tus etiquetas';
 
   @override
-  String get detailTargetDeepHipRotators => 'Deep hip rotators';
+  String get detailNoSets => 'Aún no hay series en este periodo';
 
   @override
-  String get detailTargetPiriformis => 'Piriformis';
+  String get detailNoAssigned => 'Edita tus ejercicios para clasificar estas series';
 
   @override
-  String get detailTargetObturatorInternus => 'Obturator internus';
+  String get detailShowZero => 'Ver los que no has trabajado';
 
   @override
-  String get detailTargetObturatorExternus => 'Obturator externus';
+  String get detailZero => 'Sin series';
 
   @override
-  String get detailTargetGemellusSuperior => 'Superior gemellus';
+  String get detailTargetNeckFlexors => 'Flexores del cuello';
 
   @override
-  String get detailTargetGemellusInferior => 'Inferior gemellus';
+  String get detailTargetNeckExtensors => 'Extensores del cuello';
 
   @override
-  String get detailTargetQuadratusFemoris => 'Quadratus femoris';
+  String get detailTargetNeckLateralFlexors => 'Flexores laterales del cuello';
 
   @override
-  String get detailTargetAnkleDorsiflexors => 'Ankle dorsiflexors';
+  String get detailTargetSternocleidomastoid => 'Esternocleidomastoideo';
 
   @override
-  String get detailTargetLateralFibularis => 'Lateral fibularis muscles';
+  String get detailTargetScaleneAnterior => 'Escaleno anterior';
 
   @override
-  String get detailTargetTibialisAnterior => 'Tibialis anterior';
+  String get detailTargetScaleneMiddle => 'Escaleno medio';
 
   @override
-  String get detailTargetTibialisPosterior => 'Tibialis posterior';
+  String get detailTargetScalenePosterior => 'Escaleno posterior';
 
   @override
-  String get detailTargetFibularisLongus => 'Fibularis longus';
+  String get detailTargetLongusColli => 'Largo del cuello';
 
   @override
-  String get detailTargetFibularisBrevis => 'Fibularis brevis';
+  String get detailTargetLongusCapitis => 'Largo de la cabeza';
 
   @override
-  String get detailTargetFibularisTertius => 'Fibularis tertius';
+  String get detailTargetSpleniusCapitis => 'Esplenio de la cabeza';
 
   @override
-  String get detailTargetExtrinsicToeFlexors => 'Extrinsic toe flexors';
+  String get detailTargetSpleniusCervicis => 'Esplenio del cuello';
 
   @override
-  String get detailTargetExtrinsicToeExtensors => 'Extrinsic toe extensors';
+  String get detailTargetSemispinalisCapitis => 'Semiespinoso de la cabeza';
 
   @override
-  String get detailTargetFlexorHallucisLongus => 'Flexor hallucis longus';
+  String get detailTargetSemispinalisCervicis => 'Semiespinoso del cuello';
 
   @override
-  String get detailTargetFlexorDigitorumLongus => 'Flexor digitorum longus';
+  String get detailTargetCervicalMultifidus => 'Multífido cervical';
 
   @override
-  String get detailTargetExtensorHallucisLongus => 'Extensor hallucis longus';
+  String get detailTargetHipAdductors => 'Aductores de la cadera';
 
   @override
-  String get detailTargetExtensorDigitorumLongus => 'Extensor digitorum longus';
+  String get detailTargetAdductorMagnus => 'Aductor mayor';
 
   @override
-  String get detailTargetIntrinsicFootMuscles => 'Intrinsic foot muscles';
+  String get detailTargetAdductorMagnusAdductor => 'Aductor mayor (porción aductora)';
 
   @override
-  String get detailTargetAbductorHallucis => 'Abductor hallucis';
+  String get detailTargetAdductorMagnusIschiocondylar => 'Aductor mayor (porción isquiotibial)';
 
   @override
-  String get detailTargetFlexorHallucisBrevis => 'Flexor hallucis brevis';
+  String get detailTargetAdductorLongus => 'Aductor largo';
 
   @override
-  String get detailTargetAdductorHallucis => 'Adductor hallucis';
+  String get detailTargetAdductorBrevis => 'Aductor corto';
 
   @override
-  String get detailTargetAbductorDigitiMinimiFoot => 'Abductor digiti minimi (foot)';
+  String get detailTargetGracilis => 'Grácil';
 
   @override
-  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Flexor digiti minimi brevis (foot)';
+  String get detailTargetPectineus => 'Pectíneo';
 
   @override
-  String get detailTargetFlexorDigitorumBrevis => 'Flexor digitorum brevis';
+  String get detailTargetHipFlexors => 'Flexores de la cadera';
 
   @override
-  String get detailTargetQuadratusPlantae => 'Quadratus plantae';
+  String get detailTargetIliopsoas => 'Psoasilíaco';
 
   @override
-  String get detailTargetFootLumbricals => 'Foot lumbricals';
+  String get detailTargetIliacus => 'Ilíaco';
 
   @override
-  String get detailTargetPlantarInterossei => 'Plantar interossei';
+  String get detailTargetPsoasMajor => 'Psoas mayor';
 
   @override
-  String get detailTargetDorsalFootInterossei => 'Dorsal foot interossei';
+  String get detailTargetSartorius => 'Sartorio';
 
   @override
-  String get detailTargetExtensorDigitorumBrevis => 'Extensor digitorum brevis';
+  String get detailTargetTensorFasciaeLatae => 'Tensor de la fascia lata';
 
   @override
-  String get detailTargetExtensorHallucisBrevis => 'Extensor hallucis brevis';
+  String get detailTargetDeepHipRotators => 'Rotadores profundos de la cadera';
 
   @override
-  String get detailRegionNeck => 'Neck';
+  String get detailTargetPiriformis => 'Piriforme';
 
   @override
-  String get detailRegionHip => 'Hip';
+  String get detailTargetObturatorInternus => 'Obturador interno';
 
   @override
-  String get detailRegionFoot => 'Lower leg and foot';
+  String get detailTargetObturatorExternus => 'Obturador externo';
 
   @override
-  String get detailNoMatches => 'No matching targets';
+  String get detailTargetGemellusSuperior => 'Gémino superior';
 
   @override
-  String get detailApplyLabel => 'Add label';
+  String get detailTargetGemellusInferior => 'Gémino inferior';
 
   @override
-  String get detailCoverage => 'Classification coverage';
+  String get detailTargetQuadratusFemoris => 'Cuadrado femoral';
 
   @override
-  String get detailSelected => 'Selected targets';
+  String get detailTargetAnkleDorsiflexors => 'Flexores dorsales del tobillo';
 
   @override
-  String get detailClearSearch => 'Clear search';
+  String get detailTargetLateralFibularis => 'Peroneos laterales';
 
   @override
-  String get detailTargetGastrocnemius => 'Gastrocnemius';
+  String get detailTargetTibialisAnterior => 'Tibial anterior';
 
   @override
-  String get detailManageLabel => 'Manage custom label';
+  String get detailTargetTibialisPosterior => 'Tibial posterior';
 
   @override
-  String get detailDeleteLabel => 'Delete custom label?';
+  String get detailTargetFibularisLongus => 'Peroneo largo';
+
+  @override
+  String get detailTargetFibularisBrevis => 'Peroneo corto';
+
+  @override
+  String get detailTargetFibularisTertius => 'Peroneo tercero';
+
+  @override
+  String get detailTargetExtrinsicToeFlexors => 'Flexores extrínsecos de los dedos del pie';
+
+  @override
+  String get detailTargetExtrinsicToeExtensors => 'Extensores extrínsecos de los dedos del pie';
+
+  @override
+  String get detailTargetFlexorHallucisLongus => 'Flexor largo del dedo gordo';
+
+  @override
+  String get detailTargetFlexorDigitorumLongus => 'Flexor largo de los dedos del pie';
+
+  @override
+  String get detailTargetExtensorHallucisLongus => 'Extensor largo del dedo gordo';
+
+  @override
+  String get detailTargetExtensorDigitorumLongus => 'Extensor largo de los dedos del pie';
+
+  @override
+  String get detailTargetIntrinsicFootMuscles => 'Músculos intrínsecos del pie';
+
+  @override
+  String get detailTargetAbductorHallucis => 'Abductor del dedo gordo';
+
+  @override
+  String get detailTargetFlexorHallucisBrevis => 'Flexor corto del dedo gordo';
+
+  @override
+  String get detailTargetAdductorHallucis => 'Aductor del dedo gordo';
+
+  @override
+  String get detailTargetAbductorDigitiMinimiFoot => 'Abductor del quinto dedo (pie)';
+
+  @override
+  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Flexor corto del quinto dedo (pie)';
+
+  @override
+  String get detailTargetFlexorDigitorumBrevis => 'Flexor corto de los dedos del pie';
+
+  @override
+  String get detailTargetQuadratusPlantae => 'Cuadrado plantar';
+
+  @override
+  String get detailTargetFootLumbricals => 'Lumbricales del pie';
+
+  @override
+  String get detailTargetPlantarInterossei => 'Interóseos plantares';
+
+  @override
+  String get detailTargetDorsalFootInterossei => 'Interóseos dorsales del pie';
+
+  @override
+  String get detailTargetExtensorDigitorumBrevis => 'Extensor corto de los dedos del pie';
+
+  @override
+  String get detailTargetExtensorHallucisBrevis => 'Extensor corto del dedo gordo';
+
+  @override
+  String get detailRegionNeck => 'Cuello';
+
+  @override
+  String get detailRegionHip => 'Cadera';
+
+  @override
+  String get detailRegionFoot => 'Pantorrilla y pie';
+
+  @override
+  String get detailNoMatches => 'No hay resultados';
+
+  @override
+  String get detailSelected => 'Elegidos';
+
+  @override
+  String get detailTargetGastrocnemius => 'Gemelos';
+
+  @override
+  String get detailManageLabel => 'Renombrar o borrar';
+
+  @override
+  String get detailDeleteLabel => '¿Borrar la etiqueta?';
 
   @override
   String detailDeleteLabelBody(String name) {
-    return 'This removes $name from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.';
+    return '$name se quita de todos los ejercicios que la usan. Tus entrenos no cambian.';
   }
 
   @override
   String detailCustomName(String name) {
-    return '$name (custom label)';
+    return '$name (tuya)';
   }
 
   @override
   String detailDuplicateName(String name, String index) {
     return '$name ($index)';
   }
+
+  @override
+  String get detailLabelHint => 'Agarre, movilidad…';
+
+  @override
+  String detailCreateNamed(String name) {
+    return 'Añadir «$name»';
+  }
+
+  @override
+  String detailUnclassifiedSets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series aún sin detalle.',
+      one: '1 serie aún sin detalle.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthPickHintIos => 'Elige qué traer de Apple Health. Solo se lee y nunca sale del móvil.';
+
+  @override
+  String get hrStrapSearching => 'Buscando pulsómetros cerca…';
+
+  @override
+  String get hrStrapNone => 'No se ha encontrado ninguno. Póntelo y vuelve a probar.';
+
+  @override
+  String get setMoveHint => 'Mantén pulsado su número para moverla';
+
+  @override
+  String seeAllCount(int n) {
+    return 'Ver los $n';
+  }
+
+  @override
+  String get measureChart => 'Gráfica';
+
+  @override
+  String get measureChartsOver => 'Cambio en';
+
+  @override
+  String get dotsFromWorkouts => 'Desde tus entrenos';
+
+  @override
+  String get dotsUseLifts => 'Usar estas marcas';
+
+  @override
+  String get weekOlder => 'Semana anterior';
+
+  @override
+  String get weekNewer => 'Semana siguiente';
+
+  @override
+  String get ingredientNew => 'Crear ingrediente';
+
+  @override
+  String get ingredientNewHint => 'Escribe su nombre y sus números';
+
+  @override
+  String get ingredientSave => 'Guardar también en mis alimentos';
+
+  @override
+  String get ingredientSaveHint => 'Para volver a usarlo';
+
+  @override
+  String get ingredientEdit => 'Editar ingrediente';
+
+  @override
+  String get addMonthWidget => 'Añadir widget del mes';
+
+  @override
+  String get widgetHintMonth => 'Los días que has entrenado este mes';
+
+  @override
+  String get addTodayMiniWidget => 'Hoy, pequeño (1×1)';
+
+  @override
+  String get widgetHintTodayMini => 'Solo la marca, en un único hueco.';
+
+  @override
+  String get warmupRest => 'Descanso de calentamiento';
+
+  @override
+  String get warmupRestHint => 'Después de cada serie de calentamiento';
+
+  @override
+  String setKindEdit(int count, String sets, String kind) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'series $sets: $kind',
+      one: 'serie $sets: $kind',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placesGear => 'Mis sitios y su material';
+
+  @override
+  String get placesGearHint => 'Qué hay en tu gimnasio o en casa';
+
+  @override
+  String get hideSwap => 'No proponerme más este ejercicio';
+
+  @override
+  String get hideSwapHint => 'Lo recuperas en Ejercicios › Archivados';
+
+  @override
+  String get equipBike => 'Bici estática';
+
+  @override
+  String get wattsTitle => 'Vatios de media';
+
+  @override
+  String get wattsHint => 'Los que marca la bici al acabar';
+
+  @override
+  String get wattsClear => 'Quitar';
+
+  @override
+  String wattsValue(int n) {
+    return '$n W';
+  }
+
+  @override
+  String placeFixTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ejercicios de tus rutinas no se pueden hacer aquí',
+      one: '$n ejercicio de tus rutinas no se puede hacer aquí',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placeFixSee => 'Ver y cambiar';
+
+  @override
+  String get placeFixSheet => 'No se pueden hacer aquí';
+
+  @override
+  String get placeFixHint => 'Cambia solo los que quieras. Nada cambia por su cuenta.';
+
+  @override
+  String placeFixNeeds(String gear) {
+    return 'Necesita: $gear';
+  }
+
+  @override
+  String get placeFixSwap => 'Cambiar';
+
+  @override
+  String get placeFixOther => 'Elegir otro';
+
+  @override
+  String get placeFixNone => 'No hay nada parecido con este material';
+
+  @override
+  String placeFixDone(String routine) {
+    return 'Cambiado en $routine';
+  }
+
+  @override
+  String get placeFixClear => 'Listo: aquí puedes hacer todas tus rutinas';
+
+  @override
+  String placeFixInstead(String name) {
+    return 'En lugar de $name';
+  }
+
+  @override
+  String get planMuscles => 'Músculos de tu semana';
+
+  @override
+  String get planMusclesHint => 'Lo que trabajas si haces todo tu plan de la semana';
+
+  @override
+  String get planMusclesHintRotation => 'Lo que trabajas en una semana normal de tu rotación';
+
+  @override
+  String planMusclesMissing(String names) {
+    return 'Te faltan series de $names';
+  }
+
+  @override
+  String planMusclesAnd(String first, String last) {
+    return '$first y $last';
+  }
+
+  @override
+  String planMusclesMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'y $n músculos más',
+      one: 'y $n músculo más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planMusclesGood => 'Tu semana llega a todos los músculos';
+
+  @override
+  String get planMusclesShort => 'Se quedan cortos';
+
+  @override
+  String get planMusclesFine => 'Van bien';
+
+  @override
+  String get planMusclesNobody => 'Ninguna rutina de tu plan lo trabaja';
+
+  @override
+  String get planMusclesGoals => 'Cambiar mis metas';
+
+  @override
+  String get routeWatch => 'Traer la ruta del reloj';
+
+  @override
+  String get routeWatchHint => 'Android te pide permiso antes';
+
+  @override
+  String get routeFromFile => 'O añadirla desde un archivo';
+
+  @override
+  String get routeWatchNone => 'No se ha añadido la ruta';
+
+  @override
+  String watchUnnamed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tu reloj mandó $n entrenos sin decir qué eran',
+      one: 'Tu reloj mandó un entreno sin decir qué era',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get watchUnnamedRope => 'Era comba';
+
+  @override
+  String get watchUnnamedSkip => 'Otra cosa, no lo metas';
+
+  @override
+  String get watchUnnamedHint => 'Lo recordaré para la próxima';
+
+  @override
+  String get watchUnnamedRow => 'Los entrenos sin nombre son comba';
+
+  @override
+  String get watchUnnamedRowHint => 'Cuando tu reloj solo dice «otro entreno»';
+
+  @override
+  String get addStepsWidget => 'Añadir widget de pasos';
+
+  @override
+  String get widgetHintSteps => 'Huellas que se encienden al andar. Hazlo más grande y verás tu semana';
+
+  @override
+  String get stepsWidgetOff => 'Toca para activar';
+
+  @override
+  String get widgetSessionDone => 'Hecho por hoy';
+
+  @override
+  String get widgetSessionRest => 'Toca recuperar';
+
+  @override
+  String get addSessionWidget => 'Tu entreno de hoy';
+
+  @override
+  String get widgetHintSession => 'Lo que toca hoy y un botón para empezar';
+
+  @override
+  String get nutritionCalendarTitle => 'Tu calendario';
+
+  @override
+  String get nutritionCalendarHint => 'Toca un día para ver lo que comiste.';
+
+  @override
+  String get goalsInGrams => 'Gramos';
+
+  @override
+  String get goalsInPercent => 'Porcentaje';
+
+  @override
+  String get goalsPercentHint =>
+      'Reparte tus calorías: al subir uno, los otros dos bajan solos. Los gramos salen de ahí.';
+
+  @override
+  String get pinByHand => 'Añádelo a mano';
+
+  @override
+  String get pinIos => 'Mantén pulsada la pantalla de inicio, toca Editar y busca GymMane en los widgets';
+
+  @override
+  String get notifSoundTones => 'Tonos';
+
+  @override
+  String get notifSoundHintIos =>
+      'Elige un sonido para cada tipo de aviso: un tono de GymMane o un audio tuyo. De los audios largos suenan los primeros 29 segundos.';
+
+  @override
+  String get nfcIosStep1 => 'Crea una automatización';
+
+  @override
+  String get nfcIosStep1Body =>
+      'En Atajos, abre Automatización, añade una nueva y elige NFC. Escanea tu pegatina y ponle un nombre.';
+
+  @override
+  String get nfcIosStep2 => 'Que se ejecute sola';
+
+  @override
+  String get nfcIosStep2Body => 'Elige «Ejecutar inmediatamente» para que no te pregunte cada vez.';
+
+  @override
+  String get nfcIosStep3 => 'Añade la acción de GymMane';
+
+  @override
+  String get nfcIosStep3Body => 'Busca GymMane y elige «Entreno de hoy» o «Pase del gimnasio».';
+
+  @override
+  String get nfcIosOpen => 'Abrir Atajos';
+
+  @override
+  String get nfcIosTip =>
+      'Sirve cualquier pegatina NFC y no hay que grabarla. Necesitas un iPhone XS, XR o posterior.';
 
   @override
   String get restOvertime => 'Rest overtime';

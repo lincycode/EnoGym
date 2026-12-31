@@ -54,3 +54,8 @@ with built-in image generation. The source PNG and prompt are in
 `assets/brand/enogym_pine_source.*`; `scripts/generate_brand_assets.dart`
 normalizes the palette and generates the platform assets. Original GymMane
 assets and the earlier Enoch-provided runner-E source are retained.
+## App icons on the import screen
+
+The icons in `assets/apps/` belong to their owners (Hevy, Strong, Lyfta, Fitbod, Liftosaur, JEFIT, StrongLifts,
+FitNotes, Flex, GymKeeper, openGym, Garmin and openScale). They only show which apps GymMane can import from. They are
+not covered by the licenses of this project, and none of those apps is affiliated with GymMane.

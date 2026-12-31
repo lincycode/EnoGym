@@ -1,10 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'rolling_text.dart';
@@ -89,11 +92,12 @@ class _SheetScrollState extends State<SheetScroll> {
 }
 
 class ScrollFade extends StatefulWidget {
-  const ScrollFade({super.key, required this.child, required this.controller, this.fade = 36});
+  const ScrollFade({super.key, required this.child, this.controller, this.fade = 36, this.axis = Axis.vertical});
 
   final Widget child;
-  final ScrollController controller;
+  final ScrollController? controller;
   final double fade;
+  final Axis axis;
 
   @override
   State<ScrollFade> createState() => _ScrollFadeState();
@@ -108,20 +112,25 @@ class _ScrollFadeState extends State<ScrollFade> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final c = widget.controller;
-      if (mounted && c.hasClients && c.positions.length == 1 && c.position.hasContentDimensions) {
+      if (mounted && c != null && c.hasClients && c.positions.length == 1 && c.position.hasContentDimensions) {
         _measure(c.position);
       }
     });
   }
 
   void _measure(ScrollMetrics m) {
-    if (m.axis != Axis.vertical) return;
+    if (m.axis != widget.axis) return;
     final top = (m.pixels / widget.fade).clamp(0.0, 1.0);
     final bottom = ((m.maxScrollExtent - m.pixels) / widget.fade).clamp(0.0, 1.0);
     if ((top - _top).abs() < 0.01 && (bottom - _bottom).abs() < 0.01 && (bottom == 0) == (_bottom == 0)) return;
-    setState(() {
-      _top = top;
-      _bottom = bottom;
+    _top = top;
+    _bottom = bottom;
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.persistentCallbacks) {
+      setState(() {});
+      return;
+    }
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
     });
   }
 
@@ -150,23 +159,71 @@ class _ScrollFadeState extends State<ScrollFade> {
       ),
     );
     if (_top == 0 && _bottom == 0) return body;
+    final across = widget.axis == Axis.horizontal;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (rect) {
-        final edge = (widget.fade / math.max(rect.height, 1)).clamp(0.0, 0.5);
+        final long = math.max(across ? rect.width : rect.height, 1.0);
+        double reach(double hidden) =>
+            (widget.fade * Curves.easeOutCubic.transform(hidden) / long).clamp(0.0, 0.5);
+        final from = reach(_top), to = reach(_bottom), hair = 1 / long;
         return LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+          begin: !across ? Alignment.topCenter : rtl ? Alignment.centerRight : Alignment.centerLeft,
+          end: !across ? Alignment.bottomCenter : rtl ? Alignment.centerLeft : Alignment.centerRight,
           colors: [
-            Colors.white.withValues(alpha: 1 - _top),
+            Colors.white.withValues(alpha: from > 0 ? 0 : 1),
+            Colors.white.withValues(alpha: from > 0 ? 0 : 1),
             Colors.white,
             Colors.white,
-            Colors.white.withValues(alpha: 1 - _bottom),
+            Colors.white.withValues(alpha: to > 0 ? 0 : 1),
+            Colors.white.withValues(alpha: to > 0 ? 0 : 1),
           ],
-          stops: [0, edge, 1 - edge, 1],
+          stops: [0, math.min(hair, from), from, 1 - to, 1 - math.min(hair, to), 1],
         ).createShader(rect);
       },
       child: body,
+    );
+  }
+}
+
+class AddMark extends StatelessWidget {
+  const AddMark({super.key, this.on = false, this.count = 1});
+
+  final bool on;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: on ? gc.ember : Colors.transparent,
+        shape: BoxShape.circle,
+        border: Border.all(color: on ? gc.ember : gc.text.withValues(alpha: 0.18), width: 2),
+      ),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 260),
+        transitionBuilder: (child, a) => ScaleTransition(
+          scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+          child: child,
+        ),
+        child: KeyedSubtree(
+          key: ValueKey(on ? count : 0),
+          child: on && count > 1
+              ? Center(
+                  child: Text('$count',
+                      style: AppTheme.f(13, weight: FontWeight.w900, color: gc.onEmber, height: 1)),
+                )
+              : on
+                  ? SvgPathIcon(Ic.checkBold, size: 14, color: gc.onEmber)
+                  : Icon(PhosphorIconsRegular.plus, size: 15, color: gc.text),
+        ),
+      ),
     );
   }
 }
@@ -485,6 +542,38 @@ class GhostButton extends StatelessWidget {
   }
 }
 
+class LinkButton extends StatelessWidget {
+  const LinkButton(this.label, {super.key, required this.onTap, this.color, this.size = 13});
+
+  final String label;
+  final VoidCallback onTap;
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        child: Pressable(
+          onTap: onTap,
+          scale: 0.94,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Center(
+                widthFactor: 1,
+                child: Text(label,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(size, weight: FontWeight.w700, color: color ?? context.gc.accent, height: 1.25)),
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
 class SheetHandle extends StatelessWidget {
   const SheetHandle({super.key, this.color, this.margin});
 
@@ -561,15 +650,15 @@ class OptionGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final divider = Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border);
+    final divider = Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6));
     final Widget body = scroll
-        ? ListView.separated(
+        ? ScrollFade(child: ListView.separated(
             shrinkWrap: true,
             padding: EdgeInsets.zero,
             itemCount: items.length,
             separatorBuilder: (_, _) => divider,
             itemBuilder: (_, i) => _OptionRow(items[i], keyboard: keyboard),
-          )
+          ))
         : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -702,6 +791,71 @@ class RoundAction extends StatelessWidget {
   }
 }
 
+class BackToTop extends StatefulWidget {
+  const BackToTop({super.key, required this.controller, this.after = 900});
+
+  final ScrollController controller;
+  final double after;
+
+  @override
+  State<BackToTop> createState() => _BackToTopState();
+}
+
+class _BackToTopState extends State<BackToTop> {
+  final _deep = ValueNotifier(false);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_track);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _track());
+  }
+
+  @override
+  void didUpdateWidget(BackToTop old) {
+    super.didUpdateWidget(old);
+    if (old.controller == widget.controller) return;
+    old.controller.removeListener(_track);
+    widget.controller.addListener(_track);
+  }
+
+  void _track() {
+    if (mounted && widget.controller.hasClients) _deep.value = widget.controller.offset > widget.after;
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_track);
+    _deep.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+        valueListenable: _deep,
+        builder: (context, deep, _) => IgnorePointer(
+          ignoring: !deep,
+          child: AnimatedScale(
+            scale: deep ? 1 : 0.6,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            child: AnimatedOpacity(
+              opacity: deep ? 1 : 0,
+              duration: const Duration(milliseconds: 220),
+              child: RoundAction(
+                size: 44,
+                filled: true,
+                label: t.backToTop,
+                onTap: () => widget.controller
+                    .animateTo(0, duration: const Duration(milliseconds: 520), curve: Curves.easeOutCubic),
+                child: Icon(PhosphorIconsBold.arrowUp, size: 18, color: context.gc.onEmber),
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
 class RoundBtn extends StatelessWidget {
   const RoundBtn({super.key, required this.icon, required this.onTap, this.iconColor});
   final List<IconPath> icon;
@@ -721,7 +875,9 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     required this.onBack,
     this.subtitle,
-    this.titleSize = 20,
+    this.onSubtitle,
+    this.subtitleHint,
+    this.titleSize = 22,
     this.titleSpacing = 2,
     this.actions = const [],
     this.badge,
@@ -731,6 +887,8 @@ class ScreenHeader extends StatelessWidget {
   final VoidCallback onBack;
   final Widget? badge;
   final String? subtitle;
+  final VoidCallback? onSubtitle;
+  final String? subtitleHint;
   final double titleSize;
   final double titleSpacing;
   final List<Widget> actions;
@@ -756,15 +914,31 @@ class ScreenHeader extends StatelessWidget {
                 ]),
               if (subtitle != null) ...[
                 const SizedBox(height: 2),
-                Text(subtitle!,
-                    style: AppTheme.f(12.5,
-                        weight: FontWeight.w500, color: gc.textSecondary)),
+                _subtitle(gc),
               ],
             ],
           ),
         ),
         ...actions,
       ],
+    );
+  }
+
+  Widget _subtitle(GymColors gc) {
+    final text = Text(subtitle!, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary));
+    if (onSubtitle == null) return text;
+    return Semantics(
+      button: true,
+      hint: subtitleHint,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onSubtitle,
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: text),
+          const SizedBox(width: 4),
+          Icon(PhosphorIconsBold.caretDown, size: 10, color: gc.textSecondary),
+        ]),
+      ),
     );
   }
 }
@@ -824,6 +998,16 @@ ReorderItemProxyDecorator liftedRow(double radius) => (child, _, animation) => A
       },
     );
 
+class HoldHandle extends ReorderableDelayedDragStartListener {
+  const HoldHandle({super.key, required super.index, required super.enabled, required super.child});
+
+  @override
+  MultiDragGestureRecognizer createRecognizer() => DelayedMultiDragGestureRecognizer(
+        delay: const Duration(milliseconds: 280),
+        debugOwner: this,
+      );
+}
+
 void reorderPicked(int _) => HapticFeedback.selectionClick();
 
 void reorderDropped(int _) => HapticFeedback.lightImpact();
@@ -842,9 +1026,14 @@ class FitText extends StatelessWidget {
       );
 }
 
+String firstUp(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+String addLabel(String s) => sentenceCase(s.replaceFirst(RegExp(r'^\+\s*'), ''));
+
 String titleCase(String s) {
   if (s.isEmpty || s != s.toUpperCase()) return s;
-  if (s.length <= 4 && !s.contains(' ')) return s;
+  if (s.length <= 3 && !s.contains(' ')) return s;
+  if (const {'FFMI', 'HIIT', 'EMOM', 'BETA', 'DEMO', 'TDEE', 'KCAL'}.contains(s)) return s;
   if (RegExp(r'[0-9]').hasMatch(s)) return s;
   return s[0] + s.substring(1).toLowerCase();
 }
@@ -1005,14 +1194,22 @@ class StepperControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    Widget btn(String glyph, VoidCallback onTap) => GestureDetector(
+    Widget btn(String glyph, VoidCallback onTap, Alignment side) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Container(
-            width: btnSize,
-            height: btnSize,
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
-            alignment: Alignment.center,
-            child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+          child: SizedBox(
+            width: btnSize + gap,
+            height: btnSize < 28 ? btnSize : math.max(btnSize, 40),
+            child: Align(
+              alignment: side,
+              child: Container(
+                width: btnSize,
+                height: btnSize,
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+                alignment: Alignment.center,
+                child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+              ),
+            ),
           ),
         );
     Widget label = Container(
@@ -1027,11 +1224,9 @@ class StepperControl extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          btn('–', onDec),
-          SizedBox(width: gap),
+          btn('–', onDec, Alignment.centerLeft),
           label,
-          SizedBox(width: gap),
-          btn('+', onInc),
+          btn('+', onInc, Alignment.centerRight),
         ],
       ),
     );
@@ -1091,7 +1286,7 @@ class ToolGroup extends StatelessWidget {
         color: gc.bgRaised,
         child: Column(children: [
           for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+            if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
             rows[i]._line(context),
           ],
         ]),
@@ -1130,7 +1325,7 @@ class SegToggle extends StatelessWidget {
                 child: AnimatedAlign(
                   duration: motion,
                   curve: Curves.easeOutCubic,
-                  alignment: Alignment(options.length < 2 ? 0 : -1 + 2 * picked / (options.length - 1), 0),
+                  alignment: AlignmentDirectional(options.length < 2 ? 0 : -1 + 2 * picked / (options.length - 1), 0),
                   child: FractionallySizedBox(
                     widthFactor: 1 / options.length,
                     heightFactor: 1,

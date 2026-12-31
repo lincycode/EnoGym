@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../models/recovery.dart';
 import 'headphones.dart';
 import 'local_store.dart';
+import 'notif_sound.dart';
 import 'supplement_reminder.dart';
 import 'host.dart';
 
@@ -66,7 +67,7 @@ class RestAlarm {
     presentBanner: true,
     presentList: true,
     presentSound: _sound,
-    sound: _sound ? 'rest_over.wav' : null,
+    sound: _sound ? _customSound ?? 'rest_over.wav' : null,
     interruptionLevel: InterruptionLevel.timeSensitive,
   );
 
@@ -82,7 +83,19 @@ class RestAlarm {
   AudioPlayer? _player;
   AudioPlayer? _warm;
   bool _phones = false;
-  String? customSoundPath;
+  String? _customSoundPath;
+  String? _customSound;
+
+  String? get customSoundPath => _customSoundPath;
+
+  set customSoundPath(String? path) {
+    _customSoundPath = path;
+    _customSound = null;
+    if (path == null || path.isEmpty) return;
+    NotifSound.alarm(path).then((name) {
+      if (_customSoundPath == path) _customSound = name;
+    });
+  }
 
   Source get _source {
     final p = customSoundPath;

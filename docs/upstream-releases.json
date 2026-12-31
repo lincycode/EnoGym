@@ -1,5 +1,47 @@
 [
   {
+    "version": "2.11.0",
+    "date": "2026-12-31",
+    "zh": [
+      "恢复页集中展示肌肉恢复情况和冷热恢复目标，呼吸练习新增节奏动画。",
+      "热身组可单独设置休息时间，底栏可暂停训练，编辑方案时可拖动组号排序、查看全周肌群分布。",
+      "新增步数和今日训练小组件、饮食日历与 PDF 预览，扩展 Health Connect 运动导入。原作者首次提供 iPhone 测试版。"
+    ],
+    "en": [
+      "The Recovery screen brings together muscle readiness, heat and cold goals and a visual breathing guide.",
+      "Set a separate rest after warm-ups, pause from the bottom bar, reorder sets in a routine and review muscle coverage for the week.",
+      "Adds step and workout widgets, a nutrition calendar, PDF previews and more Health Connect imports. The upstream project also released its first iPhone beta."
+    ]
+  },
+  {
+    "version": "2.10.0",
+    "date": "2026-12-27",
+    "zh": [
+      "首页可滑动回看过去几周并补记训练，新增月度训练小组件。",
+      "训练中可长按组号拖动排序，超级组在顶部成组显示，单侧训练可查看目标次数范围。",
+      "身体测量可按时间跨度查看趋势，制作菜品时可直接新建食材。修复改计划导致已完成日期丢失的问题。"
+    ],
+    "en": [
+      "Browse previous weeks on Home, log missed days and see training days in a monthly widget.",
+      "Drag set numbers to reorder sets during workouts, see grouped supersets and view rep ranges for single-side movements.",
+      "Review measurement trends by time range and create ingredients while building a dish. Plan edits preserve completed days."
+    ]
+  },
+  {
+    "version": "2.9.0",
+    "date": "2026-12-16",
+    "zh": [
+      "新增顶组、金字塔、等重组和 5/3/1 进阶，支持自定义热身阶梯、每次重复停顿和按方案设置单侧训练。",
+      "可从 Health Connect 导入手表运动，单独选择训练语音语言，并分享到 Instagram 快拍。",
+      "可自定义一天的起始时间、细分肌肉标签，并通过共享文件夹同步修改与删除。"
+    ],
+    "en": [
+      "Adds top sets, pyramids, straight sets and 5/3/1 progression, plus custom warm-up ramps, paused reps and per-routine side settings.",
+      "Import workouts from Health Connect, choose a separate voice language and share to Instagram Stories.",
+      "Choose a day boundary, track detailed muscle targets and sync edits and deletions through a shared folder."
+    ]
+  },
+  {
     "version": "2.8.0",
     "date": "2026-12-13",
     "zh": [

@@ -1,20 +1,17 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 
 import '../app/own_build.dart';
 import '../l10n/l10n.dart';
 import '../models/live_session.dart';
 import '../state/fit_state.dart';
 import '../widgets/ui_kit.dart';
-import 'host.dart';
 import 'live_channel.dart';
 
 class LiveWorkout {
   LiveWorkout._();
 
-  static const _channel = MethodChannel('gymmane/live_activity');
   static final _live = LiveChannel('gymmane/live');
 
   static int _flashes = 0;
@@ -24,7 +21,7 @@ class LiveWorkout {
 
   static Future<void> sync() async {
     if (!_supported) return;
-    if (onAndroid) await _live.listen(_act, replayPending);
+    await _live.listen(_act, replayPending);
     await _live.run(_push);
   }
 
@@ -73,16 +70,16 @@ class LiveWorkout {
     final flashing = _flashAt != null && DateTime.now().difference(_flashAt!) < const Duration(seconds: 2);
     List<(String, String)> actionsFor(bool resting) => [
           if (paused)
-            ('resume', '▶  ${t.liveResume}')
+            ('resume', t.liveResume)
           else ...[
             if (resting) ...[
               ('add', t.liveAddSeconds(15)),
               ('skip', '${t.liveSkipRest}  ›'),
             ] else if (pendingIdx >= 0)
-              ('done', '✓  ${t.liveDoneSet}')
+              ('done', t.liveDoneSet)
             else if (nextEx != null)
-              ('next', '${t.liveNext}  ›'),
-            ('pause', '❚❚  ${t.livePause}'),
+              ('next', t.liveNext),
+            ('pause', t.livePause),
           ],
         ];
     final actions = actionsFor(resting);
@@ -93,23 +90,6 @@ class LiveWorkout {
     ].join('|');
     if (!_live.changed(key)) return;
 
-    if (onIOS) {
-      try {
-        await _channel.invokeMethod<void>('update', {
-          'exercise': name,
-          'detail': detail,
-          'index': index,
-          'total': total,
-          'restEnd': resting ? restEnd.millisecondsSinceEpoch : null,
-          'restLabel': fit.session?.restSwitch == true ? t.switchSides : t.liveResting,
-          'paused': paused,
-        });
-      } catch (e) {
-        _live.forget();
-        debugPrint('LiveWorkout no disponible: $e');
-      }
-      return;
-    }
     await _live.update({
       'title': name,
       'detail': detail,
@@ -131,10 +111,10 @@ class LiveWorkout {
       'channel': t.liveChannel,
       'channelWhy': t.liveChannelWhy,
       'actions': [
-        for (final (id, label) in actions) {'id': id, 'label': label},
+        for (final (id, name) in actions) LiveChannel.action(id, name),
       ],
       'afterRest': [
-        for (final (id, label) in actionsFor(false)) {'id': id, 'label': label},
+        for (final (id, name) in actionsFor(false)) LiveChannel.action(id, name),
       ],
     });
   }
@@ -162,6 +142,7 @@ class LiveWorkout {
     for (final id in ids) {
       _act(id);
     }
+    fit.persistNow();
   }
 
   static void _act(String id) {
@@ -191,12 +172,6 @@ class LiveWorkout {
 
   static Future<void> end() async {
     if (!_supported) return;
-    if (!onIOS) return _live.end();
-    _live.forget();
-    try {
-      await _channel.invokeMethod<void>('end');
-    } catch (e) {
-      debugPrint('LiveWorkout.end falló: $e');
-    }
+    await _live.end();
   }
 }

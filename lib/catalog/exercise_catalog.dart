@@ -738,7 +738,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: 'dumbbell-overhead-tricep-extension',
+    art: 'single-arm-dumbbell-tricep-extension',
     steps: [
       'Stand with your feet shoulder-width apart and hold a dumbbell in one hand.',
       'Raise the dumbbell overhead, keeping your arm straight.',
@@ -3758,7 +3758,7 @@ const List<Exercise> kExercises = [
     secondary: ['forearm'],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: 'bicep-curl',
+    art: 'ball-curl-leg-raised',
     steps: [
       'Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing forward.',
       'Place an exercise ball behind you and position one foot on top of it, keeping your balance.',
@@ -7697,6 +7697,22 @@ const List<Exercise> kExercises = [
       'Press both bells overhead until your arms are fully extended.',
       'Pause for a moment at the top.',
       'Lower them slowly back to your shoulders.',
+    ],
+  ),
+  Exercise(
+    id: 'kettlebell-woodchopper',
+    name: 'Kettlebell Woodchopper',
+    primary: 'obliques',
+    secondary: ['abdomen', 'shoulders', 'glutes'],
+    equipment: 'Kettlebell',
+    difficulty: 'Intermediate',
+    art: 'kettlebell-woodchopper',
+    steps: [
+      'Stand with your feet wider than your shoulders and hold one kettlebell with both hands next to one hip.',
+      'Brace your core and keep your arms long, with a slight bend in your elbows.',
+      'Swing the kettlebell up and across your body to above the opposite shoulder, turning your hips and torso.',
+      'Let your back foot pivot so your knee and lower back do not twist.',
+      'Lower it along the same path under control and switch sides after the set.',
     ],
   ),
   Exercise(

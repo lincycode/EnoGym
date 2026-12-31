@@ -94,6 +94,24 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        MethodChannel(messenger, "gymmane/splash").setMethodCallHandler { call, result ->
+            if (call.method != "theme") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                splashScreen.setSplashScreenTheme(
+                    when (call.argument<String>("name")) {
+                        "light" -> R.style.SplashLight
+                        "dark" -> R.style.SplashDark
+                        "amoled" -> R.style.SplashBlack
+                        else -> android.content.res.Resources.ID_NULL
+                    },
+                )
+            }
+            result.success(null)
+        }
+
         val incoming = MethodChannel(messenger, "gymmane/incoming")
         incoming.setMethodCallHandler { call, result ->
             if (call.method != "take") {
@@ -221,6 +239,8 @@ class MainActivity : FlutterActivity() {
         WatchLinkBridge.attach(this, MethodChannel(messenger, WatchLinkBridge.CHANNEL))
         QuickTiles.attach(this, MethodChannel(messenger, QuickTiles.CHANNEL))
         VideoBridge.attach(this, MethodChannel(messenger, VideoBridge.CHANNEL))
+        StoryBridge.attach(this, MethodChannel(messenger, StoryBridge.CHANNEL))
+        ShakeBridge.attach(this, MethodChannel(messenger, ShakeBridge.CHANNEL))
         HeartBridge.attach(this, MethodChannel(messenger, HeartBridge.CHANNEL))
         StrapBridge.attach(this, MethodChannel(messenger, StrapBridge.CHANNEL))
 
@@ -305,6 +325,7 @@ class MainActivity : FlutterActivity() {
             return
         }
         if (BackupBridge.onActivityResult(this, requestCode, resultCode, data)) return
+        if (HealthBridge.onActivityResult(requestCode, resultCode, data)) return
         if (StrapBridge.onActivityResult(requestCode, resultCode, data)) return
         super.onActivityResult(requestCode, resultCode, data)
     }

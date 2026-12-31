@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
+import '../widgets/place_fix_sheet.dart';
 import '../widgets/ui_kit.dart';
 
 class PlacesScreen extends StatelessWidget {
@@ -33,7 +34,7 @@ class PlacesScreen extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: ListView(
+            child: ScrollFade(child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               children: [
                 Text(t.placesHint, style: AppTheme.s(13, color: gc.textSecondary, height: 1.5)),
@@ -44,30 +45,13 @@ class PlacesScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                 ],
                 const SizedBox(height: 4),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
+                GhostButton(
+                  label: t.placeNew,
+                  icon: PhosphorIconsBold.plus,
                   onTap: () => _rename(context, null),
-                  child: Container(
-                    height: 50,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: gc.border),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(PhosphorIconsRegular.plus, size: 16, color: gc.ember),
-                        const SizedBox(width: 8),
-                        Text(t.placeNew,
-                            style: AppTheme.d(13,
-                                weight: FontWeight.w600, color: gc.text, letterSpacing: 1)),
-                      ],
-                    ),
-                  ),
                 ),
               ],
-            ),
+            )),
           ),
         ],
       ),
@@ -226,15 +210,16 @@ class PlacesScreen extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final gear in kEquipment)
+                    for (final gear in placeGearChoices(place.equipment, kEquipment))
                       _gearChip(gc, place, gear),
                   ],
                 ),
+                if (on) const PlaceFixCard(),
                 if (place.equipment.contains('Barbell')) ...[
                   const SizedBox(height: 14),
                   _stockRow(gc, PhosphorIconsRegular.circlesThree, t.placePlates,
                       place.plates.isEmpty ? t.platesAll : t.platesOwned(place.plates.length),
-                      () => _editPlates(context, place)),
+                      () => showPlatesSheet(context, place)),
                 ],
                 if (place.equipment.contains('Dumbbell')) ...[
                   SizedBox(height: place.equipment.contains('Barbell') ? 8 : 14),
@@ -268,7 +253,12 @@ class PlacesScreen extends StatelessWidget {
                     style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
               ),
               const SizedBox(width: 8),
-              Text(value, style: AppTheme.s(12, color: gc.textSecondary)),
+              Flexible(
+                child: Text(value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.s(12, color: gc.textSecondary)),
+              ),
               const SizedBox(width: 6),
               Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
             ],
@@ -410,98 +400,6 @@ class PlacesScreen extends StatelessWidget {
     );
   }
 
-  void _editPlates(BuildContext context, GymPlace place) {
-    final gc = context.gc;
-    showAppSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (sheet) => StatefulBuilder(
-        builder: (sheet, setSheet) {
-          final current = fit.places.firstWhere((p) => p.id == place.id, orElse: () => place);
-          final bar = current.bar == null ? fit.defaultBar : fit.toDisplayWeight(current.bar!);
-          return Container(
-            padding: sheetPad(sheet),
-            decoration: sheetDecoration(gc),
-            child: SheetScroll(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SheetHandle(),
-                  const SizedBox(height: 18),
-                  Text(t.placePlates,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text, letterSpacing: 2)),
-                  const SizedBox(height: 4),
-                  Text(current.name,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.s(12.5, color: gc.textSecondary)),
-                  const SizedBox(height: 20),
-                  ToolRow(
-                    label: t.barWeight,
-                    control: StepperControl(
-                      value: ltr('${fmt(bar)} ${fit.units}'),
-                      minWidth: 66,
-                      btnSize: 28,
-                      gap: 8,
-                      fontSize: 14,
-                      onDec: () => setSheet(() =>
-                          fit.setPlaceBar(place.id, fit.fromDisplayWeight(bar - fit.plateStep))),
-                      onInc: () => setSheet(() =>
-                          fit.setPlaceBar(place.id, fit.fromDisplayWeight(bar + fit.plateStep))),
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(t.platePairs,
-                          style: AppTheme.s(10,
-                              weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
-                      if (current.plates.isNotEmpty)
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => setSheet(() => fit.clearPlates(place.id)),
-                          child: Text(t.platesAll,
-                              style: AppTheme.s(12, weight: FontWeight.w600, color: gc.accent)),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  for (final size in fit.plateSizes) ...[
-                    _plateRow(gc, place.id, current, size, setSheet),
-                    const SizedBox(height: 8),
-                  ],
-                  const SizedBox(height: 12),
-                  PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _plateRow(GymColors gc, String placeId, GymPlace place, double size,
-      void Function(VoidCallback) setSheet) {
-    final kg = fit.fromDisplayWeight(size);
-    final pairs = fit.platePairs(place, kg);
-    return ToolRow(
-      label: ltr('${fmt(size)} ${fit.units}'),
-      control: StepperControl(
-        value: '$pairs',
-        minWidth: 34,
-        btnSize: 28,
-        gap: 10,
-        fontSize: 14,
-        onDec: () => setSheet(() => fit.setPlatePairs(placeId, kg, pairs - 1)),
-        onInc: () => setSheet(() => fit.setPlatePairs(placeId, kg, pairs + 1)),
-      ),
-    );
-  }
-
   Future<void> _rename(BuildContext context, GymPlace? place) async {
     final name = await askText(
       context,
@@ -527,4 +425,93 @@ class PlacesScreen extends StatelessWidget {
     );
     if (ok) fit.deletePlace(place.id);
   }
+}
+
+void showPlatesSheet(BuildContext context, GymPlace place) {
+  final gc = context.gc;
+  showAppSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (sheet) => StatefulBuilder(
+      builder: (sheet, setSheet) {
+        final current = fit.places.firstWhere((p) => p.id == place.id, orElse: () => place);
+        final bar = current.bar == null ? fit.defaultBar : fit.toDisplayWeight(current.bar!);
+        return Container(
+          padding: sheetPad(sheet),
+          decoration: sheetDecoration(gc),
+          child: SheetScroll(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SheetHandle(),
+                const SizedBox(height: 18),
+                SheetTitle(titleCase(t.placePlates), subtitle: current.name),
+                const SizedBox(height: 20),
+                ToolRow(
+                  label: t.barWeight,
+                  control: StepperControl(
+                    value: ltr('${fmt(bar)} ${fit.units}'),
+                    minWidth: 66,
+                    btnSize: 28,
+                    gap: 8,
+                    fontSize: 14,
+                    onDec: () => setSheet(() =>
+                        fit.setPlaceBar(place.id, fit.fromDisplayWeight(bar - fit.plateStep))),
+                    onInc: () => setSheet(() =>
+                        fit.setPlaceBar(place.id, fit.fromDisplayWeight(bar + fit.plateStep))),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 4),
+                        child: SectionLabel(t.platePairs),
+                      ),
+                    ),
+                    if (current.plates.isNotEmpty)
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setSheet(() => fit.clearPlates(place.id)),
+                        child: Text(t.platesAll,
+                            style: AppTheme.s(12, weight: FontWeight.w600, color: gc.accent)),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                for (final size in fit.plateSizesAt(current)) ...[
+                  _plateRow(gc, place.id, current, size, setSheet),
+                  const SizedBox(height: 8),
+                ],
+                const SizedBox(height: 12),
+                PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+Widget _plateRow(GymColors gc, String placeId, GymPlace place, double size,
+    void Function(VoidCallback) setSheet) {
+  final kg = fit.fromDisplayWeight(size);
+  final pairs = fit.platePairs(place, kg);
+  return ToolRow(
+    label: ltr('${fmt(size)} ${fit.units}'),
+    control: StepperControl(
+      value: '$pairs',
+      minWidth: 34,
+      btnSize: 28,
+      gap: 10,
+      fontSize: 14,
+      onDec: () => setSheet(() => fit.setPlatePairs(placeId, kg, pairs - 1)),
+      onInc: () => setSheet(() => fit.setPlatePairs(placeId, kg, pairs + 1)),
+    ),
+  );
 }

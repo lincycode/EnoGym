@@ -58,6 +58,7 @@ void showAutoBackupSheet(BuildContext context) {
       builder: (sheet, _) {
         final i = AutoBackup.keepOptions.indexOf(b.keep);
         return AppSheet(
+          maxHeight: 0.94,
           children: [
             SheetTitle(t.autoBackup, subtitle: t.autoBackupHint),
             const SizedBox(height: 18),

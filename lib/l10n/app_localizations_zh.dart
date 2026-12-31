@@ -252,6 +252,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gymPassShowHint => '对准扫码器即可，亮度会自动调高。';
 
   @override
+  String get gymPassMoveHint => '可按需上下拖动。';
+
+  @override
   String get gymPassDeleted => '通行证已删除';
 
   @override
@@ -1773,7 +1776,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exercisesInsideWhy => '全部配有动作动画和分步图文指导。';
 
   @override
-  String get calculatorsInside => '10 款实用计算器';
+  String get calculatorsInside => '12 款实用计算器';
 
   @override
   String get calculatorsInsideWhy => '涵盖 1RM、杠铃片、BMI、热量、体脂率、FFMI、热身、RPE 负重以及 DOTS 和 Wilks 力量评分。';
@@ -2208,9 +2211,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String aiMissing(int n) {
     return '有 $n 个名称不在你的动作库里';
   }
-
-  @override
-  String get importApps => '支持哪些 app';
 
   @override
   String get importOtherCsv => '任何含日期、动作、次数和重量的 CSV';
@@ -3437,7 +3437,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get manualDurationUnset => '添加时长';
 
   @override
-  String get stravaRow => '导出到 Strava（测试版）';
+  String get stravaRow => '导出到 Strava';
 
   @override
   String get stravaBeta => '测试版';
@@ -6160,6 +6160,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthLinkHeartHint => '每次训练的平均和最高心率,不管哪块手表记录';
 
   @override
+  String get healthLinkWorkouts => '从手表导入训练';
+
+  @override
+  String get healthLinkWorkoutsHint => '导入最近 30 天的力量训练、跑步、骑行、游泳等运动，自动跳过已在这里记录的训练。';
+
+  @override
   String get healthLinkWeight => '其他应用的体重';
 
   @override
@@ -6598,9 +6604,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => '分享 PDF';
-
-  @override
   String get reportShareCsv => '导出 CSV';
 
   @override
@@ -6839,6 +6842,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dayOffTrained => '练了，没记录';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '还有 $n 份训练方案';
+  }
+
+  @override
+  String get showLess => '收起';
+
+  @override
+  String get pdfView => '查看 PDF';
+
+  @override
+  String get pdfSaved => 'PDF 已保存';
+
+  @override
+  String get pdfFailed => '无法创建 PDF';
+
+  @override
+  String get resetPicks => '清空或恢复所选内容';
+
+  @override
+  String get trainedWhat => '做了什么训练？';
+
+  @override
+  String get trainedWhatHint => '当天已计入训练天数，也可以补记训练详情。';
+
+  @override
+  String get trainedJustMark => '只标记当天已训练';
+
+  @override
+  String get templateHave => '已添加到我的训练方案';
 
   @override
   String get dayOffSick => '生病';
@@ -8492,6 +8527,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recoveryNoteHint => '感觉如何？（可选）';
 
   @override
+  String get recoveryTooShort => '不足 10 秒，未保存';
+
+  @override
   String get recoveryTimer => '计时';
 
   @override
@@ -8623,6 +8661,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String recoveryBestHold(String time) {
     return '最长屏息：$time';
   }
+
+  @override
+  String get recoveryReadyAll => '已充分恢复';
+
+  @override
+  String get recoveryReadyMost => '大部分肌肉已恢复';
+
+  @override
+  String get recoveryReadyEasy => '今天放轻松些';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '已完成 $done / $goal 分钟';
+  }
+
+  @override
+  String get recoveryCalm => '放慢节奏';
 
   @override
   String get recoveryMobility => '灵活性与拉伸';
@@ -9258,6 +9313,24 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get widgetGlassIos => '玻璃小组件';
+
+  @override
+  String get widgetGlassIosHint => '如何在 iPhone 上显示玻璃效果';
+
+  @override
+  String get widgetGlassIosBody => '透过小组件可以看到壁纸';
+
+  @override
+  String get widgetGlassIosStep1 => '长按主屏幕，轻点「编辑」，再选择「自定」';
+
+  @override
+  String get widgetGlassIosStep2 => '选择「透明」';
+
+  @override
+  String get widgetGlassIosNote => '此效果由 iPhone 系统开启，应用图标也会随之变化。需要 iOS 26。';
+
+  @override
   String get widgetGlassSetting => '半透明背景';
 
   @override
@@ -9478,6 +9551,129 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dayStartHint => '此时间之前记录的训练、餐食和饮水等均计入前一天，适合晚睡时使用。';
+
+  @override
+  String get voiceLangLabel => '语音语言';
+
+  @override
+  String get voiceLangSame => '跟随应用';
+
+  @override
+  String get voiceLangHint => '可与应用界面使用不同语言';
+
+  @override
+  String platesFrom(String gym) {
+    return '$gym 的杠铃片';
+  }
+
+  @override
+  String get platesStandard => '标准杠铃片';
+
+  @override
+  String get platesSetYours => '自定义杠铃片';
+
+  @override
+  String get progScheme => '训练组模式';
+
+  @override
+  String get progSchemeStraight => '等重组';
+
+  @override
+  String get progSchemeTop => '顶组';
+
+  @override
+  String get progSchemePyramid => '金字塔组';
+
+  @override
+  String get progSchemeTopHint => '先做一组大重量，再减重完成后续组。根据顶组表现决定是否加重。';
+
+  @override
+  String get progSchemePyramidHint => '每组减轻重量并增加 2 次重复，根据第一组表现决定是否加重。';
+
+  @override
+  String get progSchemeDrop => '减重组';
+
+  @override
+  String get progSchemeNext => '下次训练';
+
+  @override
+  String get shareInstagramStory => '分享到 Instagram 快拍';
+
+  @override
+  String get progWave => '5/3/1';
+
+  @override
+  String get progWaveHint => '以训练最大重量为基准，依次进行 5 次周、3 次周、5/3/1 周和减量周。末组达标后增加重量。';
+
+  @override
+  String get progWaveTm => '训练最大重量';
+
+  @override
+  String get progWaveStep => '每周期增加';
+
+  @override
+  String get progWaveExtra => '额外轻重量组';
+
+  @override
+  String get progWaveFail => '未达标时降低';
+
+  @override
+  String progWaveWeek(int n) {
+    return '第 $n 周，共 4 周';
+  }
+
+  @override
+  String get progWaveNoTm => '先设置训练最大重量，约为单次最大重量的 90%。';
+
+  @override
+  String nextWave(int n) {
+    return '第 $n 周，共 4 周 · 末组尽量多做';
+  }
+
+  @override
+  String get nextWaveLight => '减量周 · 本周期结束';
+
+  @override
+  String repOfN(int n, int total) {
+    return '第 $n 次，共 $total 次';
+  }
+
+  @override
+  String get repHold => '每次重复停顿';
+
+  @override
+  String get repHoldHint => '用于康复和动作控制';
+
+  @override
+  String get repHoldOn => '每次停顿都会计时';
+
+  @override
+  String startRepHold(int reps, int s) {
+    return '开始 · $reps 次 × $s 秒';
+  }
+
+  @override
+  String get rampUsed => '自动热身将使用此设置';
+
+  @override
+  String get rampAdd => '添加阶段';
+
+  @override
+  String rampStep(int n) {
+    return '热身阶段 $n';
+  }
+
+  @override
+  String get rampPct => '占正式组重量的比例';
+
+  @override
+  String get rampReps => '次数';
+
+  @override
+  String get rampRemove => '移除阶段';
+
+  @override
+  String get rampReset => '恢复默认热身阶梯';
 
   @override
   String get detailTargetPectoralisMajor => '胸大肌';
@@ -9798,25 +9994,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailDuplicateLabel => '此标签已存在';
 
   @override
-  String get detailLabelRequired => '输入标签名称';
-
-  @override
   String get detailUnavailable => '目标不可用';
 
   @override
-  String get detailHistory => '细分统计使用动作当前的标签。修改标签可能影响过去的细分统计。';
-
-  @override
   String get detailExplain => '汇总时每组只计算一次。同一组可能出现在多个目标下，各行组数不能直接相加。肌群标签不计入单块肌肉的组数。';
-
-  @override
-  String get detailExplicit => '已标注具体肌肉';
-
-  @override
-  String get detailGroupOnly => '仅标注肌群';
-
-  @override
-  String get detailUnclassified => '未分类';
 
   @override
   String get detailAnatomy => '肌肉与部位';
@@ -10035,16 +10216,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailNoMatches => '没有匹配的目标';
 
   @override
-  String get detailApplyLabel => '添加标签';
-
-  @override
-  String get detailCoverage => '分类覆盖率';
-
-  @override
   String get detailSelected => '已选目标';
-
-  @override
-  String get detailClearSearch => '清除搜索';
 
   @override
   String get detailTargetGastrocnemius => '腓肠肌';
@@ -10069,6 +10241,306 @@ class AppLocalizationsZh extends AppLocalizations {
   String detailDuplicateName(String name, String index) {
     return '$name（$index）';
   }
+
+  @override
+  String get detailLabelHint => '握力、活动度等';
+
+  @override
+  String detailCreateNamed(String name) {
+    return '添加「$name」';
+  }
+
+  @override
+  String detailUnclassifiedSets(int count) {
+    return '还有 $count 组未标注细分肌肉。';
+  }
+
+  @override
+  String get healthPickHintIos => '选择要从 Apple 健康导入的内容。仅读取数据，数据保留在手机上。';
+
+  @override
+  String get hrStrapSearching => '正在搜索附近的心率设备…';
+
+  @override
+  String get hrStrapNone => '未找到心率设备，请戴好后重试。';
+
+  @override
+  String get setMoveHint => '长按组号拖动排序';
+
+  @override
+  String seeAllCount(int n) {
+    return '查看全部 $n 项';
+  }
+
+  @override
+  String get measureChart => '图表';
+
+  @override
+  String get measureChartsOver => '查看变化趋势';
+
+  @override
+  String get dotsFromWorkouts => '从训练记录读取';
+
+  @override
+  String get dotsUseLifts => '使用这些成绩';
+
+  @override
+  String get weekOlder => '上一周';
+
+  @override
+  String get weekNewer => '下一周';
+
+  @override
+  String get ingredientNew => '新建食材';
+
+  @override
+  String get ingredientNewHint => '填写名称和营养数据';
+
+  @override
+  String get ingredientSave => '同时保存到我的食物';
+
+  @override
+  String get ingredientSaveHint => '方便下次使用';
+
+  @override
+  String get ingredientEdit => '编辑食材';
+
+  @override
+  String get addMonthWidget => '添加月度小组件';
+
+  @override
+  String get widgetHintMonth => '本月的训练日期';
+
+  @override
+  String get addTodayMiniWidget => '今日迷你版（1×1）';
+
+  @override
+  String get widgetHintTodayMini => '只在一格内显示完成标记。';
+
+  @override
+  String get warmupRest => '热身组休息';
+
+  @override
+  String get warmupRestHint => '每组热身后的休息时间';
+
+  @override
+  String setKindEdit(int count, String sets, String kind) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '第 $sets 组为$kind');
+    return '$_temp0';
+  }
+
+  @override
+  String get placesGear => '我的场地和器械';
+
+  @override
+  String get placesGearHint => '健身房或家中可用的器械';
+
+  @override
+  String get hideSwap => '不再推荐此动作';
+
+  @override
+  String get hideSwapHint => '可在「动作库 → 已归档」中恢复';
+
+  @override
+  String get equipBike => '健身单车';
+
+  @override
+  String get wattsTitle => '平均功率';
+
+  @override
+  String get wattsHint => '训练结束时单车显示的瓦数';
+
+  @override
+  String get wattsClear => '移除';
+
+  @override
+  String wattsValue(int n) {
+    return '$n W';
+  }
+
+  @override
+  String placeFixTitle(int n) {
+    return '方案中有 $n 个动作无法在此场地完成';
+  }
+
+  @override
+  String get placeFixSee => '查看并替换';
+
+  @override
+  String get placeFixSheet => '此场地无法完成';
+
+  @override
+  String get placeFixHint => '只替换你选中的动作，其他动作保持不变。';
+
+  @override
+  String placeFixNeeds(String gear) {
+    return '需要$gear';
+  }
+
+  @override
+  String get placeFixSwap => '替换';
+
+  @override
+  String get placeFixOther => '选择其他动作';
+
+  @override
+  String get placeFixNone => '现有器械没有可做的类似动作';
+
+  @override
+  String placeFixDone(String routine) {
+    return '已在「$routine」中替换';
+  }
+
+  @override
+  String get placeFixClear => '所有训练方案都能在此场地完成';
+
+  @override
+  String placeFixInstead(String name) {
+    return '替代$name';
+  }
+
+  @override
+  String get planMuscles => '本周计划肌群分布';
+
+  @override
+  String get planMusclesHint => '完成整周计划时会练到的肌群';
+
+  @override
+  String get planMusclesHintRotation => '按当前轮换顺序，通常一周会练到的肌群';
+
+  @override
+  String planMusclesMissing(String names) {
+    return '$names训练量不足';
+  }
+
+  @override
+  String planMusclesAnd(String first, String last) {
+    return '$first和$last';
+  }
+
+  @override
+  String planMusclesMore(int n) {
+    return '另有 $n 个肌群';
+  }
+
+  @override
+  String get planMusclesGood => '本周计划覆盖了所有肌群';
+
+  @override
+  String get planMusclesShort => '训练量不足';
+
+  @override
+  String get planMusclesFine => '进展顺利';
+
+  @override
+  String get planMusclesNobody => '计划中没有练到该肌群的方案';
+
+  @override
+  String get planMusclesGoals => '调整训练目标';
+
+  @override
+  String get routeWatch => '从手表导入路线';
+
+  @override
+  String get routeWatchHint => 'Android 会先请求授权';
+
+  @override
+  String get routeFromFile => '也可从文件添加';
+
+  @override
+  String get routeWatchNone => '未添加路线';
+
+  @override
+  String watchUnnamed(int n) {
+    return '手表发来了 $n 条未注明类型的训练';
+  }
+
+  @override
+  String get watchUnnamedRope => '这是跳绳';
+
+  @override
+  String get watchUnnamedSkip => '其他运动，跳过导入';
+
+  @override
+  String get watchUnnamedHint => '下次会沿用此选择';
+
+  @override
+  String get watchUnnamedRow => '将未注明类型的训练记为跳绳';
+
+  @override
+  String get watchUnnamedRowHint => '适用于手表仅标注为「其他运动」的记录';
+
+  @override
+  String get addStepsWidget => '添加步数小组件';
+
+  @override
+  String get widgetHintSteps => '脚印会随步数增加而点亮，放大小组件可查看整周步数';
+
+  @override
+  String get stepsWidgetOff => '点按开启';
+
+  @override
+  String get widgetSessionDone => '今日训练已完成';
+
+  @override
+  String get widgetSessionRest => '该休息了';
+
+  @override
+  String get addSessionWidget => '今日训练';
+
+  @override
+  String get widgetHintSession => '查看今日安排并一键开始训练';
+
+  @override
+  String get nutritionCalendarTitle => '饮食日历';
+
+  @override
+  String get nutritionCalendarHint => '点按日期查看当天的饮食。';
+
+  @override
+  String get goalsInGrams => '克';
+
+  @override
+  String get goalsInPercent => '百分比';
+
+  @override
+  String get goalsPercentHint => '调整热量占比时，调高一项会相应调低另外两项，克数也会随之更新。';
+
+  @override
+  String get pinByHand => '手动添加';
+
+  @override
+  String get pinIos => '长按主屏幕，轻点「编辑」，在小组件中查找 EnoGym';
+
+  @override
+  String get notifSoundTones => '提示音';
+
+  @override
+  String get notifSoundHintIos => '为各类提醒选择 EnoGym 内置提示音或自己的音频。长音频仅播放前 29 秒。';
+
+  @override
+  String get nfcIosStep1 => '创建自动化';
+
+  @override
+  String get nfcIosStep1Body => '在「快捷指令」中打开「自动化」，新建并选择 NFC。扫描贴纸并命名。';
+
+  @override
+  String get nfcIosStep2 => '自动运行';
+
+  @override
+  String get nfcIosStep2Body => '选择「立即运行」，无需每次确认。';
+
+  @override
+  String get nfcIosStep3 => '添加 EnoGym 操作';
+
+  @override
+  String get nfcIosStep3Body => '搜索 EnoGym，选择「今日训练」或「健身通行证」。';
+
+  @override
+  String get nfcIosOpen => '打开快捷指令';
+
+  @override
+  String get nfcIosTip => '可使用任意 NFC 贴纸，无需写入内容。需要 iPhone XS、XR 或更新机型。';
 
   @override
   String get restOvertime => '休息超时';
@@ -12043,7 +12515,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exercisesInsideWhy => '每個動作都有動畫與逐步說明。';
 
   @override
-  String get calculatorsInside => '10 個計算器';
+  String get calculatorsInside => '12 個計算器';
 
   @override
   String get calculatorsInsideWhy => '1RM、槓片、BMI、卡路里、體脂、FFMI、暖身、RPE 重量與 DOTS、Wilks 力量評分，全都基於公開公式。';
@@ -12457,9 +12929,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get importApps => '支援的應用程式';
 
   @override
   String get importOtherCsv => '任何包含日期、動作、次數與重量的 CSV';
@@ -13521,7 +13990,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get manualDurationUnset => '新增時長';
 
   @override
-  String get stravaRow => '匯出到 Strava（測試版）';
+  String get stravaRow => '匯出到 Strava';
 
   @override
   String get stravaBeta => '測試版';
@@ -16646,9 +17115,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String reportFoodLine(String kcal, int protein, int days) {
     return '每天 $kcal，蛋白質 $protein g · 已記錄 $days 天';
   }
-
-  @override
-  String get reportSharePdf => '分享 PDF';
 
   @override
   String get reportShareCsv => '匯出 CSV';

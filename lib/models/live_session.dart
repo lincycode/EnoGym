@@ -2,7 +2,7 @@ import 'workout.dart';
 
 class SessionSet {
   SessionSet(this.reps, this.weight, this.done,
-      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.rest, this.note = '', this.repsR, this.goal});
+      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.watts, this.rest, this.note = '', this.repsR, this.goal});
   int reps;
   int? repsR;
   String? goal;
@@ -16,6 +16,7 @@ class SessionSet {
   bool skipRpePrefill = false;
   int? sec;
   double? km;
+  int? watts;
 
   bool get counts => kind != SetKind.warmup;
 
@@ -25,10 +26,10 @@ class SessionSet {
   }
 
   LoggedSet get logged => LoggedSet(weakReps, weight,
-      kind: kind, rpe: rpe, sec: sec, km: km, note: note.trim(), left: repsR == null ? null : reps, right: repsR);
+      kind: kind, rpe: rpe, sec: sec, km: km, watts: watts, note: note.trim(), left: repsR == null ? null : reps, right: repsR);
 
   SessionSet copy({bool done = false}) =>
-      SessionSet(reps, weight, done, kind: kind, rpe: rpe, sec: sec, km: km, repsR: repsR, goal: goal)
+      SessionSet(reps, weight, done, kind: kind, rpe: rpe, sec: sec, km: km, watts: watts, repsR: repsR, goal: goal)
         ..skipRpePrefill = skipRpePrefill;
 
   Map<String, dynamic> toJson() => {
@@ -43,6 +44,7 @@ class SessionSet {
         if (skipRpePrefill) 'noRpe': true,
         if (sec != null) 't': sec,
         if (km != null) 'km': km,
+        if (watts != null) 'p': watts,
         if (rest != null) 'rs': rest,
         if (note.isNotEmpty) 'n': note,
       };
@@ -54,6 +56,7 @@ class SessionSet {
         rpe: (j['e'] as num?)?.toDouble(),
         sec: (j['t'] as num?)?.toInt(),
         km: (j['km'] as num?)?.toDouble(),
+        watts: (j['p'] as num?)?.toInt(),
         rest: (j['rs'] as num?)?.toInt().clamp(0, 3600),
         note: j['n'] as String? ?? '',
         repsR: (j['rr'] as num?)?.toInt(),
@@ -74,6 +77,7 @@ class SessionExercise {
   bool jumpNext;
   final String? swappedFrom;
   String? slot;
+  int skips = 0;
 
   String get routineSlot => slot ?? swappedFrom ?? id;
 
@@ -123,6 +127,7 @@ class WorkoutSession {
   int? summaryDuration;
   DateTime? lastDoneAt;
   int? lastDoneElapsed;
+  LoggedSession? reopened;
 
   int? get restRemaining {
     final frozen = restFrozen;
@@ -169,13 +174,14 @@ class WorkoutSession {
         if (restEndsAt != null) 're': restEndsAt!.toIso8601String(),
         if (restFrozen != null) 'rf': restFrozen,
         if (restSwitch && restEndsAt != null) 'rsw': true,
-        if (restOverFrom != null) 'ro': restOverFrom!.toIso8601String(),
+        if (restOverFrom != null) 'restOverFrom': restOverFrom!.toIso8601String(),
         if (restOverPausedAt != null) 'rop': restOverPausedAt!.toIso8601String(),
         'sv': summaryVolume,
         'ss': summarySets,
         'sd': summaryDuration,
         if (lastDoneAt != null) 'ld': lastDoneAt!.toIso8601String(),
         if (lastDoneElapsed != null) 'le': lastDoneElapsed,
+        if (reopened != null) 'ro': reopened!.toJson(),
       };
 
   factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession()
@@ -192,11 +198,15 @@ class WorkoutSession {
     ..restEndsAt = DateTime.tryParse((j['re'] as String?) ?? '')
     ..restFrozen = (j['rf'] as num?)?.toInt()
     ..restSwitch = j['rsw'] as bool? ?? false
-    ..restOverFrom = DateTime.tryParse((j['ro'] as String?) ?? '')
+    ..restOverFrom = DateTime.tryParse(
+      // Older EnoGym snapshots used ro for a timestamp, upstream uses a workout map.
+      j['restOverFrom'] as String? ?? (j['ro'] is String ? j['ro'] as String : ''),
+    )
     ..restOverPausedAt = DateTime.tryParse((j['rop'] as String?) ?? '')
     ..summaryVolume = (j['sv'] as num?)?.toInt()
     ..summarySets = (j['ss'] as num?)?.toInt()
     ..summaryDuration = (j['sd'] as num?)?.toInt()
     ..lastDoneAt = DateTime.tryParse((j['ld'] as String?) ?? '')
-    ..lastDoneElapsed = (j['le'] as num?)?.toInt();
+    ..lastDoneElapsed = (j['le'] as num?)?.toInt()
+    ..reopened = j['ro'] is Map ? LoggedSession.fromJson((j['ro'] as Map).cast<String, dynamic>()) : null;
 }

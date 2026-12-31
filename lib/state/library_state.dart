@@ -13,13 +13,15 @@ mixin LibraryState on FitCore {
   int _customSeq = 0;
   List<Exercise>? _builtInExercises;
 
-  List<Exercise> get allExercises => [
-        ...(_builtInExercises ??= [
-          for (final e in kExercises)
-            if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
-        ]),
-        ...customExercises,
+  List<Exercise>? _byIdFrom;
+  Map<String, Exercise> _byId = const {};
+
+  List<Exercise> get _builtIns => _builtInExercises ??= [
+        for (final e in kExercises)
+          if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
       ];
+
+  List<Exercise> get allExercises => [..._builtIns, ...customExercises];
 
   bool hasSecondaryOverride(String id) => secondaryOverride.containsKey(id);
 
@@ -75,7 +77,13 @@ mixin LibraryState on FitCore {
   }
 
   Exercise? exerciseById(String id) {
-    for (final e in allExercises) {
+    final list = _builtIns;
+    if (!identical(_byIdFrom, list)) {
+      _byId = {for (final e in list.reversed) e.id: e};
+      _byIdFrom = list;
+    }
+    if (_byId[id] case final e?) return e;
+    for (final e in customExercises) {
       if (e.id == id) return e;
     }
     return null;
@@ -283,10 +291,13 @@ mixin LibraryState on FitCore {
 
   List<String> activeExerciseSteps(Exercise ex) => exerciseSteps(ex);
 
-  List<Exercise> similarExercises(Exercise ex, int n) => allExercises
-      .where((e) => e.id != ex.id && e.primary == ex.primary)
-      .take(n)
-      .toList();
+  List<Exercise> similarExercises(Exercise ex, int n) {
+    final all = allExercises;
+    return [...all.skip(kExercises.length).toList().reversed, ...all.take(kExercises.length)]
+        .where((e) => e.id != ex.id && e.primary == ex.primary && !isArchived(e.id))
+        .take(n)
+        .toList();
+  }
 
   String addCustomExercise({
     required String name,
@@ -382,6 +393,8 @@ mixin LibraryState on FitCore {
     return kExerciseModes[id] ?? '';
   }
 
+  bool takesWatts(String id) => const {'cycling', 'assault-bike'}.contains(id);
+
   bool isCardio(String id) => modeOf(id) == 'cardio';
 
   bool isTimed(String id) => modeOf(id) == 'time';
@@ -425,15 +438,18 @@ mixin LibraryState on FitCore {
     final to = exerciseById(toId);
     if (to == null || fromId == toId || !isCustom(fromId) || modeOf(fromId) != modeOf(toId)) return;
     for (final s in sessions) {
-      final i = s.exercises.indexWhere((e) => e.id == fromId);
-      if (i < 0) continue;
-      final from = s.exercises[i];
-      final j = s.exercises.indexWhere((e) => e.id == toId);
-      if (j < 0) {
-        s.exercises[i] = LoggedExercise(to.id, to.name, to.primary, from.sets, incline: from.incline, kcal: from.kcal);
-      } else {
-        s.exercises[j].sets.addAll(from.sets);
-        s.exercises.removeAt(i);
+      if (!s.exercises.any((e) => e.id == fromId)) continue;
+      final both = s.exercises.any((e) => e.id == toId);
+      for (var i = s.exercises.indexWhere((e) => e.id == fromId);
+          i >= 0;
+          i = s.exercises.indexWhere((e) => e.id == fromId)) {
+        final from = s.exercises[i];
+        if (both) {
+          s.exercises.firstWhere((e) => e.id == toId).sets.addAll(from.sets);
+          s.exercises.removeAt(i);
+        } else {
+          s.exercises[i] = LoggedExercise(to.id, to.name, to.primary, from.sets, incline: from.incline, kcal: from.kcal);
+        }
       }
     }
     persistNow();

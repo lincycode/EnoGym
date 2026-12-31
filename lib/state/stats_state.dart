@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -127,16 +127,21 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   int get statsYear => todayDate().year;
 
   List<int> get sessionsByMonth {
-    final out = List.filled(12, 0);
-    for (final s in sessions) {
-      if (s.dayKey.year == statsYear) out[s.dayKey.month - 1]++;
-    }
-    return out;
+    final year = statsYear;
+    return List.of(_remember('byMonth', () {
+      final out = List.filled(12, 0);
+      for (final s in sessions) {
+        if (s.dayKey.year == year) out[s.dayKey.month - 1]++;
+      }
+      return out;
+    }, year));
   }
 
-  double get volumeThisYearKg => sessions
-      .where((s) => s.dayKey.year == statsYear)
-      .fold(0.0, (a, s) => a + s.volume);
+  double get volumeThisYearKg {
+    final year = statsYear;
+    return _remember(
+        'volumeYear', () => sessions.where((s) => s.dayKey.year == year).fold(0.0, (a, s) => a + _volumeOf(s)), year);
+  }
 
   int get sessionsThisYear => sessionsByMonth.fold(0, (a, b) => a + b);
 
@@ -373,24 +378,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   Map<LoggedSession, int> recordsBySession() => Map.of(_remember('recordsBySession', _recordsBySession));
 
-  Map<LoggedSession, int> _recordsBySession() {
-    final ordered = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
-    final best = <String, double>{};
-    final out = <LoggedSession, int>{};
-    for (final s in ordered) {
-      var n = 0;
-      for (final e in s.exercises) {
-        final top = topSetOf(e);
-        if (top == null) continue;
-        final score = _setScore(e.id, top);
-        final before = best[e.id];
-        if (before != null && score > before + 1e-9) n++;
-        if (before == null || score > before) best[e.id] = score;
-      }
-      if (n > 0) out[s] = n;
-    }
-    return out;
-  }
+  Map<LoggedSession, int> _recordsBySession() => {
+        for (final s in sessions)
+          if (recordsIn(s) case final n when n > 0) s: n,
+      };
 
   String sessionHeading(LoggedSession s) {
     final named = sessionTitle(s);
@@ -410,7 +401,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final name = s.name;
     if (name != null) return name;
     final r = routines.where((r) => r.id == s.routineId).firstOrNull;
-    if (r == null) return null;
+    if (r == null) return s.bare ? t.kindStrength : null;
     return r.name.isEmpty ? t.newRoutineName : r.name;
   }
 
@@ -425,14 +416,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       return x.weight > 0 ? '${weightLabel(x.weight)} × ${x.reps}' : t.repCount(x.reps);
     }
 
-    final kind = switch (x.kind) {
-      SetKind.warmup => t.setTypeWarmup,
-      SetKind.drop => t.setTypeDrop,
-      SetKind.failure => t.setTypeFailure,
-      SetKind.restPause => t.setTypeRestPause,
-      SetKind.cluster => t.setTypeCluster,
-      SetKind.normal => null,
-    };
+    final kind = x.kind == SetKind.normal ? null : setKindName(x.kind);
     return [line(), if (x.rpe != null) effortTag(x.rpe!), if (kind != null) '($kind)'].join(' ');
   }
 
@@ -442,7 +426,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final title = sessionTitle(s);
     final out = [
       ?title,
-      s.durationSec > 0 ? '${t.longDate(s.dayKey)} · ${s.durationSec ~/ 60} min' : t.longDate(s.dayKey),
+      s.durationSec > 0 ? '${t.longDate(s.dayKey)} · ${(s.durationSec / 60).round()} min' : t.longDate(s.dayKey),
     ];
     var reps = 0;
     for (final e in s.exercises) {
@@ -456,6 +440,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         if (x.note.isNotEmpty) out.add('     ${x.note.replaceAll('\n', ' ')}');
       }
     }
+    if (s.bare) return out.join('\n');
     out
       ..add('')
       ..add('${t.setCount(s.setCount)} · ${t.repCount(reps)} · ${volumeLabel(s.volume)}');
@@ -509,7 +494,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   void _replaceLoggedSet(LoggedExercise e, int i,
-      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind}) {
+      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind, int? Function()? watts}) {
     if (i < 0 || i >= e.sets.length) return;
     final old = e.sets[i];
     var l = old.left;
@@ -530,6 +515,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       rpe: old.rpe,
       sec: sec ?? old.sec,
       km: km ?? old.km,
+      watts: watts == null ? old.watts : watts(),
       note: old.note,
       left: l,
       right: r,
@@ -555,6 +541,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
               rpe: e.sets[i].rpe,
               sec: e.sets[i].sec,
               km: e.sets[i].km,
+              watts: e.sets[i].watts,
               note: e.sets[i].note,
               left: e.sets[i].left,
               right: e.sets[i].right);
@@ -565,6 +552,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     _refreshWidgets();
     notifyListeners();
   }
+
+  void setLoggedWatts(LoggedExercise e, int i, int? watts) =>
+      _replaceLoggedSet(e, i, watts: () => watts == null || watts <= 0 ? null : watts.clamp(1, 2500));
 
   void setLoggedReps(LoggedExercise e, int i, int reps) => _replaceLoggedSet(e, i, reps: reps.clamp(0, 999));
 
@@ -664,7 +654,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   void setLoggedWeightShown(LoggedExercise e, int i, double shown) =>
-      setLoggedWeight(e, i, fromDisplayWeight(shown));
+      setLoggedWeight(e, i, fromShownFor(e.id, shown));
 
   void bumpLoggedReps(LoggedExercise e, int i, int d) =>
       setLoggedReps(e, i, e.sets[i].reps + d);
@@ -677,8 +667,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   void bumpLoggedWeight(LoggedExercise e, int i, int dir) {
-    final next = _roundTo(toDisplayWeight(e.sets[i].weight), weightStep) + dir * weightStep;
-    setLoggedWeight(e, i, fromDisplayWeight(math.max(0, next)));
+    final step = weightStepFor(e.id);
+    final next = _roundTo(toShownFor(e.id, e.sets[i].weight), step) + dir * step;
+    setLoggedWeight(e, i, fromShownFor(e.id, math.max(0, next)));
   }
 
   void addLoggedSet(LoggedExercise e) {
@@ -845,12 +836,19 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   bool _hasSessionOn(DateTime day) => _byDay.containsKey(_dayKey(day));
 
-  bool isDayDone(int i) {
-    final d = _dateForWeekday(i);
-    return _hasSessionOn(d) || checkins.contains(_dayId(d));
-  }
+  bool isDateDone(DateTime d) => _hasSessionOn(d) || checkins.contains(_dayId(d));
+
+  bool isDayDone(int i) => isDateDone(_dateForWeekday(i));
+
+  bool isSessionDate(DateTime d) => _hasSessionOn(d);
 
   bool isSessionDay(int i) => _hasSessionOn(_dateForWeekday(i));
+
+  int get weeksToLookBack {
+    if (_byDay.isEmpty) return 4;
+    final first = _byDay.keys.reduce((a, b) => a.isBefore(b) ? a : b);
+    return math.max(4, daysBetween(weekStartOf(first), _weekStart) ~/ 7);
+  }
 
   bool canToggleDay(int i) => i <= todayIndex;
 
@@ -940,6 +938,33 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return sets.isEmpty ? null : _record(id, '', sets);
   }
 
+  DateTime? recordDate(String id) {
+    final ladder = repRecords(id);
+    if (ladder.isNotEmpty) return ladder.first.date;
+    final top = exerciseRecord(id);
+    if (top == null || top.best <= 0) return null;
+    DateTime? first;
+    for (final h in exerciseHistory(id)) {
+      final sets = h.ex.workingSets;
+      if (sets.isEmpty || (first != null && !h.date.isBefore(first))) continue;
+      final r = _record(id, '', sets);
+      if (r.kind == top.kind && r.best == top.best) first = h.date;
+    }
+    return first;
+  }
+
+  Moment? recordPhoto(String id) {
+    if (moments.isEmpty) return null;
+    final date = recordDate(id);
+    if (date == null) return null;
+    Moment? sameDay;
+    for (final m in moments) {
+      if (m.date.isAtSameMomentAs(date)) return m;
+      if (_dayKey(m.date) == _dayKey(date)) sameDay ??= m;
+    }
+    return sameDay;
+  }
+
   ({LoggedSet set, DateTime date})? bestSet(String id) {
     final assisted = isAssisted(id);
     ({LoggedSet set, DateTime date})? best;
@@ -996,14 +1021,14 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       : t.repCount(score.round());
 
   String recordLabel(PersonalRecord r) => switch (r.kind) {
-        PrKind.weight => weightLabel(r.best),
+        PrKind.weight => '${weightValueFor(r.id, r.best)} ${unitsFor(r.id)}',
         PrKind.distance => distanceLabel(r.best),
         PrKind.time => durationLabel(r.best.round()),
         PrKind.reps => t.repCount(r.best.round()),
       };
 
   String recordDetail(PersonalRecord r) => r.kind == PrKind.weight
-      ? (isAssisted(r.id) ? t.assistedRecordHint : t.oneRmEst(weightLabel(r.oneRm)))
+      ? (isAssisted(r.id) ? t.assistedRecordHint : t.oneRmEst('${weightValueFor(r.id, r.oneRm)} ${unitsFor(r.id)}'))
       : t.prBestSet;
 
   ({int workouts, double kg, int hours, int records, int bestMonth, int bestCount}) yearRecap(int year) =>
@@ -1245,7 +1270,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       var count = 0;
       var volume = 0.0;
       for (final s in sessions) {
-        final d = _dayKey(s.day);
+        final d = s.dayKey;
         if (d.isBefore(from) || d.isAfter(to)) continue;
         count++;
         volume += s.volume;
@@ -1330,7 +1355,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final e = s.exercises.where(loggedDistance).firstOrNull;
     if (e != null && km > 0 && e.sets.isNotEmpty && e.sets.every((x) => (x.km ?? 0) <= 0)) {
       final x = e.sets.first;
-      e.sets[0] = LoggedSet(x.reps, x.weight, kind: x.kind, rpe: x.rpe, sec: x.sec, km: km, note: x.note, left: x.left, right: x.right);
+      e.sets[0] = LoggedSet(x.reps, x.weight, kind: x.kind, rpe: x.rpe, sec: x.sec, km: km, watts: x.watts, note: x.note, left: x.left, right: x.right);
     }
     healthSave(s);
     persistNow();
@@ -1496,13 +1521,21 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   Set<LoggedExercise> get _lightExercises => _remember('lightEx', () => Set<LoggedExercise>.identity()
     ..addAll([for (final s in sessions) if (s.deload) ...s.exercises]));
 
+  List<({DateTime date, LoggedExercise ex})> _sidedHistory(String id) {
+    final h = exerciseHistory(id);
+    final want = pickSided ?? sessionSided(id);
+    if (want == null) return h;
+    final same = [for (final e in h) if (e.ex.sets.any((s) => s.sided) == want) e];
+    return same.isEmpty ? h : same;
+  }
+
   List<({DateTime date, LoggedExercise ex})> progressHistory(String id) {
     final light = _lightExercises;
-    return [for (final h in exerciseHistory(id)) if (!light.contains(h.ex)) h];
+    return [for (final h in _sidedHistory(id)) if (!light.contains(h.ex)) h];
   }
 
   List<LoggedSet> lastSetsFor(String id, [int nth = 0]) {
-    final h = exerciseHistory(id);
+    final h = _sidedHistory(id);
     if (h.isEmpty) return const [];
     final light = _lightExercises;
     var at = h.indexWhere((e) => !light.contains(e.ex));
@@ -1515,7 +1548,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   String? lastSummaryFor(String id, [int nth = 0]) {
     final sets = lastSetsFor(id, nth);
     if (sets.isEmpty) return null;
-    return setsSummary(sets);
+    final work = sets.where((s) => s.kind != SetKind.warmup).toList();
+    return setsSummary(work.isEmpty ? sets : work);
   }
 
   String setsSummary(List<LoggedSet> sets) =>
@@ -1526,9 +1560,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final sec = s.sec;
     final w = id == null ? weightValue(s.weight) : weightValueFor(id, s.weight);
     final d = id == null ? distanceLabel(km) : distanceLabelFor(id, km);
-    if (km > 0) return sec == null ? d : '$d · ${durationLabel(sec)}';
+    final power = s.watts == null ? '' : ' · ${t.wattsValue(s.watts!)}';
+    if (km > 0) return sec == null ? '$d$power' : '$d · ${durationLabel(sec)}$power';
     if (sec != null && s.reps <= 0) {
-      return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
+      return s.weight > 0 ? '$w × ${durationLabel(sec)}' : '${durationLabel(sec)}$power';
     }
     if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps} ${t.repsCol.toLowerCase()}';
     return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
@@ -1563,6 +1598,35 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   MonthRecap recapFor(DateTime month) => _remember(('recap', month.year, month.month), () => _recap(month));
 
   MonthRecap recapForYear(int year) => _remember(('recapYear', year), () => _recap(DateTime(year), year: true));
+
+  List<({String id, PrKind kind, double best})> _recordsBetween(DateTime from, DateTime to) {
+    final kinds = {for (final r in personalRecords) r.id: r.kind};
+    final ordered = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
+    final best = <String, double>{};
+    final broken = <String, double>{};
+    for (final s in ordered) {
+      if (!s.dayKey.isBefore(to)) continue;
+      for (final e in s.exercises) {
+        final kind = kinds[e.id];
+        if (kind == null) continue;
+        var top = 0.0, shown = 0.0;
+        for (final x in e.workingSets) {
+          final score = kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x);
+          if (score <= top) continue;
+          top = score;
+          shown = kind.score(x);
+        }
+        if (top <= 0) continue;
+        final before = best[e.id];
+        if (before != null && top <= before + 1e-9) continue;
+        best[e.id] = top;
+        if (before == null || s.dayKey.isBefore(from)) continue;
+        broken[e.id] = kind == PrKind.weight && !isAssisted(e.id) ? e.topWeight : shown;
+      }
+    }
+    return [for (final e in broken.entries) (id: e.key, kind: kinds[e.key]!, best: e.value)]
+      ..sort((a, b) => a.kind != b.kind ? a.kind.index.compareTo(b.kind.index) : b.best.compareTo(a.best));
+  }
 
   MonthRecap _recap(DateTime month, {bool year = false}) {
     final from = year ? DateTime(month.year) : DateTime(month.year, month.month);
@@ -1619,25 +1683,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         topMuscle = e.key;
       }
     }
-    final records = <({String id, double kg})>[];
-    final seen = <String>{};
-    for (final s in inMonth) {
-      for (final e in s.exercises) {
-        if (!seen.add(e.id) || modeOf(e.id).isNotEmpty || isAssisted(e.id) || isRepsOnly(e.id)) continue;
-        var before = 0.0, now = 0.0, kg = 0.0;
-        for (final h in exerciseHistory(e.id)) {
-          final day = h.date;
-          if (day.isBefore(from)) {
-            if (h.ex.bestOneRm > before) before = h.ex.bestOneRm;
-          } else if (day.isBefore(to) && h.ex.bestOneRm > now) {
-            now = h.ex.bestOneRm;
-            kg = h.ex.topWeight;
-          }
-        }
-        if (before > 0 && now > before) records.add((id: e.id, kg: kg));
-      }
-    }
-    records.sort((a, b) => b.kg.compareTo(a.kg));
+    final records = _recordsBetween(from, to);
     int? favDay;
     var favCount = 0;
     for (final e in weekdays.entries) {
@@ -1708,8 +1754,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final recent = <String>{};
     var push = 0, pull = 0;
     for (final s in sessions) {
-      final day = _dayKey(s.day);
-      final age = today.difference(day).inDays;
+      final day = s.dayKey;
+      final age = daysBetween(day, today);
       if (age < 0 || age > 56) continue;
       final seen = <String>{};
       for (final e in s.exercises) {
@@ -1733,9 +1779,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final start = _weekStart;
     final weeks = List<int>.filled(5, 0);
     for (final s in sessions) {
-      final day = _dayKey(s.day);
+      final day = s.dayKey;
       if (day.isAfter(today)) continue;
-      final back = start.difference(day).inDays;
+      final back = daysBetween(day, start);
       final i = back <= 0 ? 0 : 1 + (back - 1) ~/ 7;
       if (i < weeks.length) weeks[i] += s.setCount;
     }
@@ -1750,7 +1796,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     String? forgotten;
     var gap = 13;
     for (final e in lastHit.entries) {
-      final days = today.difference(e.value).inDays;
+      final days = daysBetween(e.value, today);
       if ((visits[e.key] ?? 0) >= 2 && days > gap) {
         gap = days;
         forgotten = e.key;
@@ -1773,7 +1819,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     for (final id in recent) {
       var now = 0.0, then = 0.0;
       for (final h in exerciseHistory(id)) {
-        final age = today.difference(_dayKey(h.date)).inDays;
+        final age = daysBetween(_dayKey(h.date), today);
         if (age > 90) break;
         final rm = h.ex.bestOneRm;
         if (age <= 28) {
@@ -1949,7 +1995,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       }
     }
     final list = count.entries
-        .where((e) => e.value >= 2)
+        .where((e) => e.value >= 2 && trendKindsFor(e.key).contains(TrendKind.oneRm))
         .map((e) => (id: e.key, name: names[e.key]!, sessions: e.value))
         .toList()
       ..sort((a, b) => b.sessions.compareTo(a.sessions));
@@ -2031,9 +2077,26 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return out;
   }
 
+  double _averageWatts(List<LoggedSet> sets) {
+    var sum = 0.0, weight = 0;
+    for (final s in sets) {
+      if (s.watts == null) continue;
+      final w = math.max(1, s.sec ?? 1);
+      sum += s.watts! * w;
+      weight += w;
+    }
+    return weight == 0 ? 0 : (sum / weight).roundToDouble();
+  }
+
   List<TrendKind> trendKindsFor(String id) {
     final mode = modeOf(id);
-    if (mode == 'cardio') return const [TrendKind.time, TrendKind.distance];
+    if (mode == 'cardio') {
+      return [
+        TrendKind.time,
+        TrendKind.distance,
+        if (takesWatts(id) && exerciseHistory(id).any((h) => h.ex.sets.any((s) => s.watts != null))) TrendKind.watts,
+      ];
+    }
     if (mode == 'time') return const [TrendKind.time, TrendKind.sets];
     if (isRepsOnly(id)) return const [TrendKind.reps, TrendKind.volume, TrendKind.sets];
     return [if (!isAssisted(id)) TrendKind.oneRm, TrendKind.top, TrendKind.reps, TrendKind.volume, TrendKind.sets];
@@ -2058,6 +2121,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
             ? sets.fold(0, (a, s) => a + (s.sec ?? 0)).toDouble()
             : sets.map((s) => s.sec ?? 0).reduce(math.max).toDouble(),
         TrendKind.distance => sets.fold(0.0, (a, s) => a + (s.km ?? 0)),
+        TrendKind.watts => _averageWatts(sets),
       };
       if (value > 0 || (assisted && kind == TrendKind.top)) out.add((date: h.date, value: value));
     }
@@ -2120,7 +2184,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     for (final d in _checkinDays) {
       if (first == null || d.isBefore(first)) first = d;
     }
-    final back = first == null ? 0 : _weekStart.difference(first).inDays;
+    final back = first == null ? 0 : daysBetween(first, _weekStart);
     return math.max(53, (back / 7).ceil() + 1);
   }
 

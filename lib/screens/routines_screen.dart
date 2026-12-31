@@ -15,6 +15,8 @@ import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/pdf_preview.dart';
+import '../widgets/plan_muscles.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
@@ -32,7 +34,6 @@ class RoutinesScreen extends StatelessWidget {
       ScreenHeader(
         title: t.routines,
         onBack: fit.backFromRoutines,
-        titleSize: 22,
         actions: [
           Semantics(
             button: true,
@@ -98,14 +99,15 @@ class RoutinesScreen extends StatelessWidget {
               child: child,
             ),
             layoutBuilder: (current, previous) =>
-                Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+                Stack(alignment: AlignmentDirectional.centerStart, children: [...previous, ?current]),
             child: Padding(
               key: ValueKey(fit.rotation),
               padding: const EdgeInsetsDirectional.only(start: 4),
-              child: Text((fit.rotation ? t.ownRotationOrder : t.ownWeeklySchedule).toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _label(gc)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text((fit.rotation ? t.ownRotationOrder : t.ownWeeklySchedule).toUpperCase(), maxLines: 1, style: _label(gc)),
+              ),
             ),
           ),
         ),
@@ -166,6 +168,7 @@ class RoutinesScreen extends StatelessWidget {
         ),
       ),
     ];
+    if (fit.planMuscles.isNotEmpty) plan.addAll(const [SizedBox(height: 12), PlanMusclesCard()]);
     final mine = <Widget>[
       Padding(
         padding: const EdgeInsetsDirectional.only(start: 4),
@@ -299,10 +302,11 @@ class RoutinesScreen extends StatelessWidget {
               }),
               _shareOption(gc, PhosphorIconsRegular.filePdf, t.pdfPlan, t.pdfPlanHint, () {
                 Navigator.pop(sheet);
-                sharePlanPdf(planned.isEmpty ? fit.activeRoutines : [
+                final list = planned.isEmpty ? fit.activeRoutines : [
                   ...planned,
                   ...fit.activeRoutines.where((r) => !planned.contains(r)),
-                ], week: true);
+                ];
+                if (list.isNotEmpty) showPdfPreview(context, () => draftPlanPdf(list, week: true));
               }),
               const SizedBox(height: 14),
               Text(t.shareRoutine.toUpperCase(),
@@ -497,8 +501,13 @@ class RoutinesScreen extends StatelessWidget {
               const SizedBox(height: 16),
               SheetTitle(t.ownPlanTemplates, subtitle: t.templatesHint),
               const SizedBox(height: 16),
-              for (final template in kProgramTemplates)
-                _templateCard(context, gc, sheet, template),
+              ListenableBuilder(
+                listenable: fit,
+                builder: (_, _) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final template in kProgramTemplates) _templateCard(context, gc, sheet, template)],
+                ),
+              ),
             ],
           ),
         ),
@@ -508,13 +517,15 @@ class RoutinesScreen extends StatelessWidget {
 
   Widget _templateCard(
       BuildContext context, GymColors gc, BuildContext sheet, ProgramTemplate template) {
+    final have = fit.hasTemplate(template);
     return Semantics(
       button: true,
+      enabled: !have,
       label: '${t.ownPreviewTemplate} ${t.templateTitle(template.id, template.name)}',
       child: GestureDetector(
         key: ValueKey('plan-template-${template.id}'),
         behavior: HitTestBehavior.opaque,
-        onTap: () async {
+        onTap: have ? null : () async {
           final made = await showProgramTemplatePreview(context, template);
           if (made == null || made == 0 || !context.mounted || !sheet.mounted) return;
           Navigator.pop(sheet);
@@ -547,13 +558,13 @@ class RoutinesScreen extends StatelessWidget {
                     Text(t.templateBlurb(template.id),
                         style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                     const SizedBox(height: 4),
-                    Text(t.dayCount(template.days.length),
+                    Text(have ? t.templateHave : t.dayCount(template.days.length),
                         style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textSecondary),
+              Icon(have ? PhosphorIconsRegular.check : PhosphorIconsRegular.caretRight, size: 16, color: gc.textSecondary),
             ],
           ),
         ),
@@ -633,7 +644,7 @@ class RoutinesScreen extends StatelessWidget {
               fit.addRotationRest();
             }),
           if (list.length > 1) ...[
-            Divider(height: 1, thickness: 1, indent: 12, endIndent: 12, color: gc.border),
+            Divider(height: 1, thickness: 1, indent: 12, endIndent: 12, color: gc.border.withValues(alpha: 0.6)),
             Row(children: [
               Expanded(child: _rotationAction(gc, PhosphorIconsRegular.skipForward, t.rotationSkip, fit.skipRotation)),
               Container(width: 1, height: 18, color: gc.border),
@@ -1002,7 +1013,7 @@ class RoutinesScreen extends StatelessWidget {
             ],
             Expanded(
               child: Text(assigned.isEmpty ? t.restDayShort : assigned.map(fit.routineTitle).join(' + '),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14, weight: FontWeight.w500, color: assigned.isNotEmpty ? gc.text : gc.textTertiary)),
@@ -1025,7 +1036,7 @@ class RoutinesScreen extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: fit.toggleArchivedRoutines,
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 8, left: 4, top: 4),
+          padding: const EdgeInsetsDirectional.only(bottom: 8, start: 4, top: 4),
           child: Row(
             children: [
               Icon(PhosphorIconsRegular.archive, size: 15, color: gc.textTertiary),
@@ -1191,7 +1202,7 @@ class RoutinesScreen extends StatelessWidget {
                 if (k > 0) const SizedBox(width: 12),
                 Expanded(
                   child: i + k < list.length
-                      ? RoutineFolder(routine: list[i + k], onMenu: () => showRoutineMenu(context, list[i + k]))
+                      ? RoutineFolder(routine: list[i + k], showGroup: false, onMenu: () => showRoutineMenu(context, list[i + k]))
                       : const SizedBox.shrink(),
                 ),
               ],
@@ -1405,7 +1416,7 @@ void showRoutineMenu(BuildContext context, Routine r) {
             if (r.exerciseIds.isNotEmpty)
               OptionItem(t.pdfExport, icon: PhosphorIconsRegular.filePdf, onTap: () {
                 Navigator.pop(sheet);
-                sharePlanPdf([r]);
+                showPdfPreview(context, () => draftPlanPdf([r]));
               }),
             OptionItem(t.duplicateRoutine, icon: PhosphorIconsRegular.copy, onTap: () {
               Navigator.pop(sheet);

@@ -15,7 +15,7 @@ import 'own_build.dart';
 class GymManeApp extends StatefulWidget {
   const GymManeApp({super.key});
 
-  static const maxTextScale = 1.15;
+  static double get maxTextScale => fit.textSize == 'large' ? 1.27 : 1.15;
 
   @override
   State<GymManeApp> createState() => _GymManeAppState();
@@ -82,7 +82,8 @@ class _ButtonNavScrim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bar = MediaQuery.viewPaddingOf(context).bottom;
-    final buttons = MediaQuery.systemGestureInsetsOf(context).left == 0;
+    final buttons = defaultTargetPlatform == TargetPlatform.android &&
+        MediaQuery.systemGestureInsetsOf(context).left == 0;
     return Stack(
       children: [
         child,

@@ -121,6 +121,7 @@
   "gymPassFormat": "Code type",
   "gymPassInvalid": "That number doesn't fit this code type",
   "gymPassShowHint": "Hold it to the reader. Brightness goes up on its own.",
+  "gymPassMoveHint": "Drag it up or down if you need to.",
   "gymPassDeleted": "Pass deleted",
   "gymPassEdit": "Edit pass",
   "gymPassShow": "Show at the door",
@@ -926,7 +927,7 @@
     }
   },
   "exercisesInsideWhy": "Every one with an animation and step-by-step instructions.",
-  "calculatorsInside": "10 calculators",
+  "calculatorsInside": "12 calculators",
   "calculatorsInsideWhy": "1RM, plates, BMI, calories, body fat, FFMI, warm-up, RPE load, and DOTS and Wilks strength scores, all with published formulas.",
   "mathInside": "Honest maths",
   "mathInsideWhy": "Volume, records and streaks come from your own sets. Nothing here is decoration.",
@@ -1153,7 +1154,6 @@
       }
     }
   },
-  "importApps": "Which apps it reads",
   "importOtherCsv": "Any other CSV with date, exercise, reps and weight",
   "importAppsHint": "Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.",
   "importAskApp": "Need another app? Ask for it",
@@ -1818,7 +1818,7 @@
   "manualStartTime": "Start time",
   "manualDuration": "Duration",
   "manualDurationUnset": "Add duration",
-  "stravaRow": "Export to Strava (beta)",
+  "stravaRow": "Export to Strava",
   "stravaBeta": "BETA",
   "stravaIntro": "Pick a workout to take it to Strava. You get a .fit file: upload it in a browser at strava.com/upload/select and it shows up as a Weight Training with your sets.",
   "stravaEmpty": "No workouts to export yet.",
@@ -3416,6 +3416,8 @@
   "healthLinksTitle": "With your workouts",
   "healthLinkHeart": "Heart rate from your watch",
   "healthLinkHeartHint": "Average and peak heart rate of each workout, from whatever watch recorded it",
+  "healthLinkWorkouts": "Workouts from your watch",
+  "healthLinkWorkoutsHint": "Strength, runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.",
   "healthLinkWeight": "Weigh-ins from other apps",
   "healthLinkWeightHint": "Your scale's weigh-ins from the last 30 days. Never overwrites one you typed.",
   "healthLinkDenied": "Health Connect did not give permission",
@@ -3729,7 +3731,6 @@
       }
     }
   },
-  "reportSharePdf": "Share PDF",
   "reportShareCsv": "Export CSV",
   "reportChooseCsv": "Choose which CSV files to share.",
   "reportWeighIns": "Weigh-ins",
@@ -3920,6 +3921,23 @@
   "lowEndLiteOn": "Turn on Saver",
   "dayOffHint": "Your streak and the reminder leave this day alone",
   "dayOffTrained": "I trained, just didn't log it",
+  "startMoreRoutines": "{n} more routines",
+  "@startMoreRoutines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Show less",
+  "pdfView": "View PDF",
+  "pdfSaved": "PDF saved",
+  "pdfFailed": "The PDF could not be created",
+  "resetPicks": "Clear or restore the selection",
+  "trainedWhat": "What did you do?",
+  "trainedWhatHint": "The day already counts. Log the workout too, if you like.",
+  "trainedJustMark": "Just keep the day marked",
+  "templateHave": "Already in your routines",
   "dayOffSick": "Illness",
   "dayOffTravel": "Travel",
   "dayOffInjury": "Injury",
@@ -5142,6 +5160,7 @@
   "recoveryRounds": "Rounds",
   "recoveryAdd": "Add",
   "recoveryNoteHint": "How did it feel? (optional)",
+  "recoveryTooShort": "Under 10 seconds, so it wasn't saved",
   "recoveryTimer": "Time it",
   "recoveryTimerStop": "Stop",
   "recoveryDeleteTitle": "Delete this entry?",
@@ -5227,6 +5246,21 @@
       }
     }
   },
+  "recoveryReadyAll": "Ready for anything",
+  "recoveryReadyMost": "Ready for almost anything",
+  "recoveryReadyEasy": "Take it easy today",
+  "recoveryGoalDone": "{done} of {goal} min",
+  "@recoveryGoalDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryCalm": "Slow down",
   "recoveryMobility": "Mobility and stretching",
   "recoveryMobilityHint": "Open the stretches in the library",
   "recoveryTipTitle": "Before you start",
@@ -5610,6 +5644,12 @@
       }
     }
   },
+  "widgetGlassIos": "Glass widgets",
+  "widgetGlassIosHint": "How to see them with the iPhone glass",
+  "widgetGlassIosBody": "Your wallpaper shows through them",
+  "widgetGlassIosStep1": "Touch and hold the Home Screen, tap Edit and then Customize",
+  "widgetGlassIosStep2": "Choose Clear",
+  "widgetGlassIosNote": "The iPhone turns it on, not the app, and app icons change too. It needs iOS 26.",
   "widgetGlassSetting": "See-through background",
   "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.",
   "widgetOpacity": "Opacity",
@@ -5731,6 +5771,91 @@
   "dayStartSetting": "Day starts",
   "dayStartMidnight": "Midnight",
   "dayStartHint": "Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.",
+  "voiceLangLabel": "Voice language",
+  "voiceLangSame": "Same as the app",
+  "voiceLangHint": "It can differ from the app's",
+  "platesFrom": "Plates at {gym}",
+  "@platesFrom": {
+    "placeholders": {
+      "gym": {
+        "type": "String"
+      }
+    }
+  },
+  "platesStandard": "Standard plates",
+  "platesSetYours": "Set yours",
+  "progScheme": "Set scheme",
+  "progSchemeStraight": "Straight",
+  "progSchemeTop": "Top set",
+  "progSchemePyramid": "Pyramid",
+  "progSchemeTopHint": "One heavy set, then lighter ones. The heavy one decides when to go up.",
+  "progSchemePyramidHint": "Each set lighter with 2 more reps. The first one decides when to go up.",
+  "progSchemeDrop": "Lighter sets",
+  "progSchemeNext": "Next time",
+  "shareInstagramStory": "Share to your Instagram story",
+  "progWave": "5/3/1",
+  "progWaveHint": "4 weeks: 5s, 3s, 5/3/1 and a light one, on a training max. Hit the last set and it goes up.",
+  "progWaveTm": "Training max",
+  "progWaveStep": "Up each cycle",
+  "progWaveExtra": "Light extra sets",
+  "progWaveFail": "Missed it? Lower by",
+  "progWaveWeek": "Week {n} of 4",
+  "@progWaveWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progWaveNoTm": "Set your training max to start: about 90 % of your best single.",
+  "nextWave": "week {n} of 4 · last set, all you can",
+  "@nextWave": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nextWaveLight": "light week: the cycle closes here",
+  "repOfN": "Rep {n} of {total}",
+  "@repOfN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "repHold": "Hold each rep",
+  "repHoldHint": "For rehab and control",
+  "repHoldOn": "Counts every hold for you",
+  "startRepHold": "Start · {reps} × {s} s",
+  "@startRepHold": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "rampUsed": "Your automatic warm-ups use it",
+  "rampAdd": "Add step",
+  "rampStep": "Warm-up step {n}",
+  "@rampStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rampPct": "Of your working weight",
+  "rampReps": "Reps",
+  "rampRemove": "Remove step",
+  "rampReset": "Back to the usual ramp",
   "detailTargetPectoralisMajor": "Pectoralis major",
   "detailTargetPectoralisMajorClavicular": "Pectoralis major (clavicular part)",
   "detailTargetPectoralisMajorSternocostal": "Pectoralis major (sternocostal part)",
@@ -5828,29 +5953,24 @@
   "detailRegionArms": "Arms and hands",
   "detailRegionTrunk": "Trunk and spine",
   "detailRegionLegs": "Glutes and legs",
-  "detailTargets": "Detailed muscle targets",
-  "detailSets": "Detailed muscle sets",
-  "detailEmptySelection": "No targets selected",
-  "detailSearchTargets": "Search targets",
-  "detailClear": "Clear selection",
-  "detailReset": "Use catalogue defaults",
-  "detailCreate": "Add custom label",
-  "detailLabelName": "Label name",
-  "detailDuplicateLabel": "This label is already available",
-  "detailLabelRequired": "Enter a label name",
-  "detailUnavailable": "Unavailable target",
-  "detailHistory": "Detailed stats use current exercise tags. Changing tags can update past detailed stats.",
-  "detailExplain": "Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.",
-  "detailExplicit": "Explicitly tagged",
-  "detailGroupOnly": "Group-classified only",
-  "detailUnclassified": "Unclassified",
-  "detailAnatomy": "Muscles and regions",
-  "detailGroups": "Group tags",
-  "detailCustom": "Custom labels",
-  "detailNoSets": "No eligible working sets in this period",
-  "detailNoAssigned": "Edit exercise tags to classify these sets.",
-  "detailShowZero": "Show targets without tagged sets",
-  "detailZero": "No sets tagged in this period",
+  "detailTargets": "Muscles in detail",
+  "detailSets": "Muscles in detail",
+  "detailEmptySelection": "None yet",
+  "detailSearchTargets": "Search muscles",
+  "detailClear": "Clear all",
+  "detailReset": "Restore default",
+  "detailCreate": "Your own label",
+  "detailLabelName": "New label",
+  "detailDuplicateLabel": "That name is already in use",
+  "detailUnavailable": "Removed label",
+  "detailExplain": "A set counts for every muscle it works.",
+  "detailAnatomy": "Muscles",
+  "detailGroups": "Groups",
+  "detailCustom": "Your labels",
+  "detailNoSets": "No sets in this period yet",
+  "detailNoAssigned": "Edit your exercises to sort these sets",
+  "detailShowZero": "Show untrained ones",
+  "detailZero": "No sets",
   "detailTargetNeckFlexors": "Neck flexors",
   "detailTargetNeckExtensors": "Neck extensors",
   "detailTargetNeckLateralFlexors": "Neck lateral flexors",
@@ -5915,15 +6035,12 @@
   "detailRegionNeck": "Neck",
   "detailRegionHip": "Hip",
   "detailRegionFoot": "Lower leg and foot",
-  "detailNoMatches": "No matching targets",
-  "detailApplyLabel": "Add label",
-  "detailCoverage": "Classification coverage",
-  "detailSelected": "Selected targets",
-  "detailClearSearch": "Clear search",
+  "detailNoMatches": "Nothing found",
+  "detailSelected": "Selected",
   "detailTargetGastrocnemius": "Gastrocnemius",
-  "detailManageLabel": "Manage custom label",
-  "detailDeleteLabel": "Delete custom label?",
-  "detailDeleteLabelBody": "This removes {name} from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.",
+  "detailManageLabel": "Rename or delete",
+  "detailDeleteLabel": "Delete label?",
+  "detailDeleteLabelBody": "{name} is removed from every exercise that uses it. Your workouts stay as they are.",
   "@detailDeleteLabelBody": {
     "placeholders": {
       "name": {
@@ -5931,7 +6048,7 @@
       }
     }
   },
-  "detailCustomName": "{name} (custom label)",
+  "detailCustomName": "{name} (yours)",
   "@detailCustomName": {
     "placeholders": {
       "name": {
@@ -5950,6 +6067,197 @@
       }
     }
   },
+  "detailLabelHint": "Grip, mobility…",
+  "detailCreateNamed": "Add “{name}”",
+  "@detailCreateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailUnclassifiedSets": "{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}",
+  "@detailUnclassifiedSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthPickHintIos": "Pick what to bring from Apple Health. It's only read, and it never leaves your phone.",
+  "hrStrapSearching": "Looking for monitors nearby…",
+  "hrStrapNone": "No monitor found. Put it on and try again.",
+  "setMoveHint": "Hold its number to move it",
+  "seeAllCount": "See all {n}",
+  "@seeAllCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "measureChart": "Chart",
+  "measureChartsOver": "Change over",
+  "dotsFromWorkouts": "From your workouts",
+  "dotsUseLifts": "Use these lifts",
+  "weekOlder": "Previous week",
+  "weekNewer": "Next week",
+  "ingredientNew": "Create ingredient",
+  "ingredientNewHint": "Type its name and numbers",
+  "ingredientSave": "Save to my foods too",
+  "ingredientSaveHint": "So you can use it again",
+  "ingredientEdit": "Edit ingredient",
+  "addMonthWidget": "Add month widget",
+  "widgetHintMonth": "The days you trained this month",
+  "addTodayMiniWidget": "Today, small (1×1)",
+  "widgetHintTodayMini": "Only the tick, in a single square.",
+  "warmupRest": "Warm-up rest",
+  "warmupRestHint": "After each warm-up set",
+  "setKindEdit": "{count, plural, one{set {sets}: {kind}} other{sets {sets}: {kind}}}",
+  "@setKindEdit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "placesGear": "My places and their equipment",
+  "placesGearHint": "What your gym has, or what you have at home",
+  "hideSwap": "Don't suggest this exercise again",
+  "hideSwapHint": "Get it back in Exercises › Archived",
+  "equipBike": "Stationary bike",
+  "wattsTitle": "Average watts",
+  "wattsHint": "The number your bike shows when you finish",
+  "wattsClear": "Remove",
+  "wattsValue": "{n} W",
+  "@wattsValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFixTitle": "{n, plural, one{{n} exercise in your routines can't be done here} other{{n} exercises in your routines can't be done here}}",
+  "@placeFixTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFixSee": "See and swap",
+  "placeFixSheet": "Not possible here",
+  "placeFixHint": "Swap only the ones you want. Nothing changes on its own.",
+  "placeFixNeeds": "Needs: {gear}",
+  "@placeFixNeeds": {
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFixSwap": "Swap",
+  "placeFixOther": "Pick another",
+  "placeFixNone": "Nothing similar with this equipment",
+  "placeFixDone": "Swapped in {routine}",
+  "@placeFixDone": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFixClear": "All set: every routine works here",
+  "placeFixInstead": "Instead of {name}",
+  "@placeFixInstead": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planMuscles": "Muscles in your week",
+  "planMusclesHint": "What you train if you do your whole weekly plan",
+  "planMusclesHintRotation": "What you train in a normal week of your rotation",
+  "planMusclesMissing": "Short on {names}",
+  "@planMusclesMissing": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "planMusclesAnd": "{first} and {last}",
+  "@planMusclesAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "planMusclesMore": "{n, plural, one{and {n} more muscle} other{and {n} more muscles}}",
+  "@planMusclesMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planMusclesGood": "Your week covers every muscle",
+  "planMusclesShort": "Falling short",
+  "planMusclesFine": "Going well",
+  "planMusclesNobody": "No routine in your plan trains it",
+  "planMusclesGoals": "Change my goals",
+  "routeWatch": "Bring the route from your watch",
+  "routeWatchHint": "Android asks you first",
+  "routeFromFile": "Or add it from a file",
+  "routeWatchNone": "The route was not added",
+  "watchUnnamed": "{n, plural, one{Your watch sent a workout without saying what it was} other{Your watch sent {n} workouts without saying what they were}}",
+  "@watchUnnamed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "watchUnnamedRope": "It was jump rope",
+  "watchUnnamedSkip": "Something else, leave it out",
+  "watchUnnamedHint": "I will remember it for next time",
+  "watchUnnamedRow": "Unnamed workouts are jump rope",
+  "watchUnnamedRowHint": "When your watch only says \"other workout\"",
+  "addStepsWidget": "Add steps widget",
+  "widgetHintSteps": "Footprints that light up as you walk. Make it bigger to see your week",
+  "stepsWidgetOff": "Tap to turn on",
+  "widgetSessionDone": "Done for today",
+  "widgetSessionRest": "Time to recover",
+  "addSessionWidget": "Today's workout",
+  "widgetHintSession": "What's on today and a button to start",
+  "nutritionCalendarTitle": "Your calendar",
+  "nutritionCalendarHint": "Tap a day to see what you ate.",
+  "goalsInGrams": "Grams",
+  "goalsInPercent": "Percent",
+  "goalsPercentHint": "Split your calories: raise one and the other two drop to match. The grams follow.",
+  "pinByHand": "Add it by hand",
+  "pinIos": "Touch and hold the Home Screen, tap Edit and look for EnoGym in the widgets",
+  "notifSoundTones": "Tones",
+  "notifSoundHintIos": "Pick a sound for each kind of reminder: a EnoGym tone or your own audio. Long audio plays its first 29 seconds.",
+  "nfcIosStep1": "Create an automation",
+  "nfcIosStep1Body": "In Shortcuts, open Automation, add a new one and choose NFC. Scan your sticker and give it a name.",
+  "nfcIosStep2": "Let it run by itself",
+  "nfcIosStep2Body": "Choose “Run Immediately” so it does not ask every time.",
+  "nfcIosStep3": "Add the EnoGym action",
+  "nfcIosStep3Body": "Look for EnoGym and choose “Today's workout” or “Gym pass”.",
+  "nfcIosOpen": "Open Shortcuts",
+  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.",
   "restOvertime": "Rest overtime",
   "endRest": "End rest",
   "remainingRepsTitle": "How many more reps with good form?",

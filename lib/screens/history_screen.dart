@@ -164,25 +164,28 @@ class _MonthCard extends StatelessWidget {
       );
 
   Widget _stat(GymColors gc, String value, String label, int? delta) => Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: RollIn(value, style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-          ),
-          const SizedBox(height: 3),
-          FitText(label, style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
-          if (delta != null && delta != 0) ...[
+        child: Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: RollIn(value, style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+            ),
             const SizedBox(height: 3),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(delta > 0 ? PhosphorIconsBold.arrowUp : PhosphorIconsBold.arrowDown,
-                  size: 10, color: delta > 0 ? gc.sage : gc.textTertiary),
-              const SizedBox(width: 2),
-              Text('${delta.abs()}',
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.sage : gc.textTertiary)),
-            ]),
-          ],
-        ]),
+            FitText(label, style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
+            if (delta != null && delta != 0) ...[
+              const SizedBox(height: 3),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(delta > 0 ? PhosphorIconsBold.arrowUp : PhosphorIconsBold.arrowDown,
+                    size: 10, color: delta > 0 ? gc.sage : gc.textTertiary),
+                const SizedBox(width: 2),
+                Text('${delta.abs()}',
+                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.sage : gc.textTertiary)),
+              ]),
+            ],
+          ]),
+        ),
       );
 
   Widget _calendar(BuildContext context, GymColors gc, Set<int> trained) {
@@ -293,13 +296,15 @@ class WorkoutHistoryCard extends StatelessWidget {
                     style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 2),
                 Text(meta, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-                const SizedBox(height: 6),
-                Text(
-                    [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
-                        .join(' · '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                if (!s.bare) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                      [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
+                          .join(' · '),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                ],
               ]),
             ),
             if (records > 0) ...[
@@ -319,7 +324,7 @@ class WorkoutHistoryCard extends StatelessWidget {
             const SizedBox(height: 12),
             RouteThumb(session: s),
           ],
-          if (!fit.routesOn || s.route == null || shown.length > 1) ...[
+          if (shown.isNotEmpty && (!fit.routesOn || s.route == null || shown.length > 1)) ...[
             const SizedBox(height: 12),
             Container(height: 1, color: gc.border),
             const SizedBox(height: 10),
@@ -358,7 +363,7 @@ class WorkoutHistoryCard extends StatelessWidget {
         ],
         if (top != null) ...[
           const SizedBox(width: 8),
-          Text(fit.loggedSetLabel(top), style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
+          Text(fit.loggedSetLabel(top, id: e.id), style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
         ],
       ]),
     );

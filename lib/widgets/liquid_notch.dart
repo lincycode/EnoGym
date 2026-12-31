@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -506,18 +507,20 @@ class _ToastHostState extends State<_ToastHost> {
     super.dispose();
   }
 
-  static double _extraFor(_ToastRequest r) {
+  static double _extraFor(_ToastRequest r, TextScaler scaler) {
     final sub = r.subtitle;
     if (sub == null || sub.isEmpty) return 0;
     final room = 307 - 26 - (r.icon == null ? 0 : 46) - (r.action == null ? 0 : 60);
     final painter = TextPainter(
       text: TextSpan(text: sub, style: _ToastContent.subStyle),
       textDirection: TextDirection.ltr,
+      textScaler: scaler,
       maxLines: 3,
     )..layout(maxWidth: room.toDouble());
     final lines = painter.computeLineMetrics().length.clamp(1, 3);
     painter.dispose();
-    return (lines - 1) * 14.0;
+    final needed = 21 + scaler.scale(14) * 1.1 + lines * scaler.scale(11.5) * 1.2;
+    return math.max((lines - 1) * 14.0, (needed - 53).ceilToDouble());
   }
 
   static Rect sourceFor(MediaQueryData media, double width) {
@@ -532,6 +535,9 @@ class _ToastHostState extends State<_ToastHost> {
     }
     if (top > 50) {
       return Rect.fromLTWH((width - 126) / 2, math.max(11.0, top - 48), 126, 37);
+    }
+    if (defaultTargetPlatform == TargetPlatform.iOS && top < 30) {
+      return Rect.fromLTWH(width / 2 - 10, -20, 20, 20);
     }
     const side = 20.0;
     return Rect.fromCenter(center: Offset(width / 2, math.max(side / 2, top / 2)), width: side, height: side);
@@ -572,7 +578,7 @@ class _ToastHostState extends State<_ToastHost> {
         builder: (context, constraints) {
           final request = widget.request;
           final source = sourceFor(media, constraints.maxWidth);
-          final extra = _extraFor(request);
+          final extra = _extraFor(request, media.textScaler);
           return Align(
             alignment: Alignment.topCenter,
             child: SizedBox(

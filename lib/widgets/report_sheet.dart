@@ -11,6 +11,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'pdf_preview.dart';
 import 'ui_kit.dart';
 
 void showReportSheet(BuildContext context) {
@@ -40,8 +41,8 @@ class _ReportSheetState extends State<ReportSheet> {
   List<int> get _presets => _detailed ? const [7, 30, 90] : const [30, 90, 365];
 
   DateTimeRange get _used {
-    if (!_detailed || _range.duration.inDays < kReportDetailDays) return _range;
-    return DateTimeRange(start: _range.end.subtract(const Duration(days: kReportDetailDays - 1)), end: _range.end);
+    if (!_detailed || daysBetween(_range.start, _range.end) < kReportDetailDays) return _range;
+    return DateTimeRange(start: shiftDays(_range.end, 1 - kReportDetailDays), end: _range.end);
   }
 
   void _pickKind(ReportKind k) {
@@ -66,7 +67,7 @@ class _ReportSheetState extends State<ReportSheet> {
 
   static DateTimeRange _last(int days) {
     final end = todayDate();
-    return DateTimeRange(start: end.subtract(Duration(days: days - 1)), end: end);
+    return DateTimeRange(start: shiftDays(end, 1 - days), end: end);
   }
 
   String _presetLabel(int d) => switch (d) {
@@ -93,12 +94,12 @@ class _ReportSheetState extends State<ReportSheet> {
     });
   }
 
-  Future<void> _share(RangeReport report, {bool pdf = false, Set<ReportSection> csv = const {}}) async {
+  Future<void> _share(RangeReport report, {required Set<ReportSection> csv}) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       HapticFeedback.mediumImpact();
-      final selected = !pdf && csv.length > 1
+      final selected = csv.length > 1
           ? await showAppSheet<Set<ReportSection>>(
               context: context,
               isScrollControlled: true,
@@ -107,7 +108,7 @@ class _ReportSheetState extends State<ReportSheet> {
             )
           : csv;
       if (!mounted || selected == null) return;
-      await shareReport(report, kind: _kind, pdf: pdf, csv: selected);
+      await shareReport(report, kind: _kind, csv: selected);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -236,10 +237,13 @@ class _ReportSheetState extends State<ReportSheet> {
                 if (r.energy != null) '${t.checkInEnergy} ${decimalText(r.energy!.toStringAsFixed(1))}',
               ].join(' · ')),
             const SizedBox(height: 20),
-            AnimatedOpacity(
-              duration: const Duration(milliseconds: 160),
-              opacity: _busy ? 0.5 : 1,
-              child: PrimaryButton(label: t.reportSharePdf, height: 52, onTap: () => _share(r, pdf: true)),
+            PrimaryButton(
+              label: t.pdfView,
+              height: 52,
+              onTap: () {
+                final kind = _kind;
+                showPdfPreview(context, () => draftReportPdf(r, kind: kind));
+              },
             ),
             const SizedBox(height: 10),
             GhostButton(label: t.reportCopyMarkdown, icon: PhosphorIconsRegular.markdownLogo, onTap: () => _copy(r)),
@@ -284,6 +288,7 @@ class _ReportCsvSheetState extends State<_ReportCsvSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return AppSheet(
+      maxHeight: 0.94,
       children: [
         SheetTitle(t.reportShareCsv, subtitle: reportRangeLabel(widget.report)),
         const SizedBox(height: 10),

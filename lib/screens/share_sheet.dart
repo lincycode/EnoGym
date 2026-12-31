@@ -13,6 +13,7 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/share_cards.dart';
 import '../widgets/ui_kit.dart';
+
 import '../services/file_share.dart';
 
 Future<void> showShareSheet(BuildContext context, {ShareKind initial = ShareKind.streak}) =>
@@ -114,7 +115,7 @@ class _ShareSheetState extends State<_ShareSheet> {
               ),
             ),
             Flexible(
-              child: SingleChildScrollView(
+              child: SheetScroll(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Center(
                   child: FittedBox(

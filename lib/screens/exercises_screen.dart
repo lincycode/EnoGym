@@ -34,7 +34,6 @@ class ExercisesScreen extends StatefulWidget {
 class _ExercisesScreenState extends State<ExercisesScreen> {
   late final TextEditingController _c = TextEditingController(text: fit.exSearch);
   final ScrollController _scroll = ScrollController();
-  final ValueNotifier<bool> _deep = ValueNotifier(false);
   final _searchFocus = FocusNode();
 
   static const _span = 110.0;
@@ -42,22 +41,10 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   static const _clearTargetSize = 44.0;
 
   @override
-  void initState() {
-    super.initState();
-    _scroll.addListener(_track);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _track());
-  }
-
-  void _track() {
-    if (_scroll.hasClients) _deep.value = _scroll.offset > 900;
-  }
-
-  @override
   void dispose() {
     _c.dispose();
     _searchFocus.dispose();
     _scroll.dispose();
-    _deep.dispose();
     super.dispose();
   }
 
@@ -120,29 +107,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               Positioned(
                 right: 20,
                 bottom: 112,
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: _deep,
-                  builder: (context, deep, _) => IgnorePointer(
-                    ignoring: !deep,
-                    child: AnimatedScale(
-                      scale: deep ? 1 : 0.6,
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeOutCubic,
-                      child: AnimatedOpacity(
-                        opacity: deep ? 1 : 0,
-                        duration: const Duration(milliseconds: 220),
-                        child: RoundAction(
-                          size: 44,
-                          filled: true,
-                          label: t.backToTop,
-                          onTap: () => _scroll.animateTo(0,
-                              duration: const Duration(milliseconds: 520), curve: Curves.easeOutCubic),
-                          child: Icon(PhosphorIconsBold.arrowUp, size: 18, color: gc.onEmber),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                child: BackToTop(controller: _scroll),
               ),
             ]);
   }
@@ -266,8 +231,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 height: searchH,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(searchH / 2),
-                  child: ColoredBox(
+                  child: Container(
                     color: gc.bgRaised,
+                    foregroundDecoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(searchH / 2),
+                      border: Border.all(color: gc.border.withValues(alpha: gc.border.a * p)),
+                    ),
                     child: Stack(children: [
                       IgnorePointer(
                         ignoring: p > 0.5,
@@ -615,7 +584,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           ),
           if (!last)
             Container(
-              margin: const EdgeInsets.only(left: 77, right: 14),
+              margin: const EdgeInsetsDirectional.only(start: 77, end: 14),
               height: 1,
               color: gc.text.withValues(alpha: 0.06),
             ),
@@ -753,7 +722,7 @@ void showCreateExerciseSheet(BuildContext context,
           return ConstrainedBox(
             constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetCtx).height * 0.88),
             child: SafeArea(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               controller: scroll,
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               child: Column(
@@ -792,7 +761,7 @@ void showCreateExerciseSheet(BuildContext context,
                     alignment: Alignment.topLeft,
                     child: nameMissing
                         ? Padding(
-                            padding: const EdgeInsets.only(top: 8, left: 4),
+                            padding: const EdgeInsetsDirectional.only(top: 8, start: 4),
                             child: Row(children: [
                               Icon(PhosphorIconsFill.warningCircle, size: 15, color: gc.danger),
                               const SizedBox(width: 6),
@@ -999,6 +968,7 @@ void showCreateExerciseSheet(BuildContext context,
                             const SizedBox(height: 18),
                             if (canEditDetail) ...[
                               DetailedTargetField(
+                                boxed: true,
                                 targets: detail?.targets ?? (src == null ? const [] : fit.detailedTargetsOf(src.id)),
                                 labels: {...fit.detailedLabels, ...?detail?.labels},
                                 onTap: () async {
@@ -1007,6 +977,7 @@ void showCreateExerciseSheet(BuildContext context,
                                     targets: detail?.targets ??
                                         (src == null ? const [] : fit.detailedTargetsOf(src.id)),
                                     stagedLabels: detail?.labels ?? const {},
+                                    title: nameCtrl.text.trim().isEmpty ? null : nameCtrl.text.trim(),
                                   );
                                   if (sheetCtx.mounted) {
                                     setSheet(() => detail = selection ?? detail);
@@ -1044,7 +1015,7 @@ void showCreateExerciseSheet(BuildContext context,
                                 ]),
                                 if (shown == 'cardio')
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 10, left: 4),
+                                    padding: const EdgeInsetsDirectional.only(top: 10, start: 4),
                                     child: Row(children: [
                                       Icon(PhosphorIconsRegular.info, size: 14, color: gc.textTertiary),
                                       const SizedBox(width: 6),
@@ -1146,7 +1117,7 @@ void showCreateExerciseSheet(BuildContext context,
                                                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
                                               ]),
                                             )
-                                          : Center(child: Image(image: localImage(mediaPath!), fit: BoxFit.contain, alignment: Alignment.center)),
+                                          : Center(child: DemoMotion(child: Image(image: localImage(mediaPath!), fit: BoxFit.contain, alignment: Alignment.center))),
                                     ),
                                     Positioned(
                                       top: 8,
@@ -1463,7 +1434,7 @@ Future<void> showBodyZones(BuildContext context) => showAppSheet<void>(
               Text(t.byZone, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
               const SizedBox(height: 6),
               Flexible(
-                child: SingleChildScrollView(
+                child: SheetScroll(
                   child: LayoutBuilder(builder: (context, box) {
                     final w = (box.maxWidth - 16) / 3;
                     final singles = [for (final z in kBodyZones.values) if (z.length == 1) z.single];

@@ -1,4 +1,11 @@
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:gymmane/screens/routine_edit_screen.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -221,7 +228,7 @@ void main() {
     final logged = fit.sessions.single.exercises.single;
     expect(logged.sets.first.note, 'Grip slipped');
     expect(fit.lastSetNotes(id), [(1, 'Grip slipped')]);
-    expect(fit.previousSet(id, 0)?.note, 'Grip slipped');
+    expect(fit.lastSetsFor(id).first.note, 'Grip slipped');
   });
 
   test('a blank note is not kept and a long one is cut', () {
@@ -239,5 +246,87 @@ void main() {
     final set = LoggedSet(8, 60, note: 'agarre cerrado');
     expect(LoggedSet.fromJson(set.toJson()).note, 'agarre cerrado');
     expect(LoggedSet.fromJson(LoggedSet(8, 60).toJson()).note, isEmpty);
+  });
+
+  group('lo de la última vez', () {
+    final id = fit.matchExerciseByName('Barbell Bench Press')!.id;
+
+    LoggedExercise logged(List<LoggedSet> sets) => LoggedExercise(id, 'Bench', 'chest', sets);
+
+    void before(List<LoggedExercise> exercises) =>
+        fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 2)), 1800, exercises));
+
+    void start(List<List<SessionSet>> blocks) =>
+        fit.session = WorkoutSession()..exercises = [for (final b in blocks) SessionExercise(id, 'Bench', 'chest', b)];
+
+    tearDown(() => fit.session = null);
+
+    test('el segundo bloque copia el segundo bloque', () {
+      before([
+        logged([LoggedSet(5, 100)]),
+        logged([LoggedSet(12, 60)]),
+      ]);
+      start([
+        [SessionSet(1, 1, false)],
+        [SessionSet(1, 1, false)],
+      ]);
+      fit.copyPreviousSet(1, 0);
+      expect(fit.session!.exercises[1].sets.first.weight, 60);
+    });
+
+    test('con otro número de calentamientos la serie de trabajo mira a la de trabajo', () {
+      before([
+        logged([LoggedSet(10, 40, kind: SetKind.warmup), LoggedSet(5, 100), LoggedSet(4, 102.5)]),
+      ]);
+      start([
+        [SessionSet(5, 100, false), SessionSet(5, 100, false), SessionSet(5, 100, false)],
+      ]);
+      expect([for (var i = 0; i < 3; i++) fit.previousFor(0, i)?.weight], [100, 102.5, null]);
+    });
+  });
+
+  testWidgets('las series de la rutina se ordenan manteniendo el número #623', (tester) async {
+    setAppLanguage('es');
+    fit.onboarded = true;
+    final id = fit.createRoutine('Orden');
+    const bench = 'EIeI8Vf';
+    fit.toggleRoutineExercise(id, bench);
+    fit.setPlannedSets(id, bench, const [
+      PlannedSet(reps: 12, kind: SetKind.warmup),
+      PlannedSet(reps: 8),
+      PlannedSet(reps: 5),
+    ]);
+    fit.openRoutine(id);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    Future<void> settle() async {
+      for (var i = 0; i < 16; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: ListenableBuilder(listenable: fit, builder: (_, _) => const Scaffold(body: RoutineEditScreen())),
+    ));
+    await settle();
+    await tester.tap(find.byIcon(PhosphorIconsRegular.slidersHorizontal).first);
+    await settle();
+    final handles = find.byType(HoldHandle);
+    expect(handles, findsNWidgets(3));
+    final hold = await tester.startGesture(tester.getCenter(handles.at(0)));
+    await tester.pump(const Duration(milliseconds: 700));
+    final gap = tester.getCenter(handles.at(1)).dy - tester.getCenter(handles.at(0)).dy;
+    for (var i = 0; i < 12; i++) {
+      await hold.moveBy(Offset(0, gap * 1.4 / 12));
+      await tester.pump(const Duration(milliseconds: 30));
+    }
+    await hold.up();
+    await settle();
+    expect(fit.plannedSets(fit.routineById(id)!, bench).map((p) => p.reps), [8, 12, 5]);
+    fit.persistNow();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 }
