@@ -106,6 +106,8 @@ Release 包名 `com.echolin.gymmane`，Debug 包名 `com.echolin.gymmane.debug`�
 
 5. 确认 latest API 返回本版，并通过应用使用的资源 API 下载更新清单和 APK，核对 SHA-256。涉及更新器或安装兼容性时，用旧版模拟器走完整的检查、下载和覆盖安装流程，并核对数据。
 
+不在本机构建时，在推送已核对的版本提交后运行 `gh workflow run own-release.yml --repo lincycode/EnoGym --ref own`。该流程只生成未签名的 arm64 APK，保留一天。核对运行对应的提交、产物摘要和包信息后，下载 `enogym-arm64-unsigned`，用本机专用密钥通过 `apksigner sign` 签到第 2 步对应的正式 APK 路径，再执行第 3、4 步。未签名文件不能直接发布。
+
 当前沿用本机专用密钥签名，密钥不上传 GitHub。上游 `.github/workflows/build-apk.yml` 的签名路径和版本来源不是个人版发布流程，请勿直接用于发布 EnoGym；个人版目前使用上述脚本。`own` 是 GitHub 默认分支，承载个人版源码、首页和发布。`main` 用于对照上游。手机更新读取同一仓库的 latest Release。
 
 ## 共享文件夹同步

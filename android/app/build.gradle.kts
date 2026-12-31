@@ -27,8 +27,11 @@ fun validateOwnReleaseSigning() {
     }
     require(file(keystoreProperties.getProperty("storeFile")).isFile) { "Release keystore is missing." }
 }
+// Only the manual cloud build may export an unsigned APK for offline signing.
+val unsignedCloudBuild = System.getenv("GITHUB_ACTIONS") == "true" &&
+    System.getenv("ENOGYM_UNSIGNED_APK") == "1" && !keystorePropertiesFile.exists()
 gradle.taskGraph.whenReady {
-    if (allTasks.any { it.project == project && it.name.contains("release", ignoreCase = true) }) {
+    if (!unsignedCloudBuild && allTasks.any { it.project == project && it.name.contains("release", ignoreCase = true) }) {
         validateOwnReleaseSigning()
     }
 }
